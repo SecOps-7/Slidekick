@@ -125,3 +125,14 @@
 .tts-voice-add input { flex: 1 1 12ch; min-width: 0; }
 .acc-saved { align-self: center; color: var(--app-accent); font-weight: 600; }
 .acc-saved:empty { display: none; }
+
+/* ---- Recordings ---- */
+.rec-usage { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 16px; font-size: 14px; }
+.rec-meter { width: 180px; height: 6px; border-radius: 99px; background: var(--app-line); overflow: hidden; }
+.rec-meter i { display: block; height: 100%; background: var(--app-accent); }
+.rec-meter i.full { background: var(--app-err); }
+.rec-table th { text-align: left; font-size: 12px; font-weight: 600; color: var(--app-muted); }
+.acc-tag.rec-recording { color: var(--app-err); border-color: currentColor; }
+.acc-tag.rec-partial { color: #b45309; border-color: currentColor; }
+.acc-tag.rec-failed { color: var(--app-err); border-color: currentColor; }
+.rec-empty { margin-top: 12px; }

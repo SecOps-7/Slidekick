@@ -8,6 +8,24 @@ import { modalButtons, modalHeader, openModal } from "./ui/modal";
 export interface VoiceChoice {
   provider: string; // "browser" for the presenting browser's own voices
   voice: string; // "" for the provider's (or browser's) default voice
+  record?: boolean; // record the run as a video kept on the server
+}
+
+/** Whether this person may record the deck at all (from the server), and why not. */
+export interface RecordingInfo {
+  allowed: boolean;
+  reason?: string;
+}
+
+/**
+ * Why the run can't be recorded with this voice ("" when it can). Browser
+ * voices are spoken by each browser itself, so the server never has the sound.
+ */
+export function recordBlocker(providerKind: string, info: RecordingInfo | undefined): string {
+  if (!info) return "Recording isn't available on this server.";
+  if (!info.allowed) return info.reason || "You can't record this deck.";
+  if (providerKind === "browser") return "Browser voices can't be recorded: each browser speaks them itself, so the server never has the sound. Pick a voice from a provider to record.";
+  return "";
 }
 
 interface PublicProvider {
@@ -61,7 +79,7 @@ function remember(c: VoiceChoice) {
 /** Asks which voice to present with. Resolves null when cancelled. */
 export async function pickVoice(deckId: string): Promise<VoiceChoice | null> {
   const r = await fetch(withKey(`/api/decks/${encodeURIComponent(deckId)}/voices`), { cache: "no-store" });
-  const data = r.ok ? ((await r.json()) as { providers: PublicProvider[]; default: VoiceChoice }) : null;
+  const data = r.ok ? ((await r.json()) as { providers: PublicProvider[]; default: VoiceChoice; recording?: RecordingInfo }) : null;
   const providers = data?.providers ?? [{ id: "browser", name: "Browser voices (free)", kind: "browser", defaultVoice: "", voices: [], isDefault: true }];
   const def = data?.default ?? { provider: "browser", voice: "" };
   const local = await browserVoices();
@@ -71,7 +89,8 @@ export async function pickVoice(deckId: string): Promise<VoiceChoice | null> {
   const values = new Set<string>();
   const add = (group: HTMLElement, p: PublicProvider, voice: string, label: string) => {
     const isDef = p.id === def.provider && (def.voice === voice || (!def.voice && voice === (p.kind === "browser" ? "" : p.defaultVoice)));
-    const o = new Option(isDef ? `${label} (default)` : label, p.id + SEP + voice);
+    const o = el("option", undefined, isDef ? `${label} (default)` : label);
+    o.value = p.id + SEP + voice;
     values.add(o.value);
     group.append(o);
   };
@@ -99,14 +118,32 @@ export async function pickVoice(deckId: string): Promise<VoiceChoice | null> {
       const field = el("label", "skm-field");
       field.append(el("span", "skm-label", "Voice"), select);
       const note = el("p", "skm-msg", "Browser voices speak on the screens presenting this deck (this one, the audience window or a cast TV), so each may sound a little different.");
+      // Record: off each time. Kept on the server, under Recordings.
+      const recBox = el("label", "skm-check");
+      const rec = el("input");
+      rec.type = "checkbox";
+      recBox.append(rec, document.createTextNode(" Record presentation"));
+      const recNote = el("p", "skm-hint");
+      recNote.id = `${id}-rec`;
+      rec.setAttribute("aria-describedby", recNote.id);
+      const kindOf = (pid: string) => providers.find((p) => p.id === pid)?.kind ?? "browser";
       const b = modalButtons("Cancel", "Start presenting");
-      form.append(...modalHeader({ title: "Present with AI voice", message: "The AI presenter talks through each slide in this voice." }, id), field, note, b.foot);
+      const sync = () => {
+        const why = recordBlocker(kindOf(select.value.split(SEP)[0]), data?.recording);
+        rec.disabled = Boolean(why);
+        if (why) rec.checked = false;
+        recNote.textContent = why || (rec.checked ? "The slides and the voice are recorded as a video, from the first slide to the end (or until you stop). It's saved on the server: find it under Recordings." : "Saves the presentation as a video on the server, under Recordings.");
+        b.ok.textContent = rec.checked ? "Start and record" : "Start presenting";
+      };
+      select.addEventListener("change", sync);
+      rec.addEventListener("change", sync);
+      sync();
+      form.append(...modalHeader({ title: "Present with AI voice", message: "The AI presenter talks through each slide in this voice." }, id), field, note, recBox, recNote, b.foot);
       form.addEventListener("submit", (e) => {
         e.preventDefault();
         const [provider, voice = ""] = select.value.split(SEP);
-        const c = { provider, voice };
-        remember(c);
-        done(c);
+        remember({ provider, voice });
+        done({ provider, voice, record: rec.checked && !rec.disabled });
       });
       b.cancel!.onclick = () => done(null);
       dlg.append(form);

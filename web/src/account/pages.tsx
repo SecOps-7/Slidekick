@@ -23,7 +23,7 @@ const nextURL = () => {
   return n.startsWith("/") && !n.startsWith("//") ? n : "/";
 };
 
-function Shell({ title, children, wide }: { title: string; children: ComponentChildren; wide?: boolean }) {
+export function Shell({ title, children, wide }: { title: string; children: ComponentChildren; wide?: boolean }) {
   return (
     <main class={`acc ${wide ? "acc-wide" : ""}`}>
       <a class="acc-brand" href="/" aria-label="Slidekick home" dangerouslySetInnerHTML={{ __html: wordmarkSVG() }} />
@@ -1060,9 +1060,9 @@ function LocalHTTPS() {
   );
 }
 
-export async function mountAccountPage(host: HTMLElement, page: "login" | "setup" | "account" | "settings" | "about") {
+export async function mountAccountPage(host: HTMLElement, page: "login" | "setup" | "account" | "settings" | "about" | "recordings") {
   document.body.classList.add("acc-page");
-  document.title = { login: "Sign in", setup: "Set up", account: "Account", settings: "Settings", about: "About" }[page] + " · Slidekick";
+  document.title = { login: "Sign in", setup: "Set up", account: "Account", settings: "Settings", about: "About", recordings: "Recordings" }[page] + " · Slidekick";
   if (page === "login") return render(<Login />, host);
   if (page === "setup") return render(<Setup />, host);
   const m = await me();
@@ -1074,6 +1074,10 @@ export async function mountAccountPage(host: HTMLElement, page: "login" | "setup
     }
     const { About } = await import("./about");
     return render(<About />, host);
+  }
+  if (page === "recordings" && (m.user || m.openMode)) {
+    const { Recordings } = await import("./recordings");
+    return render(<Recordings />, host);
   }
   if (!m.user) {
     location.href = `/login?next=${encodeURIComponent(location.pathname + location.hash)}`;

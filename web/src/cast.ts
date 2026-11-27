@@ -15,6 +15,7 @@ import { viewFetch } from "./key";
 import { Laser } from "./laser";
 import { Live, type LiveMsg, type PointerMsg, type PresentMsg } from "./sync";
 import { followTo, isNarration, Narrator, slideIndex } from "./narrate";
+import { startRecorder, type Recorder } from "./recorder";
 import "./cast.css";
 
 let narrator: Narrator | null = null;
@@ -26,7 +27,11 @@ let narrator: Narrator | null = null;
  */
 export function onNarrate(event: LiveMsg): void {
   narrator?.handle(event);
+  // A recording ends with the run (finished, failed or stopped by the presenter).
+  if (recorder && (event.state === "ended" || event.state === "stopped")) void recorder.finish(false);
 }
+
+let recorder: Recorder | null = null;
 
 const note = (host: HTMLElement, text: string) => {
   const n = document.createElement("div");
@@ -64,16 +69,27 @@ export async function mountCast(host: HTMLElement, deckId: string) {
   const player = new Player(host, catalog!);
   player.setDeck(deck, { live: initial.live });
   const laser = new Laser(player.stage);
+  // Recording (?record=<id>, the token in the fragment): opened by the server
+  // to record an AI-voiced run, on the slide the run starts from.
+  const params = new URLSearchParams(location.search);
+  const recordId = params.get("record");
+  const recordToken = /(?:^#|&)rec=([0-9a-f]+)/.exec(location.hash)?.[1] ?? "";
+  if (recordId) history.replaceState(null, "", location.pathname + location.search); // the token leaves the address bar
   const m = /^#(\d+)(?:\.(\d+))?$/.exec(location.hash);
-  await player.goto(m ? Number(m[1]) - 1 : 0, m?.[2] ? Number(m[2]) : 0, { animate: false });
+  const from = Number(params.get("from")) || 0;
+  await player.goto(m ? Number(m[1]) - 1 : from > 0 ? from - 1 : 0, m?.[2] ? Number(m[2]) : 0, { animate: false });
   narrator = new Narrator({
     deckId,
     host,
     ack: true,
     audible: true,
-    captions: new URLSearchParams(location.search).has("captions"),
+    captions: params.has("captions"),
     show: (index, build, slideId) => followTo(player, slideIndex(deck.slides, index, slideId), build),
+    onAudio: (a) => recorder?.addAudio(a),
+    recording: recordId ? recordToken : undefined,
   });
+  let helloSeen = () => {};
+  const hello = new Promise<void>((ok) => (helloSeen = ok));
 
   const reload = async () => {
     const r = await load().catch(() => null);
@@ -111,6 +127,7 @@ export async function mountCast(host: HTMLElement, deckId: string) {
   const onMsg = async (msg: LiveMsg) => {
     switch (msg.type) {
       case "hello":
+        helloSeen();
         if (msg.version !== version) await reload();
         break;
       case "patch":
@@ -151,6 +168,16 @@ export async function mountCast(host: HTMLElement, deckId: string) {
     live = new Live(deckId, (msg) => void onMsg(msg), undefined, undefined, "cast");
   };
   connect();
+  // Recording: start only once the live connection is up, so the run (which
+  // the server starts when the recorder says it's ready) can't begin unseen.
+  if (recordId && recordToken) {
+    await hello;
+    await player.ready();
+    recorder = await startRecorder(recordId, recordToken).catch((e: unknown) => {
+      note(host, `Couldn't record: ${e instanceof Error ? e.message : String(e)}`);
+      return null;
+    });
+  }
   // Ask for the deck again when the TV wakes from standby.
   document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && void reload());
 }

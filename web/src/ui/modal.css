@@ -21,6 +21,10 @@
 .skm-input[aria-invalid="true"] { border-color: var(--app-err); }
 .skm-err { margin: 0; color: var(--app-err); font-size: 13px; }
 .skm-err:empty { display: none; }
+.skm-check { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+.skm-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--app-accent); }
+.skm-check:has(input:disabled) { opacity: 0.6; cursor: default; }
+.skm-hint { margin: -6px 0 0 24px; color: var(--app-muted); font-size: 13px; }
 .skm-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
 .skm-btn {
   font: inherit; font-size: 14px; font-weight: 500; padding: 8px 16px; border-radius: 9px; cursor: pointer;

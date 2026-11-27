@@ -19,6 +19,8 @@ body > .nr-caption, body > .nr-enable { position: fixed; }
 .pr-ai-status { flex-basis: 100%; color: #8f98b3; font-size: 13px; }
 .pr-ai-status:empty { display: none; }
 .pr-ai-status.err { color: #fda4af; }
+.pr-ai-status.rec { color: #fda4af; }
+.pr-ai-status a { color: #c4b5fd; }
 .pr-ai .pr-btn[aria-pressed="true"] { border-color: #5eead4; color: #5eead4; }
 
 /* viewer HUD toggles appear once an AI presentation is seen */

@@ -228,7 +228,7 @@ function card(d: Summary, say: (m: string) => void, onDeleted: () => void): HTML
       async () => {
         const ok = await confirmModal({
           title: `Delete "${d.title}"?`,
-          message: "Its slides, history, comments and links are removed for good and can't be restored. Anyone watching it is told it's gone.",
+          message: "Its slides, history, comments and links are removed for good and can't be restored. Anyone watching it is told it's gone. Recordings of it are kept under Recordings, to download or delete there.",
           confirm: "Delete deck",
           danger: true,
         });
@@ -294,7 +294,7 @@ function accountButton(who: Me): HTMLElement {
   }
   const u = who.user;
   const initial = (u.name || u.username).trim().charAt(0).toUpperCase().replace(/[<&>"]/g, "");
-  const items: Item[] = [["Account", () => location.assign("/account")]];
+  const items: Item[] = [["Account", () => location.assign("/account")], ["Recordings", () => location.assign("/recordings")]];
   if (who.can["manage-users"]) items.push(["Settings", () => location.assign("/settings")]);
   items.push(["Sign out", () => signOut()]);
   const m = menu(`Account menu for ${u.username}`, `<span class="dk-avatar">${initial}</span>`, items);

@@ -150,6 +150,7 @@ Other clients (Claude Desktop, Cursor, VS Code, stdio) are covered in [docs/agen
 | 🎨 **Themes** | 18 themes, from corporate Boardroom and editorial Magazine to Synthwave, Terminal, Chalkboard and an accessibility-first High Contrast, all with self-hosted fonts. Tests lint every example deck in every theme and enforce contrast. [Write your own](docs/themes.md). |
 | 🗣️ **AI presenting** | The built-in AI or any MCP agent presents a deck out loud: it moves through the slides and build steps and speaks about each slide's content, with the speaker notes as talking points. It never narrates the mechanics ("next slide..."); a filter removes that before anything is spoken. Each step waits until the line has been heard. |
 | 🔊 **Voices** | Text-to-speech through Fish Audio, ElevenLabs, OpenAI, Cartesia, Deepgram Aura or any OpenAI-compatible server (Kokoro, Piper, LocalAI), plus free browser voices. Keys are encrypted; name several voices per provider, pick the defaults and try samples under Settings → Voices. |
+| 🎬 **Recordings** | Record an AI-voiced presentation as a video (MP4, 1080p, narration in sync), kept on your server and listed under Recordings to download or delete. A run cut short is kept as partial. |
 | 📺 **Casting** | Cast a deck to a Chromecast from the editor, the presenter view or an agent. Devices on your network are found automatically; the TV shows a full-screen, sign-in-free view that follows the presenter and plays the narration, while the laptop stays muted unless you unmute it. |
 | 💬 **AI chat** | A chat panel in the editor that works with OpenAI, Anthropic, Google or any OpenAI-compatible (local) model. It edits only the open deck, through Slidekick's own tools as the signed-in user, so roles, validation and lint apply. Stop and Undo at any time. |
 | ✏️ **Editor** | Follows the agent as it works: slide sorter, inline text editing, property panel, build timeline, undo/redo across agent and human edits, and a schema check on every change. |
@@ -247,6 +248,7 @@ Most things are configured in the web UI (**Settings**): users and roles, single
 | `SLIDEKICK_HTTPS_ADDR` | `:7443` | Where local HTTPS is served once an admin turns it on under Settings > General (off by default). Publish this port to use it. |
 | `SLIDEKICK_DATA` | `/data` | SQLite database and uploads. |
 | `SLIDEKICK_CHROME` | auto | Path to Chromium if it isn't on `PATH`. |
+| `SLIDEKICK_RECORDINGS_MAX_GB` | `20` | Space all presentation recordings may take together, in GB (`0`: no cap). |
 | `SLIDEKICK_S3_*` | empty | Keep uploaded and exported files in an S3-compatible bucket (AWS S3, MinIO...) instead of `/data`. |
 
 The full reference, with the S3 settings, roles, single sign-on and casting across VLANs, is in [docs/self-hosting.md](docs/self-hosting.md).

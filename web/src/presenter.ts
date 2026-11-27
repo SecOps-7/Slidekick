@@ -177,12 +177,22 @@ export async function mountPresenter(host: HTMLElement, deckId: string) {
   };
   // Captions and this screen's sound only matter while the AI voice speaks
   // (a run from here, or an agent presenting step by step).
+  // A run being recorded says so; when it ends, the status links to the recording.
+  let recording = "";
   const showRun = (running: boolean, text: string, err = false) => {
     aiLabel.textContent = running ? "Stop AI voice" : "Present with AI voice";
     aiBtn.classList.toggle("on", running);
     capBtn.hidden = soundBtn.hidden = !running;
-    aiStatus.textContent = text;
+    aiStatus.textContent = running && recording ? `● Recording · ${text}` : text;
     aiStatus.classList.toggle("err", err);
+    aiStatus.classList.toggle("rec", running && Boolean(recording));
+    if (!running && recording) {
+      const a = el("a", undefined, "Recordings");
+      a.href = "/recordings";
+      a.target = "_blank";
+      aiStatus.append(` · the recording is saved under `, a);
+      recording = "";
+    }
   };
   capBtn.hidden = soundBtn.hidden = true;
   const onNarration = (m: LiveMsg) => {
@@ -207,18 +217,24 @@ export async function mountPresenter(host: HTMLElement, deckId: string) {
       // Which voice: asked each time, opening on the one used last.
       const voice = running ? null : await pickVoice(deckId);
       if (!running && !voice) return;
+      if (voice?.record) showRun(false, "Starting the recorder…");
       const r = await fetch(presentURL, {
         method: running ? "DELETE" : "POST",
         headers: { ...authHeaders(), "Content-Type": "application/json" },
         // From the slide on screen; from the start when that's the last one (a run just ended there).
         body: running
           ? undefined
-          : JSON.stringify({ from: player.position.index >= deck.slides.length - 1 ? 1 : player.position.index + 1, provider: voice!.provider, voice: voice!.voice }),
+          : JSON.stringify({ from: player.position.index >= deck.slides.length - 1 ? 1 : player.position.index + 1, provider: voice!.provider, voice: voice!.voice, record: Boolean(voice!.record) }),
       });
       const data = await r.json().catch(() => ({}));
       if (!r.ok) {
-        await alertModal({ title: running ? "Couldn't stop the AI voice" : "Couldn't start the AI voice", message: data.error ?? `${r.status} ${r.statusText}` });
+        if (voice?.record) showRun(false, "");
+        await alertModal({ title: running ? "Couldn't stop the AI voice" : voice?.record ? "Couldn't start recording" : "Couldn't start the AI voice", message: data.error ?? `${r.status} ${r.statusText}` });
       } else if (running) showRun(false, "AI voice stopped");
+      else if (data.recording) {
+        recording = data.recording;
+        showRun(true, "Starting the AI voice…");
+      }
     } finally {
       aiBtn.disabled = false;
     }

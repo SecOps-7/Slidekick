@@ -14,7 +14,7 @@ try {
 } catch {
   /* storage blocked: Exit falls back to the editor or the library */
 }
-const page = /^\/(login|setup|account|settings|about)\/?$/.exec(location.pathname)?.[1] as "login" | "setup" | "account" | "settings" | "about" | undefined;
+const page = /^\/(login|setup|account|settings|about|recordings)\/?$/.exec(location.pathname)?.[1] as "login" | "setup" | "account" | "settings" | "about" | "recordings" | undefined;
 const m = /^\/d\/([A-Za-z0-9_-]+)(?:\/(edit|present|print))?\/?$/.exec(location.pathname);
 if (page) import("./account/pages").then((x) => x.mountAccountPage(app, page));
 else if (m?.[2] === "edit") import("./editor/main").then((x) => x.mountEditor(app, m[1]));

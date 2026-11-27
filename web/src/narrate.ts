@@ -46,6 +46,10 @@ export interface NarratorOptions {
   captions: boolean;
   /** Told when the browser blocks sound here until a click (true), and when it plays again (false). */
   onBlocked?: (blocked: boolean) => void;
+  /** Given the audio element once it exists: the recorder routes it into the recording. */
+  onAudio?: (a: HTMLAudioElement) => void;
+  /** The recorder's token, sent with each ack: a recorded run waits for the recorder alone. */
+  recording?: string;
 }
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => {
@@ -142,7 +146,7 @@ export class Narrator {
     void fetch(withKey(`/api/decks/${encodeURIComponent(this.o.deckId)}/present/ack`), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ seq }),
+      body: JSON.stringify(this.o.recording ? { seq, recording: this.o.recording } : { seq }),
     }).catch(() => {});
   }
 
@@ -173,7 +177,10 @@ export class Narrator {
   }
 
   private playAudio(st: NarrationStep) {
-    this.audio ??= new Audio();
+    if (!this.audio) {
+      this.audio = new Audio();
+      this.o.onAudio?.(this.audio);
+    }
     const a = this.audio;
     a.onended = () => this.sendAck(st.seq);
     a.onerror = () => this.sendAck(st.seq); // a broken file: move on
