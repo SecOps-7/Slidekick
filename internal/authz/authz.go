@@ -91,6 +91,7 @@ const (
 	Export         Action = "export"
 	Share          Action = "share"      // private toggle, view key and shared links
 	Drive          Action = "drive"      // a presentation's extras on a deck: the AI voice and casting
+	Record         Action = "record"     // record an AI-voiced presentation of a deck as a video kept on the server
 	LiveUpdate     Action = "live"       // change a live slide: the deck's owner, an admin, or the deck's edit token
 	MintDeckToken  Action = "deck-token" // create or revoke a deck's edit token
 	Delete         Action = "delete"     // remove a deck for good
@@ -152,7 +153,7 @@ func (pol Policy) Can(p Principal, a Action, d *Deck) bool {
 		switch a {
 		case View, Present, Comment, Export, Create, Upload, UseAI, Narrate, ListDecks:
 			return true
-		case Edit, Share, MintDeckToken, Drive:
+		case Edit, Share, MintDeckToken, Drive, Record:
 			if d == nil {
 				return false
 			}

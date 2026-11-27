@@ -143,7 +143,11 @@ func (s *server) ttsProviders(w http.ResponseWriter, r *http.Request) {
 		}
 		out = append(out, public{p.ID, p.Name, p.Kind, p.DefaultVoice, vs, p.IsDefault})
 	}
-	writeJSON(w, 200, map[string]any{"providers": out, "default": d})
+	res := map[string]any{"providers": out, "default": d}
+	if id := r.PathValue("id"); id != "" {
+		res["recording"] = s.recordingNow(r, id) // the presenter's voice picker
+	}
+	writeJSON(w, 200, res)
 }
 
 func (s *server) ttsVoices(w http.ResponseWriter, r *http.Request) {

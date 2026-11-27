@@ -6,6 +6,7 @@ import (
 
 	"github.com/SecOps-7/slidekick/internal/authz"
 	"github.com/SecOps-7/slidekick/internal/presenting"
+	"github.com/SecOps-7/slidekick/internal/store"
 )
 
 // presentRoutes: AI-narrated presenting. Whoever may share a deck and use the
@@ -45,12 +46,17 @@ func (s *server) presentStatus(w http.ResponseWriter, r *http.Request) {
 
 func (s *server) presentAck(w http.ResponseWriter, r *http.Request) {
 	var in struct {
-		Seq int `json:"seq"`
+		Seq       int    `json:"seq"`
+		Recording string `json:"recording"` // the recorder's token, when the recorder reports
 	}
 	if !decode(w, r, &in) {
 		return
 	}
-	s.opt.Presenter.Ack(r.PathValue("id"), in.Seq)
+	if s.opt.Recordings.Paces(r.PathValue("id"), in.Recording) {
+		s.opt.Presenter.AckRecorder(r.PathValue("id"), in.Seq)
+	} else {
+		s.opt.Presenter.Ack(r.PathValue("id"), in.Seq)
+	}
 	writeJSON(w, 200, map[string]bool{"ok": true})
 }
 
@@ -63,15 +69,41 @@ func (s *server) startPresent(w http.ResponseWriter, r *http.Request) {
 		AIProvider string                   `json:"aiProvider"` // the model that writes the narration
 		Model      string                   `json:"model"`
 		Script     []presenting.SlideScript `json:"script"`
+		Record     bool                     `json:"record"` // record the run as a video (see recordings.go)
 	}
 	if !decode(w, r, &in) {
 		return
 	}
 	p := authFrom(r.Context()).p
-	d, _ := s.deckRef(r.Context(), r.PathValue("id"))
-	st, err := s.opt.Presenter.Start(r.PathValue("id"), presenting.RunOptions{From: in.From, To: in.To, Provider: in.Provider, Voice: in.Voice,
-		AIProvider: in.AIProvider, Model: in.Model, Script: in.Script, NoAI: !s.policy().Can(p, authz.UseAI, d)}, p.Actor())
+	id := r.PathValue("id")
+	d, _ := s.deckRef(r.Context(), id)
+	o := presenting.RunOptions{From: in.From, To: in.To, Provider: in.Provider, Voice: in.Voice,
+		AIProvider: in.AIProvider, Model: in.Model, Script: in.Script, NoAI: !s.policy().Can(p, authz.UseAI, d)}
+	// Recording: the recorder starts first, so the run begins on camera, and
+	// then paces the run on its own (presenting.RunOptions.Recorded).
+	var rec *store.Recording
+	if in.Record {
+		if s.opt.Presenter.Status(id).Running {
+			writeJSON(w, http.StatusConflict, map[string]string{"error": "a presentation is already running on this deck"})
+			return
+		}
+		var err error
+		if rec, err = s.beginRecording(r, id, in.Provider, in.Voice, in.From); err != nil {
+			s.writeRecordingErr(w, err)
+			return
+		}
+		o.Recorded = true
+	}
+	st, err := s.opt.Presenter.Start(id, o, p.Actor())
+	if err != nil && rec != nil {
+		s.opt.Recordings.Abort(rec.ID, "the presentation didn't start")
+	}
 	switch {
+	case err == nil && rec != nil:
+		writeJSON(w, 200, struct {
+			presenting.Status
+			Recording string `json:"recording"`
+		}{st, rec.ID})
 	case err == nil:
 		writeJSON(w, 200, st)
 	case errors.Is(err, presenting.ErrBusy):

@@ -74,6 +74,10 @@ type show struct {
 	cancel  context.CancelFunc // set while an automatic run is going
 	runID   int
 	status  Status
+	// recorded: the run is being recorded, so only the recorder's reports of
+	// a line heard move it on (AckRecorder); a line is never cut short in the
+	// recording because another screen finished it first.
+	recorded bool
 }
 
 // Status describes a deck's presentation.
@@ -277,11 +281,20 @@ func (m *Manager) step(ctx context.Context, deckID string, st Step, actor string
 }
 
 // Ack is called by a presenting screen when a step's narration finished.
-// Unknown or late sequence numbers are ignored.
-func (m *Manager) Ack(deckID string, seq int) {
+// Unknown or late sequence numbers are ignored, and so is every screen but
+// the recorder while a run is recorded.
+func (m *Manager) Ack(deckID string, seq int) { m.ack(deckID, seq, false) }
+
+// AckRecorder is Ack from the page recording the run.
+func (m *Manager) AckRecorder(deckID string, seq int) { m.ack(deckID, seq, true) }
+
+func (m *Manager) ack(deckID string, seq int, recorder bool) {
 	sh := m.get(deckID)
 	m.mu.Lock()
 	defer m.mu.Unlock()
+	if sh.recorded && !recorder {
+		return
+	}
 	if ch, ok := sh.waiting[seq]; ok {
 		close(ch)
 		delete(sh.waiting, seq)
@@ -328,6 +341,8 @@ type RunOptions struct {
 	// Script is the caller's own narration for some slides (still sanitized);
 	// the others are written by the manager's ScriptWriter.
 	Script []SlideScript
+	// Recorded paces the run by the recorder alone (see AckRecorder).
+	Recorded bool
 }
 
 // SlideScript is the narration for one slide: a line per build step.
@@ -380,6 +395,7 @@ func (m *Manager) Start(deckID string, o RunOptions, actor string) (Status, erro
 	sh.cancel = cancel
 	sh.runID++
 	run := sh.runID
+	sh.recorded = o.Recorded
 	sh.status = Status{Running: true, Slides: len(d.Slides), Actor: actor, StartedAt: time.Now()}
 	st := sh.status
 	m.mu.Unlock()
@@ -400,6 +416,7 @@ func (m *Manager) run(ctx context.Context, deckID string, run, from, to int, o R
 		m.mu.Lock()
 		if sh.runID == run {
 			sh.cancel = nil
+			sh.recorded = false
 			sh.status.Running = false
 			if failure != nil && !errors.Is(failure, context.Canceled) {
 				sh.status.Error = failure.Error()

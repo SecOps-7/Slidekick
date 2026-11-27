@@ -19,6 +19,7 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"syscall"
 	"time"
@@ -35,6 +36,7 @@ import (
 	"github.com/SecOps-7/slidekick/internal/mcpserver"
 	"github.com/SecOps-7/slidekick/internal/narration"
 	"github.com/SecOps-7/slidekick/internal/presenting"
+	"github.com/SecOps-7/slidekick/internal/recording"
 	"github.com/SecOps-7/slidekick/internal/render"
 	"github.com/SecOps-7/slidekick/internal/server"
 	"github.com/SecOps-7/slidekick/internal/service"
@@ -47,6 +49,18 @@ var (
 	commit, built string
 	started       = time.Now()
 )
+
+// recordingsCap is SLIDEKICK_RECORDINGS_MAX_GB in bytes: the space all
+// recordings may take together (default 20 GB; 0 means no limit).
+func recordingsCap(log *slog.Logger) int64 {
+	v := env("SLIDEKICK_RECORDINGS_MAX_GB", "20")
+	gb, err := strconv.ParseFloat(v, 64)
+	if err != nil || gb < 0 {
+		log.Warn("SLIDEKICK_RECORDINGS_MAX_GB is not a number of gigabytes; using 20", "value", v)
+		gb = 20
+	}
+	return int64(gb * (1 << 30))
+}
 
 func env(key, def string) string {
 	if v := os.Getenv(key); v != "" {
@@ -199,10 +213,19 @@ func run(ctx context.Context, cmd, addr, data, baseURL, token string, log *slog.
 		}
 		return export.MakeFile(ctx, rnd, d, format, svc.SaveGenerated)
 	}
+	// Recordings of AI-voiced presentations: video files under the data
+	// directory, made by a headless browser (so only where Chromium is).
+	recs := &recording.Service{Store: st, Dir: filepath.Join(data, "recordings"), MaxBytes: recordingsCap(log), Log: log}
+	if rnd.Available() {
+		recs.Launcher = rnd
+	}
+	if err := recs.Recover(ctx); err != nil {
+		log.Warn("recordings: mark interrupted recordings", "err", err)
+	}
 	localTLS := &localtls.Manager{Store: st, Box: acc.Box, Addr: httpsAddr, Log: log}
 	handler := server.New(svc, mcpSrv, server.Options{Token: token, BaseURL: baseURL, About: about.Build{Version: version, Commit: commit, Built: built, Changelog: slidekick.Changelog, Licence: slidekick.License, Started: started}, Accounts: acc, TrustedProxies: trusted,
 		AI:  aiSvc,
-		TTS: voices, Presenter: presenter, SchemaFS: slidekick.Schema, Web: slidekick.Web(), Log: log, Exporter: exp, Files: files, LocalTLS: localTLS})
+		TTS: voices, Presenter: presenter, Recordings: recs, SchemaFS: slidekick.Schema, Web: slidekick.Web(), Log: log, Exporter: exp, Files: files, LocalTLS: localTLS})
 	// Local HTTPS (Settings > General, off by default) serves the same handler
 	// next to plain HTTP, which always stays up for proxies and cast TVs.
 	localTLS.Handler = handler

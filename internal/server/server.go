@@ -32,6 +32,7 @@ import (
 	"github.com/SecOps-7/slidekick/internal/localtls"
 	"github.com/SecOps-7/slidekick/internal/narration"
 	"github.com/SecOps-7/slidekick/internal/presenting"
+	"github.com/SecOps-7/slidekick/internal/recording"
 	"github.com/SecOps-7/slidekick/internal/render"
 	"github.com/SecOps-7/slidekick/internal/service"
 	"github.com/SecOps-7/slidekick/internal/store"
@@ -47,6 +48,8 @@ type Options struct {
 	About about.Build
 	// Presenter runs AI-narrated presentations; nil: no presenting routes.
 	Presenter *presenting.Manager
+	// Recordings keeps recordings of AI-voiced presentations; nil: none.
+	Recordings *recording.Service
 	// TrustedProxies are the addresses of a TLS-terminating reverse proxy.
 	// Only requests from them may set X-Real-IP / X-Forwarded-For (the client
 	// address used for lockouts) and X-Forwarded-Proto (https -> Secure cookies).
@@ -112,6 +115,7 @@ func New(svc *service.Service, mcpServer *mcp.Server, opt Options) http.Handler 
 	s.castRoutes(mux)
 	s.ttsRoutes(mux)
 	s.presentRoutes(mux)
+	s.recordingRoutes(mux)
 	s.tlsRoutes(mux)
 	mux.Handle("POST /api/decks/{id}/live", s.require(authz.LiveUpdate, true, s.updateLive))
 	mux.HandleFunc("GET /files/{name}", s.serveFile)
