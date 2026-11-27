@@ -3,7 +3,7 @@
 // "Browser voices (free)" is built in: the presenter's browser speaks with
 // window.speechSynthesis, so it needs no key and the server never calls it.
 import { confirmModal } from "../ui/modal";
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import { authHeaders } from "../auth";
 import { addSettingsTab, api, Err } from "./pages";
 
@@ -305,6 +305,9 @@ function Voices() {
   const [voices, setVoices] = useState<Voice[]>([]);
   const [err, setErr] = useState("");
   const [note, setNote] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const savedTimer = useRef(0);
   const load = () =>
     api<{ providers: Provider[]; default: Default }>("GET", "/api/admin/tts").then((d) => {
       setList(d.providers);
@@ -320,20 +323,34 @@ function Voices() {
     setVoices([]);
     setErr("");
     setNote("");
+    setSaved(false);
   };
+  // Saves the provider. The Save button says so ("Saving…", then "Saved");
+  // loading voices and playing a sample save first, quietly.
   const save = async (e?: Event) => {
     e?.preventDefault();
+    const fromButton = Boolean(e);
     setErr("");
+    setSaved(false);
+    setBusy(true);
     try {
       const p = await api<Provider>("PUT", `/api/admin/tts/${encodeURIComponent(edit!.id)}`, { ...edit!, apiKey: key });
       setKey(undefined);
       setIsNew(false);
       setEdit({ ...edit!, ...p });
       load();
+      if (fromButton) {
+        setNote("");
+        setSaved(true);
+        clearTimeout(savedTimer.current);
+        savedTimer.current = window.setTimeout(() => setSaved(false), 5000);
+      }
       return true;
     } catch (x) {
       setErr((x as Error).message);
       return false;
+    } finally {
+      setBusy(false);
     }
   };
   const fetchVoices = async () => {
@@ -366,8 +383,6 @@ function Voices() {
     return (
       <section>
         <h2>{isNew ? "Connect a voice provider" : `Edit ${edit.name}`}</h2>
-        <Err msg={err} />
-        {note && <p class="acc-ok">{note}</p>}
         <form class="acc-form" onSubmit={save}>
           <label>
             Provider
@@ -409,11 +424,23 @@ function Voices() {
             </label>
           )}
           <VoicesEditor edit={edit} setEdit={setEdit} catalog={voices} onLoad={fetchVoices} onSample={sample} />
+          {/* Messages sit by the buttons: the form is long, and its top is off screen here. */}
+          <Err msg={err} />
+          {note && (
+            <p class="acc-ok" role="status">
+              {note}
+            </p>
+          )}
           <div class="acc-inline">
-            <button class="acc-primary">Save</button>
+            <button class="acc-primary" disabled={busy}>
+              {busy ? "Saving…" : "Save"}
+            </button>
             <button type="button" onClick={() => setEdit(null)}>
               Done
             </button>
+            <span class="acc-saved" role="status" aria-live="polite">
+              {saved ? "✓ Saved" : ""}
+            </span>
           </div>
         </form>
       </section>

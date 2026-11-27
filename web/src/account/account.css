@@ -123,3 +123,5 @@
 .tts-voice-table input:not([type]) { width: 100%; min-width: 10ch; }
 .tts-voice-table code { font-size: 12px; word-break: break-all; }
 .tts-voice-add input { flex: 1 1 12ch; min-width: 0; }
+.acc-saved { align-self: center; color: var(--app-accent); font-weight: 600; }
+.acc-saved:empty { display: none; }

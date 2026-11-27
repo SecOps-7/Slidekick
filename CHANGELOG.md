@@ -2,6 +2,11 @@
 
 Each release lists its changes by type: New, Changed, Fixed and Internal (also Security, Removed and Deprecated when a release has them). The about page badges every note with its type.
 
+## 1.2.3 (unreleased)
+
+### Fixed
+- Settings → Voices: Save shows it worked. The button reads Saving… while it saves, then ✓ Saved appears beside it. Errors and progress messages show next to the buttons instead of at the top of the long form, where they were off screen. An invalid base URL no longer says "base URL" twice.
+
 ## 1.2.2 (2026-11-24)
 
 ### New

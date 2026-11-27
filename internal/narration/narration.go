@@ -118,7 +118,11 @@ func (s *Service) SaveProvider(ctx context.Context, in ProviderInput) (*store.TT
 		return nil, fmt.Errorf("%w: a self-hosted server needs its base URL (e.g. http://172.16.5.9:8880/v1)", ErrValidation)
 	}
 	if _, err := llm.ValidateBaseURL(in.BaseURL); err != nil {
-		return nil, fmt.Errorf("%w: base URL: %v", ErrValidation, strings.TrimPrefix(err.Error(), "llm: "))
+		msg := strings.TrimPrefix(err.Error(), "llm: ")
+		if !strings.HasPrefix(msg, "base URL") {
+			msg = "base URL: " + msg
+		}
+		return nil, fmt.Errorf("%w: %s", ErrValidation, msg)
 	}
 	if strings.TrimSpace(in.Name) == "" {
 		in.Name = in.ID
