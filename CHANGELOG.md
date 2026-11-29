@@ -2,7 +2,7 @@
 
 Each release lists its changes by type: New, Changed, Fixed and Internal (also Security, Removed and Deprecated when a release has them). The about page badges every note with its type.
 
-## 1.2.3 (unreleased)
+## 1.2.3 (2026-11-29)
 
 ### New
 - Record AI-voiced presentations: tick **Record presentation** when starting **Present with AI voice**, and the run is recorded as a video (MP4, H.264 1080p with Opus audio) with the slides exactly as shown and the narration in sync, until the end or until it's stopped. Recordings stay on your server, under the data folder. The new **Recordings** page (in the account menu) lists them with deck, date, length and size, to download or delete, and shows the space used against a cap (`SLIDEKICK_RECORDINGS_MAX_GB`, default 20). A recording cut short (a restart, the cap) is kept and marked partial. Browser voices can't be recorded, and the dialog says so. Recording needs the new `record` permission: admins, and editors on their own decks. Deleting a deck keeps its recordings.
