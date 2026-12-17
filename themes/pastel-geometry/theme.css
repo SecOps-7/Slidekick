@@ -1,0 +1,94 @@
+/* Pastel Geometry: a soft white card on powder blue, a column of pastel pills on the right edge and a corner action button. */
+.sk-theme-pastel-geometry .sk-slide { background-color: #c8d9e6; }
+.sk-theme-pastel-geometry .sk-slide:not(.sk-layout-hero-image):not(.sk-layout-full-bleed):not(.sk-layout-quote) { padding: 108px 204px 108px 150px; }
+.sk-theme-pastel-geometry .sk-layout-quote { padding: 110px 300px 110px 250px; }
+/* The rounded card, with a round download-style action button in its top right corner. */
+.sk-theme-pastel-geometry .sk-slide::before {
+  content: "";
+  position: absolute;
+  left: 44px;
+  top: 44px;
+  bottom: 44px;
+  right: 112px;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 40px;
+  background:
+    linear-gradient(#ffffff, #ffffff) calc(100% - 51.5px) 42px / 5px 18px no-repeat,
+    conic-gradient(from -45deg at 50% 100%, #ffffff 90deg, transparent 0) calc(100% - 45px) 60px / 18px 9px no-repeat,
+    radial-gradient(circle closest-side, var(--sk-accent) 97%, transparent) calc(100% - 28px) 28px / 52px 52px no-repeat,
+    var(--sk-bg);
+  box-shadow: 0 34px 70px -34px rgba(30, 40, 60, 0.45);
+}
+/* Vertical pills: short, medium, tall, medium, short. */
+.sk-theme-pastel-geometry .sk-slide::after {
+  content: "";
+  position: absolute;
+  right: 50px;
+  top: calc(50% - 422px);
+  width: 40px;
+  height: 844px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle closest-side, #f0b4d4 97%, transparent) 0 0px / 40px 40px no-repeat,
+    radial-gradient(circle closest-side, #f0b4d4 97%, transparent) 0 56px / 40px 40px no-repeat,
+    linear-gradient(#f0b4d4, #f0b4d4) 0 20px / 40px 56px no-repeat,
+    radial-gradient(circle closest-side, #a8d4c4 97%, transparent) 0 118px / 40px 40px no-repeat,
+    radial-gradient(circle closest-side, #a8d4c4 97%, transparent) 0 238px / 40px 40px no-repeat,
+    linear-gradient(#a8d4c4, #a8d4c4) 0 138px / 40px 120px no-repeat,
+    radial-gradient(circle closest-side, #5a7c6a 97%, transparent) 0 300px / 40px 40px no-repeat,
+    radial-gradient(circle closest-side, #5a7c6a 97%, transparent) 0 504px / 40px 40px no-repeat,
+    linear-gradient(#5a7c6a, #5a7c6a) 0 320px / 40px 204px no-repeat,
+    radial-gradient(circle closest-side, #9b8dc4 97%, transparent) 0 566px / 40px 40px no-repeat,
+    radial-gradient(circle closest-side, #9b8dc4 97%, transparent) 0 686px / 40px 40px no-repeat,
+    linear-gradient(#9b8dc4, #9b8dc4) 0 586px / 40px 120px no-repeat,
+    radial-gradient(circle closest-side, #7c6aad 97%, transparent) 0 748px / 40px 40px no-repeat,
+    radial-gradient(circle closest-side, #7c6aad 97%, transparent) 0 804px / 40px 40px no-repeat,
+    linear-gradient(#7c6aad, #7c6aad) 0 768px / 40px 56px no-repeat;
+}
+.sk-theme-pastel-geometry .sk-slide[data-bg-image]::before,
+.sk-theme-pastel-geometry .sk-slide[data-bg-image]::after,
+.sk-theme-pastel-geometry .sk-layout-hero-image::before,
+.sk-theme-pastel-geometry .sk-layout-hero-image::after,
+.sk-theme-pastel-geometry .sk-layout-full-bleed::before,
+.sk-theme-pastel-geometry .sk-layout-full-bleed::after { display: none; }
+.sk-theme-pastel-geometry .sk-layout-full-bleed { background-color: var(--sk-bg); }
+
+.sk-theme-pastel-geometry .sk-el-heading h1,
+.sk-theme-pastel-geometry .sk-el-heading h2 { font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; }
+.sk-theme-pastel-geometry .sk-el-heading h3 { font-weight: 700; letter-spacing: -0.01em; }
+.sk-theme-pastel-geometry .sk-el-text p,
+.sk-theme-pastel-geometry .sk-el-bullets { font-weight: 500; }
+
+/* Title: flush left, with a short pill under the headline. */
+.sk-theme-pastel-geometry .sk-layout-title { justify-items: start; text-align: left; grid-template: "." 1fr "title" auto "subtitle" auto "." 1fr / 1fr; }
+.sk-theme-pastel-geometry .sk-layout-title .sk-region { align-items: flex-start; }
+.sk-theme-pastel-geometry .sk-layout-title .sk-region-title .sk-el-heading h1 { font-size: calc(var(--sk-fs, var(--sk-size-xl)) * 1.25); }
+.sk-theme-pastel-geometry .sk-layout-title .sk-region-title::after {
+  content: "";
+  display: block;
+  width: 168px;
+  height: 18px;
+  margin-top: 36px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f0b4d4 0 33%, #a8d4c4 33% 66%, #9b8dc4 66%);
+}
+.sk-theme-pastel-geometry .sk-layout-title .sk-region-subtitle { color: var(--sk-muted); }
+
+/* Cards: soft rounded tiles in the pill colours. */
+.sk-theme-pastel-geometry .sk-card { background: color-mix(in oklab, #f0b4d4 26%, #ffffff); border-radius: var(--sk-radius); }
+.sk-theme-pastel-geometry .sk-region-b.sk-card { background: color-mix(in oklab, #a8d4c4 30%, #ffffff); }
+.sk-theme-pastel-geometry .sk-region-c.sk-card { background: color-mix(in oklab, #9b8dc4 24%, #ffffff); }
+.sk-theme-pastel-geometry .sk-card .sk-el-text { color: var(--sk-text); }
+.sk-theme-pastel-geometry .sk-card::before { content: ""; display: block; width: 56px; height: 14px; border-radius: 999px; background: var(--sk-accent); }
+.sk-theme-pastel-geometry .sk-region-b.sk-card::before { background: var(--sk-accent2); }
+.sk-theme-pastel-geometry .sk-region-c.sk-card::before { background: #7c6aad; }
+.sk-theme-pastel-geometry .sk-el-bullets li::marker { content: "\25CF  "; color: var(--sk-accent); }
+.sk-theme-pastel-geometry .sk-el-bullets li:nth-child(3n+2)::marker { color: var(--sk-accent2); }
+.sk-theme-pastel-geometry .sk-el-bullets li:nth-child(3n)::marker { color: #d27aa8; }
+.sk-theme-pastel-geometry .sk-stat-value { font-weight: 800; letter-spacing: -0.04em; }
+.sk-theme-pastel-geometry .sk-el-quote blockquote p { font-weight: 700; letter-spacing: -0.02em; }
+.sk-theme-pastel-geometry .sk-el-quote cite { font-weight: 600; color: var(--sk-accent); }
+.sk-theme-pastel-geometry .sk-el-code pre { background: var(--sk-surface); border: 0; }
+.sk-theme-pastel-geometry .sk-el :not(pre) > code { background: var(--sk-surface); }

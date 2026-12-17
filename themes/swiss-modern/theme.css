@@ -1,0 +1,73 @@
+/* Swiss Modern: a visible 12-column grid, flush-left asymmetry and Bauhaus shapes in black and signal red. */
+.sk-theme-swiss-modern .sk-slide {
+  background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+  background-size: calc(1640px / 12) 100%;
+  background-position: 140px 0;
+}
+/* A black index rule across the top, ending in a red circle. */
+.sk-theme-swiss-modern .sk-slide::before {
+  content: "";
+  position: absolute;
+  left: 140px;
+  right: 196px;
+  top: 70px;
+  height: 3px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--sk-text);
+}
+.sk-theme-swiss-modern .sk-slide::after {
+  content: "";
+  position: absolute;
+  right: 140px;
+  top: 50px;
+  width: 42px;
+  height: 42px;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  background: var(--sk-accent2);
+}
+/* Title: a large red circle cut by the top-right corner and a black square. */
+.sk-theme-swiss-modern .sk-layout-title::after { right: -170px; top: -170px; width: 620px; height: 620px; }
+.sk-theme-swiss-modern .sk-layout-title::before { left: auto; right: 140px; top: auto; bottom: 110px; width: 136px; height: 136px; }
+.sk-theme-swiss-modern .sk-layout-quote::before { left: 140px; right: auto; top: 110px; bottom: 110px; width: 28px; height: auto; background: var(--sk-accent2); }
+.sk-theme-swiss-modern .sk-layout-quote::after { border-radius: 0; background: var(--sk-text); width: 64px; height: 64px; top: auto; bottom: 110px; }
+.sk-theme-swiss-modern .sk-layout-big-number::after { width: 260px; height: 260px; border-radius: 0; background: var(--sk-text); clip-path: polygon(100% 0, 100% 100%, 0 100%); top: auto; bottom: 0; right: 0; }
+.sk-theme-swiss-modern .sk-slide[data-bg-image],
+.sk-theme-swiss-modern .sk-layout-hero-image,
+.sk-theme-swiss-modern .sk-layout-full-bleed { background-image: none; }
+.sk-theme-swiss-modern .sk-slide[data-bg-image]::before,
+.sk-theme-swiss-modern .sk-slide[data-bg-image]::after,
+.sk-theme-swiss-modern .sk-layout-hero-image::before,
+.sk-theme-swiss-modern .sk-layout-hero-image::after,
+.sk-theme-swiss-modern .sk-layout-full-bleed::before,
+.sk-theme-swiss-modern .sk-layout-full-bleed::after { display: none; }
+
+.sk-theme-swiss-modern .sk-el-heading h1,
+.sk-theme-swiss-modern .sk-el-heading h2 { font-weight: 800; letter-spacing: -0.035em; line-height: 0.98; }
+.sk-theme-swiss-modern .sk-el-heading h3 { font-weight: 800; letter-spacing: -0.015em; }
+.sk-theme-swiss-modern .sk-layout-title { justify-items: start; text-align: left; grid-template: "." 1fr "title" auto "subtitle" auto "." 0.55fr / 1fr; }
+.sk-theme-swiss-modern .sk-layout-title .sk-region { align-items: flex-start; }
+.sk-theme-swiss-modern .sk-layout-title .sk-region-title { max-width: 1240px; }
+.sk-theme-swiss-modern .sk-layout-title .sk-region-title .sk-el-heading h1 { font-size: calc(var(--sk-fs, var(--sk-size-xl)) * 1.2); letter-spacing: -0.045em; }
+.sk-theme-swiss-modern .sk-layout-title .sk-region-subtitle { max-width: 1094px; border-top: 3px solid var(--sk-text); padding-top: 28px; }
+.sk-theme-swiss-modern .sk-layout-title .sk-region-subtitle .sk-el-text p { color: var(--sk-muted); }
+.sk-theme-swiss-modern .sk-layout-two-column { grid-template-columns: 5fr 7fr; }
+.sk-theme-swiss-modern .sk-layout-title-body .sk-region-body { padding-left: calc(1640px / 12 * 2); }
+.sk-theme-swiss-modern .sk-layout-big-number,
+.sk-theme-swiss-modern .sk-layout-big-number .sk-region { justify-items: start; align-items: flex-start; text-align: left; }
+.sk-theme-swiss-modern .sk-stat-value { color: var(--sk-text); font-weight: 800; letter-spacing: -0.06em; }
+.sk-theme-swiss-modern .sk-stat-value::after { content: "."; color: var(--sk-accent2); }
+.sk-theme-swiss-modern .sk-card .sk-stat-value::after { content: none; }
+.sk-theme-swiss-modern .sk-card { background: transparent; border-radius: 0; border-top: 3px solid var(--sk-text); padding: 32px 0 0; }
+.sk-theme-swiss-modern .sk-card::before { content: ""; display: block; width: 64px; height: 64px; margin-bottom: 12px; background: var(--sk-accent2); border-radius: 50%; }
+.sk-theme-swiss-modern .sk-region-b.sk-card::before { background: var(--sk-text); border-radius: 0; }
+.sk-theme-swiss-modern .sk-region-c.sk-card::before { border-radius: 0; clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+.sk-theme-swiss-modern .sk-el-bullets li::marker { content: "\25A0  "; color: var(--sk-accent2); font-size: 0.7em; }
+.sk-theme-swiss-modern .sk-layout-quote { padding-left: 260px; }
+.sk-theme-swiss-modern .sk-el-quote blockquote p { font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; }
+.sk-theme-swiss-modern .sk-el-quote cite { color: var(--sk-text); font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; font-size: var(--sk-size-xs); }
+.sk-theme-swiss-modern .sk-el-quote cite::before { content: "\25A0\00a0\00a0"; color: var(--sk-accent2); }
+.sk-theme-swiss-modern .sk-el-code pre { background: var(--sk-surface); border: 0; border-left: 8px solid var(--sk-text); }
+.sk-theme-swiss-modern .sk-el :not(pre) > code { border-radius: 0; }

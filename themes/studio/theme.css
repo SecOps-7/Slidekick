@@ -1,0 +1,89 @@
+/* Studio: type as graphic mass. Heavy uppercase Barlow, hairline chrome, no ornaments, a yellow field for big numbers. */
+
+/* Hairline chrome bars on standard slides. */
+.sk-theme-studio .sk-layout-title-body::before,
+.sk-theme-studio .sk-layout-two-column::before,
+.sk-theme-studio .sk-layout-grid-3::before,
+.sk-theme-studio .sk-layout-live::before {
+  content: "";
+  position: absolute;
+  left: 96px;
+  right: 96px;
+  top: 56px;
+  bottom: 56px;
+  z-index: 0;
+  pointer-events: none;
+  border-top: 1px solid #3a3a37;
+  border-bottom: 1px solid #3a3a37;
+}
+/* Cover: the hairline that carries the three-column metadata lockup. */
+.sk-theme-studio .sk-layout-title::before {
+  content: "";
+  position: absolute;
+  left: 96px;
+  right: 96px;
+  bottom: 80px;
+  height: 1px;
+  z-index: 0;
+  pointer-events: none;
+  background: rgba(245, 210, 0, 0.25);
+}
+.sk-theme-studio .sk-slide[data-bg-image]::before { display: none; }
+
+/* Headlines: heavy, uppercase, negative tracking, always in the surface accent. */
+.sk-theme-studio .sk-el-heading h1,
+.sk-theme-studio .sk-el-heading h2,
+.sk-theme-studio .sk-el-heading h3 { font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.92; }
+.sk-theme-studio .sk-el-heading h2 { font-size: var(--sk-fs, 92px); letter-spacing: -0.01em; line-height: 0.95; }
+.sk-theme-studio .sk-el-heading h3 { letter-spacing: 0; line-height: 1.05; }
+.sk-theme-studio .sk-el strong { color: inherit; font-weight: 800; }
+.sk-theme-studio .sk-el-heading strong { font-weight: 800; }
+.sk-theme-studio .sk-el-text p,
+.sk-theme-studio .sk-el-bullets { line-height: 1.5; }
+.sk-theme-studio .sk-el-bullets li::marker { content: "\2013  "; color: var(--sk-accent); }
+
+/* Cover and close: flush left, headline dropped low with empty field above. */
+.sk-theme-studio .sk-layout-title { justify-items: start; text-align: left; grid-template: "." 1.6fr "title" auto "subtitle" auto "." 0.45fr / 1fr; gap: 28px; padding-left: 96px; padding-right: 96px; }
+.sk-theme-studio .sk-layout-title .sk-region { align-items: flex-start; }
+.sk-theme-studio .sk-layout-title .sk-region-title .sk-el-heading h1 { line-height: 0.88; }
+
+/* Cards: stat tiles with a 2px top rule. */
+.sk-theme-studio .sk-card { background: transparent; border-radius: 0; border-top: 2px solid var(--sk-accent); }
+.sk-theme-studio .sk-layout-grid-3 .sk-card { padding: 36px 36px 36px 0; }
+.sk-theme-studio .sk-card .sk-el-heading { --sk-fs: 52px; }
+
+/* Stats. */
+.sk-theme-studio .sk-stat-value { font-weight: 800; letter-spacing: -0.03em; line-height: 0.9; }
+.sk-theme-studio .sk-stat-label { font-weight: 600; }
+
+/* Big number: the punctuation slide, near-black on a full acid-yellow field. */
+.sk-theme-studio .sk-layout-big-number:not([data-bg-image]):not([style*="background"]) {
+  --sk-bg: #f5d200;
+  --sk-surface: #f0cc00;
+  --sk-text: #1c1c1c;
+  --sk-muted: #524a15;
+  --sk-accent: #1c1c1c;
+  --sk-accent2: #524a15;
+}
+.sk-theme-studio .sk-layout-big-number { justify-items: start; text-align: left; padding-left: 96px; padding-right: 96px; grid-template: "." 1.2fr "number" auto "caption" auto "." 0.4fr / 1fr; }
+.sk-theme-studio .sk-layout-big-number .sk-region { align-items: flex-start; }
+.sk-theme-studio .sk-layout-big-number .sk-stat-label { font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; line-height: 1; font-size: 64px; max-width: 1500px; }
+.sk-theme-studio .sk-layout-big-number .sk-region-caption .sk-el-text p { font-family: var(--sk-font-mono); font-size: var(--sk-size-sm); letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* Quote: uppercase heavy type, no quote marks, a mono attribution. */
+.sk-theme-studio .sk-layout-quote { padding: 110px 96px; }
+.sk-theme-studio .sk-el-quote blockquote p { font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1.02; font-size: var(--sk-fs, 76px); }
+.sk-theme-studio .sk-el-quote cite { font-family: var(--sk-font-mono); font-size: var(--sk-size-xs); letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* Two columns: a 2px divider between the panels. */
+.sk-theme-studio .sk-layout-two-column .sk-region-right { border-left: 2px solid var(--sk-accent2); padding-left: 88px; margin-left: -44px; }
+
+/* Code, images and labels: square, hairline framed, mono metadata. */
+.sk-theme-studio .sk-el-code pre { background: var(--sk-surface); border: 1px solid #3a3a37; border-radius: 0; }
+.sk-theme-studio .sk-el :not(pre) > code { border-radius: 0; }
+.sk-theme-studio .sk-el-image figcaption,
+.sk-theme-studio .sk-chart figcaption,
+.sk-theme-studio .sk-chart-legend { font-family: var(--sk-font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.sk-theme-studio .sk-chart-legend i { border-radius: 0; }
+.sk-theme-studio .sk-shape { font-weight: 800; text-transform: uppercase; }
+.sk-theme-studio .sk-shape-pill .sk-shape { border-radius: 0; }

@@ -1,0 +1,42 @@
+{
+  "name": "emerald-editorial",
+  "label": "Emerald Editorial",
+  "collection": "frontend-slides",
+  "description": "Magazine-cover playbill. Saturated emerald with deep navy ink and oat paper, heavy Bodoni Moda display at weight 900, tracked uppercase Manrope labels, double-rule ornaments bracketing the cover line, 4px ink rules, navy and paper tiles and not a single rounded corner. Confident, crisp motion. Good for leadership readouts, strategy briefings, planning reviews and product launches that want to feel considered rather than corporate.",
+  "dark": false,
+  "tokens": {
+    "color": {
+      "bg": "#3cd896",
+      "surface": "#f1e9d6",
+      "text": "#0f1a5c",
+      "muted": "#1b2774",
+      "accent": "#0f1a5c",
+      "accent2": "#3a4593"
+    },
+    "font": {
+      "heading": "\"Bodoni Moda\", \"Didot\", Georgia, serif",
+      "body": "\"Manrope\", \"Helvetica Neue\", sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "bodoni-moda",
+      "manrope",
+      "jetbrains-mono"
+    ],
+    "size": {
+      "xs": 24,
+      "sm": 26,
+      "md": 30,
+      "lg": 76,
+      "xl": 120,
+      "xxl": 144
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 180,
+      "base": 420,
+      "slow": 720,
+      "easing": "cubic-bezier(0.7, 0, 0.2, 1)"
+    }
+  }
+}

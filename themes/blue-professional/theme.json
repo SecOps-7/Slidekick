@@ -1,0 +1,42 @@
+{
+  "name": "blue-professional",
+  "label": "Blue Professional",
+  "description": "Consulting grade. Warm cream canvas, near-black Space Grotesk headlines over muted gray Inter body, one electric cobalt for every eyebrow rule, number and chart, softly tinted rounded cards with translucent cobalt borders, and quiet cover dots, a diagonal tint panel and concentric circles on open slides. Measured motion. Good for B2B pitches, consulting deliverables, investor reports and quarterly reviews.",
+  "dark": false,
+  "collection": "frontend-slides",
+  "tokens": {
+    "color": {
+      "bg": "#fdfae7",
+      "surface": "#f4f2e8",
+      "text": "#111111",
+      "muted": "#6b6b6b",
+      "accent": "#1e2bfa",
+      "accent2": "#6b74fb"
+    },
+    "font": {
+      "heading": "\"Space Grotesk\", system-ui, sans-serif",
+      "body": "\"Inter\", system-ui, sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "space-grotesk",
+      "inter",
+      "jetbrains-mono"
+    ],
+    "size": {
+      "xs": 22,
+      "sm": 27,
+      "md": 32,
+      "lg": 54,
+      "xl": 84,
+      "xxl": 124
+    },
+    "radius": 14,
+    "motion": {
+      "fast": 200,
+      "base": 500,
+      "slow": 800,
+      "easing": "cubic-bezier(0.25, 0.1, 0.25, 1)"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+/* Long Table: one rust ink on cream paper. A faint printed dot texture, uppercase grotesque
+   headlines over 1.5px rules, italic serif body, jumbo italic numerals, outline-only shapes. */
+.sk-theme-long-table .sk-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 1px 1px, rgba(181, 61, 42, 0.5) 0.7px, transparent 1.2px);
+  background-size: 4px 4px;
+  opacity: 0.13;
+}
+.sk-theme-long-table .sk-slide[data-bg-image]::before,
+.sk-theme-long-table .sk-layout-hero-image::before { display: none; }
+
+/* Type: uppercase Bricolage 800 with tight tracking; italic Newsreader body. */
+.sk-theme-long-table .sk-el-heading h1,
+.sk-theme-long-table .sk-el-heading h2,
+.sk-theme-long-table .sk-el-heading h3 { font-weight: 800; text-transform: uppercase; letter-spacing: -0.012em; line-height: 0.9; }
+.sk-theme-long-table .sk-el-heading h3 { line-height: 0.95; }
+.sk-theme-long-table .sk-el-heading em { font-family: var(--sk-font-body); text-transform: none; font-weight: 400; }
+.sk-theme-long-table .sk-el-text p,
+.sk-theme-long-table .sk-el-bullets { font-style: italic; font-weight: 400; line-height: 1.42; }
+.sk-theme-long-table .sk-el-text em,
+.sk-theme-long-table .sk-el-bullets em { font-style: normal; }
+.sk-theme-long-table .sk-el strong { font-weight: 600; }
+.sk-theme-long-table .sk-el-heading strong { font-weight: 800; color: inherit; }
+.sk-theme-long-table .sk-el-bullets li::marker { content: "\2014\00a0"; font-style: normal; color: var(--sk-accent); }
+
+/* Topbar divider: content titles sit on a 1.5px ink rule. */
+.sk-theme-long-table .sk-layout-title-body .sk-region-title,
+.sk-theme-long-table .sk-layout-two-column .sk-region-title,
+.sk-theme-long-table .sk-layout-grid-3 .sk-region-title,
+.sk-theme-long-table .sk-layout-live .sk-region-title { border-bottom: 1.5px solid var(--sk-text); padding-bottom: 24px; }
+
+/* Small italic chrome. */
+.sk-theme-long-table .sk-stat-label,
+.sk-theme-long-table .sk-el-image figcaption,
+.sk-theme-long-table .sk-chart-legend,
+.sk-theme-long-table .sk-chart figcaption { font-family: var(--sk-font-body); font-style: italic; }
+.sk-theme-long-table .sk-chart-axis { font-family: var(--sk-font-body); font-style: italic; }
+
+/* Cover: a big uppercase title over a rule, italic tagline beneath. */
+.sk-theme-long-table .sk-layout-title { justify-items: start; text-align: left; grid-template: "." 1fr "title" auto "subtitle" auto "." 0.55fr / 1fr; padding: 100px 120px 130px; }
+.sk-theme-long-table .sk-layout-title .sk-region { align-items: flex-start; }
+.sk-theme-long-table .sk-layout-title .sk-region-title { border-bottom: 1.5px solid var(--sk-text); padding-bottom: 36px; width: 100%; }
+.sk-theme-long-table .sk-layout-title .sk-region-title .sk-el-heading h1 { font-size: calc(var(--sk-fs, var(--sk-size-xl)) * 1.25); line-height: 0.9; }
+
+/* Jumbo italic numerals with a tracked label. */
+.sk-theme-long-table .sk-stat-value { font-family: var(--sk-font-body); font-style: italic; font-weight: 400; letter-spacing: -0.02em; line-height: 0.86; }
+.sk-theme-long-table .sk-layout-big-number .sk-stat-label {
+  font-family: var(--sk-font-heading);
+  font-style: normal;
+  font-weight: 700;
+  font-size: var(--sk-size-md);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sk-text);
+}
+.sk-theme-long-table .sk-layout-big-number .sk-region-caption { border-top: 1.5px solid var(--sk-text); padding-top: 24px; }
+
+/* Quote: uppercase grotesque, attribution over a rule. */
+.sk-theme-long-table .sk-el-quote blockquote p { font-weight: 700; text-transform: uppercase; letter-spacing: -0.012em; line-height: 0.98; }
+.sk-theme-long-table .sk-el-quote cite {
+  display: inline-block;
+  border-top: 1.5px solid var(--sk-text);
+  padding-top: 18px;
+  font-family: var(--sk-font-heading);
+  font-weight: 700;
+  font-size: var(--sk-size-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sk-text);
+}
+.sk-theme-long-table .sk-el-quote cite::before { content: ""; }
+
+/* Outlined cards: 1.5px ink, a solid hairline under the title and a dashed foot. */
+.sk-theme-long-table .sk-card { background: transparent; border: 1.5px solid var(--sk-text); border-radius: 0; padding: 36px 32px 28px; }
+.sk-theme-long-table .sk-card .sk-el-heading { --sk-fs: 44px; }
+.sk-theme-long-table .sk-card .sk-el-heading:first-child { border-bottom: 1px solid rgba(181, 61, 42, 0.32); padding-bottom: 20px; }
+.sk-theme-long-table .sk-card .sk-el-text { --sk-fs: 27px; color: var(--sk-text); }
+.sk-theme-long-table .sk-card .sk-el-text p { font-style: normal; }
+.sk-theme-long-table .sk-card::after { content: ""; margin-top: auto; border-top: 1px dashed rgba(181, 61, 42, 0.32); height: 12px; }
+
+/* Shapes are outlines only, never fills. */
+.sk-theme-long-table .sk-shape { background: transparent; border: 1.5px solid var(--sk-shape-fill); color: var(--sk-shape-fill); font-family: var(--sk-font-body); font-style: italic; font-weight: 400; }
+.sk-theme-long-table .sk-el-code pre { background: transparent; border: 1.5px solid var(--sk-text); }
+.sk-theme-long-table .sk-el :not(pre) > code { background: transparent; border: 1px solid rgba(181, 61, 42, 0.5); border-radius: 0; }
+.sk-theme-long-table .sk-el-image figure,
+.sk-theme-long-table .sk-el-image img { border-radius: 0; }
+.sk-theme-long-table .sk-chart-legend i { border-radius: 999px; }

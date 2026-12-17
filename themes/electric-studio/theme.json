@@ -1,0 +1,41 @@
+{
+  "name": "electric-studio",
+  "label": "Electric Studio",
+  "description": "Bold, clean and professional. Crisp white split against electric blue, heavy Manrope headlines, a black accent bar on the panel edge and small corner marks, with quotes set as the hero. Good for agency pitches, product strategy and client presentations.",
+  "collection": "frontend-slides",
+  "dark": false,
+  "tokens": {
+    "color": {
+      "bg": "#ffffff",
+      "surface": "#f1f3fb",
+      "text": "#0a0a0a",
+      "muted": "#5b5b66",
+      "accent": "#4361ee",
+      "accent2": "#0a0a0a"
+    },
+    "font": {
+      "heading": "\"Manrope\", system-ui, sans-serif",
+      "body": "\"Manrope\", system-ui, sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "manrope",
+      "jetbrains-mono"
+    ],
+    "size": {
+      "xs": 22,
+      "sm": 28,
+      "md": 34,
+      "lg": 54,
+      "xl": 88,
+      "xxl": 140
+    },
+    "radius": 4,
+    "motion": {
+      "fast": 180,
+      "base": 400,
+      "slow": 700,
+      "easing": "cubic-bezier(0.2, 0, 0, 1)"
+    }
+  }
+}

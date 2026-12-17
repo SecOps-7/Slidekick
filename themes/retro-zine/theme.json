@@ -1,0 +1,43 @@
+{
+  "name": "retro-zine",
+  "label": "Retro Zine",
+  "collection": "frontend-slides",
+  "description": "Riso-printed zine. Warm khaki paper with print grain, forest-green Bebas Neue headlines, Space Grotesk body and Caveat handwritten bylines, cream cards on offset green slabs, masking tape, drop caps and black marker highlights. Good for indie publications, music and arts brands, small-batch launches and community decks.",
+  "dark": false,
+  "tokens": {
+    "color": {
+      "bg": "#c8b99a",
+      "surface": "#f4efe6",
+      "text": "#1a1a1a",
+      "muted": "#3f3a2c",
+      "accent": "#00552e",
+      "accent2": "#006b3a"
+    },
+    "font": {
+      "heading": "\"Bebas Neue\", \"Oswald\", Impact, sans-serif",
+      "body": "\"Space Grotesk\", system-ui, sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "bebas-neue",
+      "space-grotesk",
+      "caveat",
+      "jetbrains-mono"
+    ],
+    "size": {
+      "xs": 20,
+      "sm": 23,
+      "md": 29,
+      "lg": 100,
+      "xl": 160,
+      "xxl": 210
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 220,
+      "base": 560,
+      "slow": 900,
+      "easing": "cubic-bezier(0.25, 0.8, 0.25, 1)"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "bold-signal",
+  "label": "Bold Signal",
+  "description": "Confident and high impact. A charcoal gradient, a signal-orange card as the focal point, heavy Archivo Black headlines with big section numerals and Space Grotesk body. Punchy motion. Good for pitches, launches and keynote openers.",
+  "collection": "frontend-slides",
+  "dark": true,
+  "tokens": {
+    "color": {
+      "bg": "#1a1a1a",
+      "surface": "#282828",
+      "text": "#ffffff",
+      "muted": "#a3a3a3",
+      "accent": "#ff5722",
+      "accent2": "#ffab91"
+    },
+    "font": {
+      "heading": "\"Archivo Black\", \"Archivo\", system-ui, sans-serif",
+      "body": "\"Space Grotesk\", system-ui, sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "archivo-black",
+      "space-grotesk",
+      "jetbrains-mono"
+    ],
+    "size": {
+      "xs": 22,
+      "sm": 28,
+      "md": 34,
+      "lg": 54,
+      "xl": 90,
+      "xxl": 148
+    },
+    "radius": 4,
+    "motion": {
+      "fast": 170,
+      "base": 360,
+      "slow": 640,
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    }
+  }
+}

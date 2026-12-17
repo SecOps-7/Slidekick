@@ -1,0 +1,106 @@
+/* Mat: a wood-brown glow warms the bottom right of the green field, hairline chrome bands
+   frame content pages, cream paper cards sit inset on the green and orange is punctuation only. */
+.sk-theme-mat .sk-slide {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--sk-text) 14%, transparent), color-mix(in srgb, var(--sk-text) 14%, transparent)),
+    linear-gradient(color-mix(in srgb, var(--sk-text) 14%, transparent), color-mix(in srgb, var(--sk-text) 14%, transparent));
+  background-size: calc(100% - 212px) 1px, calc(100% - 212px) 1px;
+  background-position: 106px 72px, 106px calc(100% - 72px);
+  background-repeat: no-repeat;
+}
+.sk-theme-mat .sk-layout-title,
+.sk-theme-mat .sk-layout-quote,
+.sk-theme-mat .sk-layout-big-number,
+.sk-theme-mat .sk-layout-full-bleed { background-image: none; }
+.sk-theme-mat .sk-slide[data-bg-image] { background-size: cover; background-position: center; }
+.sk-theme-mat .sk-slide::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 55%;
+  height: 70%;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 70% 80%, rgba(122, 78, 36, 0.34) 0%, rgba(80, 50, 20, 0.16) 40%, transparent 70%);
+}
+.sk-theme-mat .sk-slide[data-bg-image]::before,
+.sk-theme-mat .sk-layout-hero-image::before { display: none; }
+
+/* Type: heavy mixed-case display with negative tracking, plain DM Sans body. */
+.sk-theme-mat .sk-el-heading h1 { font-weight: 800; letter-spacing: -0.025em; line-height: 0.92; }
+.sk-theme-mat .sk-el-heading h2 { font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+.sk-theme-mat .sk-el-heading h3 { font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; }
+.sk-theme-mat .sk-el-heading strong { color: inherit; font-weight: 800; }
+.sk-theme-mat .sk-el em { font-style: normal; color: var(--sk-accent); }
+.sk-theme-mat .sk-el-text p,
+.sk-theme-mat .sk-el-bullets { font-weight: 400; line-height: 1.55; }
+.sk-theme-mat .sk-el-bullets ul { padding-left: 1.4em; }
+.sk-theme-mat .sk-el-bullets li::marker { content: "\2014\00a0"; font-family: var(--sk-font-mono); color: var(--sk-accent); }
+
+/* Kicker beat: a 32px orange hairline above content headlines. */
+.sk-theme-mat .sk-layout-title-body .sk-region-title::before,
+.sk-theme-mat .sk-layout-two-column .sk-region-title::before,
+.sk-theme-mat .sk-layout-grid-3 .sk-region-title::before,
+.sk-theme-mat .sk-layout-live .sk-region-title::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--sk-accent);
+}
+
+/* DM Mono chrome, uppercase and tracked. */
+.sk-theme-mat .sk-stat-label,
+.sk-theme-mat .sk-el-quote cite,
+.sk-theme-mat .sk-el-image figcaption,
+.sk-theme-mat .sk-chart-legend,
+.sk-theme-mat .sk-chart figcaption {
+  font-family: var(--sk-font-mono);
+  font-size: var(--sk-size-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.sk-theme-mat .sk-chart-axis { font-family: var(--sk-font-mono); }
+.sk-theme-mat .sk-el-quote cite { color: var(--sk-accent); }
+.sk-theme-mat .sk-el-quote cite::before { content: ""; }
+
+/* Cover: chromeless, flush left, massive mixed-case display. */
+.sk-theme-mat .sk-layout-title { justify-items: start; text-align: left; grid-template: "." 1fr "title" auto "subtitle" auto "." 0.7fr / 1fr; padding: 110px 106px; }
+.sk-theme-mat .sk-layout-title .sk-region { align-items: flex-start; }
+.sk-theme-mat .sk-layout-title .sk-region-title .sk-el-heading h1 { font-size: calc(var(--sk-fs, var(--sk-size-xl)) * 1.5); letter-spacing: -0.03em; line-height: 0.88; }
+
+/* Numbers stay cream; orange is never a headline colour. */
+.sk-theme-mat .sk-stat-value { color: var(--sk-text); font-weight: 800; letter-spacing: -0.025em; }
+.sk-theme-mat .sk-layout-big-number .sk-stat-label { font-family: var(--sk-font-heading); font-size: var(--sk-size-lg); font-weight: 600; text-transform: none; letter-spacing: -0.015em; color: var(--sk-text); }
+
+/* Quote: an oversized orange quote glyph above semi-bold display. */
+.sk-theme-mat .sk-el-quote blockquote::before {
+  content: "\201C";
+  display: block;
+  font-family: var(--sk-font-heading);
+  font-weight: 800;
+  font-size: 154px;
+  line-height: 0.6;
+  height: 64px;
+  color: var(--sk-accent);
+}
+.sk-theme-mat .sk-el-quote blockquote p { font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+
+/* Info cards: warm paper inset on the green, no border, no shadow. */
+.sk-theme-mat .sk-card {
+  --sk-text: #1e2820;
+  --sk-muted: #4f554b;
+  --sk-accent: #8f4f1d;
+  background: #ede6d0;
+  color: #1e2820;
+  border-radius: 0;
+}
+.sk-theme-mat .sk-card .sk-el-heading { --sk-fs: 46px; }
+.sk-theme-mat .sk-card .sk-el-text { --sk-fs: 28px; }
+.sk-theme-mat .sk-layout-two-column .sk-region-right { border-left: 1px solid color-mix(in srgb, var(--sk-text) 14%, transparent); padding-left: 88px; margin-left: -44px; }
+
+.sk-theme-mat .sk-el-code pre { background: var(--sk-surface); border: 1px solid color-mix(in srgb, var(--sk-text) 14%, transparent); }
+.sk-theme-mat .sk-el :not(pre) > code { background: var(--sk-surface); border-radius: 0; }
+.sk-theme-mat .sk-shape-pill .sk-shape { border-radius: 0; font-family: var(--sk-font-mono); font-weight: 400; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.75em; }
+.sk-theme-mat .sk-chart-legend i { border-radius: 0; }

@@ -1,0 +1,43 @@
+{
+  "name": "monochrome",
+  "label": "Monochrome",
+  "collection": "frontend-slides",
+  "description": "Ivory ledger in black ink. Cream paper with no colour at all, ultra-light Jost headlines, Lora italic for quotes and emphasis, tracked JetBrains Mono labels, 1px black chrome rules, short 36px rule accents, graphite em-dash bullets and softly rounded insight cards. Measured motion. Good for research synthesis, white papers, long-form reports, policy briefs and any deck that wants its words to be the only thing on the page.",
+  "dark": false,
+  "tokens": {
+    "color": {
+      "bg": "#fafadf",
+      "surface": "#f5f0e4",
+      "text": "#1a1a16",
+      "muted": "#5e5e54",
+      "accent": "#1a1a16",
+      "accent2": "#8a8a80"
+    },
+    "font": {
+      "heading": "\"Jost\", \"Futura\", \"Helvetica Neue\", sans-serif",
+      "body": "\"Jost\", \"Futura\", \"Helvetica Neue\", sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "jost",
+      "lora",
+      "lora-italic",
+      "jetbrains-mono"
+    ],
+    "size": {
+      "xs": 22,
+      "sm": 26,
+      "md": 32,
+      "lg": 62,
+      "xl": 96,
+      "xxl": 112
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 280,
+      "base": 640,
+      "slow": 900,
+      "easing": "cubic-bezier(0.65, 0, 0.35, 1)"
+    }
+  }
+}

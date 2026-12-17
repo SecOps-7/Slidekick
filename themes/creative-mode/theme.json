@@ -1,0 +1,42 @@
+{
+  "name": "creative-mode",
+  "label": "Creative Mode",
+  "collection": "frontend-slides",
+  "description": "Neo-brutalist studio deck. Warm cream paper, 4px ink borders and hard offset shadows, uppercase Archivo Black headlines over Space Grotesk with JetBrains Mono labels, and flat colour blocks in forest green, hot pink, burnt orange and sunshine yellow. Good for creative agency pitches, design studio credentials, brand and art-direction reviews and talks that lead with taste.",
+  "dark": false,
+  "tokens": {
+    "color": {
+      "bg": "#efe9d9",
+      "surface": "#e4dcc4",
+      "text": "#0f0f0f",
+      "muted": "#2a2a2a",
+      "accent": "#136636",
+      "accent2": "#c94d8a"
+    },
+    "font": {
+      "heading": "\"Archivo Black\", \"Archivo\", system-ui, sans-serif",
+      "body": "\"Space Grotesk\", system-ui, sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "archivo-black",
+      "space-grotesk",
+      "jetbrains-mono"
+    ],
+    "size": {
+      "xs": 20,
+      "sm": 24,
+      "md": 30,
+      "lg": 84,
+      "xl": 150,
+      "xxl": 180
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 160,
+      "base": 340,
+      "slow": 600,
+      "easing": "cubic-bezier(0.2, 0.9, 0.1, 1)"
+    }
+  }
+}

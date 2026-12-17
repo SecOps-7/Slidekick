@@ -1,0 +1,41 @@
+{
+  "name": "editorial-forest",
+  "label": "Editorial Forest",
+  "collection": "frontend-slides",
+  "description": "Quiet literary quarterly. Oat-cream paper with deep forest green and dusty rose, Source Serif 4 headlines at a calm medium weight, tracked JetBrains Mono captions, 2px hairline rules, a rose monogram ring on green covers and colour-block tiles with no shadows. Unhurried motion. Good for quarterly reviews, internal readouts, studio updates, research recaps and team retrospectives.",
+  "dark": false,
+  "tokens": {
+    "color": {
+      "bg": "#efe7d4",
+      "surface": "#e6dcc4",
+      "text": "#1a1a17",
+      "muted": "#3a5a36",
+      "accent": "#2e4a2a",
+      "accent2": "#b8607b"
+    },
+    "font": {
+      "heading": "\"Source Serif 4\", \"Source Serif Pro\", Georgia, serif",
+      "body": "\"Source Serif 4\", \"Source Serif Pro\", Georgia, serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, Menlo, monospace"
+    },
+    "fonts": [
+      "source-serif-4",
+      "jetbrains-mono"
+    ],
+    "size": {
+      "xs": 24,
+      "sm": 26,
+      "md": 32,
+      "lg": 60,
+      "xl": 96,
+      "xxl": 132
+    },
+    "radius": 6,
+    "motion": {
+      "fast": 240,
+      "base": 520,
+      "slow": 900,
+      "easing": "cubic-bezier(0.45, 0, 0.15, 1)"
+    }
+  }
+}

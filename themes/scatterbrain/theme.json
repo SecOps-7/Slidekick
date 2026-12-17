@@ -1,0 +1,45 @@
+{
+  "name": "scatterbrain",
+  "label": "Scatterbrain",
+  "description": "Workshop wall. Cream desk paper with a faint grid, pastel sticky notes pinned with thumbtacks and masking tape, chunky Shrikhand headlines, Zilla Slab body, Caveat handwriting and pencil doodles in the corners. Bouncy motion. Good for brainstorms, workshops, design-thinking sessions and creative pitches that should read as thinking in progress.",
+  "dark": false,
+  "collection": "frontend-slides",
+  "tokens": {
+    "color": {
+      "bg": "#faf8f3",
+      "surface": "#ffe066",
+      "text": "#2d2a26",
+      "muted": "#5c5750",
+      "accent": "#b42a2a",
+      "accent2": "#1864ab"
+    },
+    "font": {
+      "heading": "\"Shrikhand\", \"Zilla Slab\", Georgia, serif",
+      "body": "\"Zilla Slab\", Georgia, serif",
+      "mono": "\"Courier Prime\", \"Courier New\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "shrikhand",
+      "zilla-slab",
+      "zilla-slab-700",
+      "caveat",
+      "courier-prime"
+    ],
+    "size": {
+      "xs": 22,
+      "sm": 28,
+      "md": 32,
+      "lg": 50,
+      "xl": 88,
+      "xxl": 128
+    },
+    "radius": 2,
+    "motion": {
+      "fast": 200,
+      "base": 420,
+      "slow": 720,
+      "easing": "cubic-bezier(0.34, 1.4, 0.64, 1)",
+      "bounce": 0.3
+    }
+  }
+}

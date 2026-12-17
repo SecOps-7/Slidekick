@@ -1,0 +1,42 @@
+{
+  "name": "mat",
+  "label": "Mat",
+  "collection": "frontend-slides",
+  "description": "Mid-century workbench. Dark sage green warmed by a low wood-brown glow from the bottom right, bone cream type, one burnt-orange accent, heavy mixed-case Bricolage Grotesque, DM Sans body, DM Mono labels, hairline chrome bands, orange em-dash bullets and cream paper cards inset on the green. Calm motion. Good for design studios, architecture and interiors, craft and furniture brands, and advisory decks that want an analog feel.",
+  "dark": true,
+  "tokens": {
+    "color": {
+      "bg": "#232e26",
+      "surface": "#2e3d30",
+      "text": "#f0e8d2",
+      "muted": "#a8a592",
+      "accent": "#e0955a",
+      "accent2": "#c07030"
+    },
+    "font": {
+      "heading": "\"Bricolage Grotesque\", \"Helvetica Neue\", sans-serif",
+      "body": "\"DM Sans\", \"Helvetica Neue\", sans-serif",
+      "mono": "\"DM Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "bricolage-grotesque",
+      "dm-sans",
+      "dm-mono"
+    ],
+    "size": {
+      "xs": 22,
+      "sm": 26,
+      "md": 32,
+      "lg": 72,
+      "xl": 112,
+      "xxl": 120
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 220,
+      "base": 480,
+      "slow": 820,
+      "easing": "cubic-bezier(0.25, 0.1, 0.25, 1)"
+    }
+  }
+}

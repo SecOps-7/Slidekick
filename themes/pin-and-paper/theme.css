@@ -1,0 +1,138 @@
+/* Pin & Paper: yellow legal-pad paper with grain, cream cards with hard ink shadows,
+   safety pins drawn in CSS, Caveat margin notes and DM Mono archive tags. */
+.sk-theme-pin-and-paper .sk-slide {
+  background-image:
+    radial-gradient(120% 90% at 20% 10%, rgba(255, 255, 255, 0.2), transparent 60%),
+    radial-gradient(140% 100% at 80% 95%, rgba(0, 0, 0, 0.06), transparent 55%);
+}
+.sk-theme-pin-and-paper .sk-slide[data-bg-image] { background-size: cover; }
+/* Paper grain. */
+.sk-theme-pin-and-paper .sk-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(60, 50, 0, 0.16) 0.8px, transparent 1.3px),
+    radial-gradient(rgba(255, 255, 255, 0.25) 0.8px, transparent 1.3px),
+    repeating-linear-gradient(97deg, rgba(60, 50, 0, 0.025) 0 2px, transparent 2px 7px);
+  background-size: 5px 7px, 7px 5px, auto;
+  background-position: 0 0, 2px 3px, 0 0;
+  mix-blend-mode: multiply;
+  opacity: 0.7;
+}
+.sk-theme-pin-and-paper .sk-slide[data-bg-image]::before,
+.sk-theme-pin-and-paper .sk-slide[data-bg-image]::after,
+.sk-theme-pin-and-paper .sk-layout-hero-image::before,
+.sk-theme-pin-and-paper .sk-layout-hero-image::after { display: none; }
+
+/* A large closed safety pin on the cover, tilted off-axis: two wires, a clasp cap, a coil. */
+.sk-theme-pin-and-paper .sk-layout-title::after {
+  content: "";
+  position: absolute;
+  right: 150px;
+  top: 130px;
+  width: 440px;
+  height: 64px;
+  z-index: 0;
+  pointer-events: none;
+  box-sizing: border-box;
+  border: 6px solid var(--sk-text);
+  border-left-width: 0;
+  border-radius: 0 32px 32px 0;
+  background:
+    linear-gradient(var(--sk-text), var(--sk-text)) 0 0 / 92px 100% no-repeat;
+  box-shadow: 30px 0 0 -14px var(--sk-bg), 30px 0 0 -8px var(--sk-text);
+  transform: rotate(-14deg);
+}
+/* Headlines: printed, heavy, tight. */
+.sk-theme-pin-and-paper .sk-el-heading h1,
+.sk-theme-pin-and-paper .sk-el-heading h2 { font-weight: 700; letter-spacing: -0.035em; line-height: 0.98; }
+.sk-theme-pin-and-paper .sk-el-heading h3 { font-weight: 700; letter-spacing: -0.02em; }
+.sk-theme-pin-and-paper .sk-layout-title { justify-items: start; text-align: left; grid-template: "." 1fr "title" auto "subtitle" auto "." 0.8fr / 1fr; }
+.sk-theme-pin-and-paper .sk-layout-title .sk-region { align-items: flex-start; }
+/* Subtitles read as a handwritten margin note. */
+.sk-theme-pin-and-paper .sk-layout-title .sk-region-subtitle .sk-el-text p {
+  font-family: "Caveat", cursive;
+  font-weight: 600;
+  font-size: 66px;
+  line-height: 1.05;
+  transform: rotate(-2deg);
+  transform-origin: left center;
+}
+.sk-theme-pin-and-paper .sk-layout-title-body .sk-region-title,
+.sk-theme-pin-and-paper .sk-layout-two-column .sk-region-title,
+.sk-theme-pin-and-paper .sk-layout-grid-3 .sk-region-title,
+.sk-theme-pin-and-paper .sk-layout-live .sk-region-title { border-bottom: 2px dashed color-mix(in oklab, var(--sk-text) 50%, transparent); padding-bottom: 22px; }
+.sk-theme-pin-and-paper .sk-el strong { color: var(--sk-text); font-weight: 700; text-decoration: underline 3px; text-underline-offset: 0.15em; }
+
+.sk-theme-pin-and-paper .sk-el-bullets li::marker { content: "\2192  "; font-family: "Caveat", cursive; font-weight: 700; color: var(--sk-text); }
+.sk-theme-pin-and-paper .sk-el-bullets ol li::marker { content: counter(list-item) ".  "; font-size: 1.4em; }
+.sk-theme-pin-and-paper .sk-el-bullets li + li { border-top: 2px dashed color-mix(in oklab, var(--sk-text) 35%, transparent); padding-top: 0.45em; }
+
+/* Pinned cards: cream paper, ink border, hard offset shadow, a pin across the top. */
+.sk-theme-pin-and-paper .sk-card {
+  background: var(--sk-surface);
+  border: 2px solid var(--sk-text);
+  border-radius: 4px;
+  box-shadow: 6px 7px 0 0 var(--sk-text);
+}
+.sk-theme-pin-and-paper .sk-region-b.sk-card { background: #f5eca0; }
+.sk-theme-pin-and-paper .sk-region-c.sk-card { background: #fbe6a4; transform: rotate(0.8deg); }
+.sk-theme-pin-and-paper .sk-card::before {
+  content: "";
+  position: absolute;
+  left: 40px;
+  top: -18px;
+  width: 170px;
+  height: 28px;
+  box-sizing: border-box;
+  pointer-events: none;
+  border: 4px solid var(--sk-text);
+  border-left-width: 0;
+  border-radius: 0 14px 14px 0;
+  background: linear-gradient(var(--sk-text), var(--sk-text)) 0 0 / 38px 100% no-repeat;
+  box-shadow: 13px 0 0 -6px var(--sk-surface), 13px 0 0 -3px var(--sk-text);
+  transform: rotate(-9deg);
+}
+.sk-theme-pin-and-paper .sk-region-b.sk-card::before { left: auto; right: 46px; transform: rotate(7deg); }
+.sk-theme-pin-and-paper .sk-card .sk-el-heading { --sk-fs: 44px; }
+.sk-theme-pin-and-paper .sk-card .sk-el-text { color: var(--sk-text); }
+
+/* Stats: heavy printed figure, a handwritten label. */
+.sk-theme-pin-and-paper .sk-stat-value { color: var(--sk-text); letter-spacing: -0.05em; }
+.sk-theme-pin-and-paper .sk-layout-big-number .sk-stat-value { font-size: var(--sk-fs, 400px); }
+.sk-theme-pin-and-paper .sk-layout-big-number .sk-stat-label { font-family: "Caveat", cursive; font-weight: 600; font-size: 64px; line-height: 1.05; transform: rotate(-1.5deg); }
+
+/* Quote: a pinned cream panel with an oversized script quote mark. */
+.sk-theme-pin-and-paper .sk-el-quote blockquote {
+  position: relative;
+  padding: 70px 90px 64px;
+  background: var(--sk-surface);
+  border: 2px solid var(--sk-text);
+  border-radius: 4px;
+  box-shadow: 8px 9px 0 0 var(--sk-text);
+}
+.sk-theme-pin-and-paper .sk-el-quote blockquote::before {
+  content: "\201C";
+  position: absolute;
+  left: 20px;
+  top: -40px;
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+  font-size: 300px;
+  line-height: 0.6;
+  color: var(--sk-text);
+}
+.sk-theme-pin-and-paper .sk-el-quote blockquote p { font-weight: 500; letter-spacing: -0.02em; }
+.sk-theme-pin-and-paper .sk-el-quote cite,
+.sk-theme-pin-and-paper .sk-stat-label,
+.sk-theme-pin-and-paper .sk-el-image figcaption,
+.sk-theme-pin-and-paper .sk-chart-legend { font-family: var(--sk-font-mono); font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; }
+.sk-theme-pin-and-paper .sk-el-quote cite { font-size: 20px; }
+
+.sk-theme-pin-and-paper .sk-el-code pre { background: var(--sk-surface); border: 2px solid var(--sk-text); box-shadow: 6px 7px 0 0 var(--sk-text); }
+.sk-theme-pin-and-paper .sk-el :not(pre) > code { background: var(--sk-surface); border: 1.5px solid var(--sk-text); }
+.sk-theme-pin-and-paper .sk-shape { border: 2px solid var(--sk-text); box-shadow: 4px 5px 0 0 var(--sk-text); }
+.sk-theme-pin-and-paper .sk-shape-pill .sk-shape { font-family: "Caveat", cursive; font-size: 1.3em; }

@@ -1,0 +1,93 @@
+/* Paper & Ink: fine double rules, a diamond ornament, drop caps and ruled pull quotes. */
+.sk-theme-paper-and-ink .sk-slide::before {
+  content: "";
+  position: absolute;
+  left: 140px;
+  right: 140px;
+  top: 58px;
+  height: 5px;
+  z-index: 0;
+  pointer-events: none;
+  border-top: 1px solid var(--sk-text);
+  border-bottom: 1px solid var(--sk-text);
+}
+.sk-theme-paper-and-ink .sk-slide::after {
+  content: "\25C6";
+  position: absolute;
+  left: 140px;
+  right: 140px;
+  bottom: 44px;
+  height: 24px;
+  z-index: 0;
+  pointer-events: none;
+  text-align: center;
+  font: 16px/24px var(--sk-font-body);
+  color: var(--sk-accent);
+  background: linear-gradient(90deg, color-mix(in oklab, var(--sk-text) 45%, transparent) calc(50% - 28px), transparent calc(50% - 28px) calc(50% + 28px), color-mix(in oklab, var(--sk-text) 45%, transparent) calc(50% + 28px)) center / 100% 1px no-repeat;
+}
+.sk-theme-paper-and-ink .sk-slide[data-bg-image]::before,
+.sk-theme-paper-and-ink .sk-slide[data-bg-image]::after,
+.sk-theme-paper-and-ink .sk-layout-hero-image::before,
+.sk-theme-paper-and-ink .sk-layout-hero-image::after,
+.sk-theme-paper-and-ink .sk-layout-full-bleed::before,
+.sk-theme-paper-and-ink .sk-layout-full-bleed::after { display: none; }
+
+.sk-theme-paper-and-ink .sk-el-heading h1,
+.sk-theme-paper-and-ink .sk-el-heading h2 { font-weight: 600; letter-spacing: -0.01em; line-height: 1.02; }
+.sk-theme-paper-and-ink .sk-el-heading h3 { font-weight: 600; font-style: italic; font-size: var(--sk-fs, calc(var(--sk-size-md) * 1.25)); }
+.sk-theme-paper-and-ink .sk-el-text p,
+.sk-theme-paper-and-ink .sk-el-bullets { line-height: 1.5; }
+.sk-theme-paper-and-ink .sk-layout-title .sk-region-title .sk-el-heading h1 { font-weight: 500; font-size: calc(var(--sk-fs, var(--sk-size-xl)) * 1.12); letter-spacing: -0.015em; }
+.sk-theme-paper-and-ink .sk-layout-title .sk-region-title::after {
+  content: "";
+  display: block;
+  width: 160px;
+  height: 1px;
+  margin: 44px auto 0;
+  background: var(--sk-accent);
+}
+.sk-theme-paper-and-ink .sk-layout-title .sk-region-subtitle .sk-el-text p { font-style: italic; color: var(--sk-muted); }
+/* An elegant rule under section titles: a hairline with a short crimson lead. */
+.sk-theme-paper-and-ink .sk-layout-title-body .sk-region-title::after,
+.sk-theme-paper-and-ink .sk-layout-two-column .sk-region-title::after,
+.sk-theme-paper-and-ink .sk-layout-grid-3 .sk-region-title::after {
+  content: "";
+  display: block;
+  height: 3px;
+  margin-top: 6px;
+  background:
+    linear-gradient(var(--sk-accent), var(--sk-accent)) 0 0 / 96px 3px no-repeat,
+    linear-gradient(var(--sk-text), var(--sk-text)) 0 1px / 100% 1px no-repeat;
+}
+/* Drop caps on the opening paragraph. */
+.sk-theme-paper-and-ink .sk-layout-title-body .sk-region-body > .sk-el-text:first-child p:first-child::first-letter,
+.sk-theme-paper-and-ink .sk-layout-two-column .sk-region-left > .sk-el-text:first-child p:first-child::first-letter {
+  float: left;
+  font-family: var(--sk-font-heading);
+  font-weight: 600;
+  font-size: 3.6em;
+  line-height: 0.82;
+  padding: 0.06em 0.1em 0 0;
+  color: var(--sk-accent);
+}
+.sk-theme-paper-and-ink .sk-el-bullets li::marker { content: "\25C6  "; color: var(--sk-accent); font-size: 0.55em; }
+.sk-theme-paper-and-ink .sk-card { background: transparent; border-radius: 0; border-top: 4px double var(--sk-text); padding: 36px 8px 0; }
+.sk-theme-paper-and-ink .sk-stat-value { color: var(--sk-accent); font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
+.sk-theme-paper-and-ink .sk-layout-big-number .sk-stat-label { font-family: var(--sk-font-heading); font-style: italic; }
+/* Pull quote: ruled above and below, a crimson mark, small-caps attribution. */
+.sk-theme-paper-and-ink .sk-layout-quote .sk-region { align-items: center; text-align: center; }
+.sk-theme-paper-and-ink .sk-el-quote blockquote { border-top: 1px solid var(--sk-text); border-bottom: 1px solid var(--sk-text); padding: 20px 40px 48px; }
+.sk-theme-paper-and-ink .sk-el-quote blockquote::before {
+  content: "\201C";
+  display: block;
+  font-family: var(--sk-font-heading);
+  font-size: 180px;
+  font-weight: 600;
+  line-height: 0.8;
+  height: 92px;
+  color: var(--sk-accent);
+}
+.sk-theme-paper-and-ink .sk-el-quote blockquote p { font-style: italic; font-weight: 500; line-height: 1.14; }
+.sk-theme-paper-and-ink .sk-el-quote cite { font-variant: small-caps; letter-spacing: 0.1em; font-size: var(--sk-size-sm); color: var(--sk-muted); }
+.sk-theme-paper-and-ink .sk-el-quote cite::before { content: "\25C6\00a0\00a0"; color: var(--sk-accent); font-size: 0.6em; vertical-align: 0.2em; }
+.sk-theme-paper-and-ink .sk-el-code pre { background: var(--sk-surface); border: 0; border-top: 1px solid var(--sk-text); border-bottom: 1px solid var(--sk-text); }

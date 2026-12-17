@@ -1,0 +1,43 @@
+{
+  "name": "cartesian",
+  "label": "Cartesian",
+  "collection": "frontend-slides",
+  "description": "Quiet museum catalogue. Warm sandstone paper, regular-weight Playfair Display headlines over Inter, warm taupe labels, single hairline rules and faint compass-drawn rings and guide lines behind the content. Calm, unhurried motion. Good for investment theses, white papers, advisory and research work and any deck where restraint is the message.",
+  "dark": false,
+  "tokens": {
+    "color": {
+      "bg": "#ede8e0",
+      "surface": "#e2dbd1",
+      "text": "#1a1a1a",
+      "muted": "#5a5a5a",
+      "accent": "#655c53",
+      "accent2": "#7d746b"
+    },
+    "font": {
+      "heading": "\"Playfair Display\", Georgia, serif",
+      "body": "\"Inter\", system-ui, sans-serif",
+      "mono": "\"IBM Plex Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "playfair-display",
+      "playfair-display-italic",
+      "inter",
+      "ibm-plex-mono"
+    ],
+    "size": {
+      "xs": 20,
+      "sm": 25,
+      "md": 31,
+      "lg": 62,
+      "xl": 104,
+      "xxl": 150
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 300,
+      "base": 650,
+      "slow": 1000,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    }
+  }
+}

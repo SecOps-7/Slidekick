@@ -1,0 +1,143 @@
+/* Stencil & Tablet: uppercase stencil type at poster scale, rounded colour-block tablets, a black divider for big numbers. */
+
+/* Headlines: Stardos Stencil, uppercase, tight. */
+.sk-theme-stencil-tablet .sk-el-heading h1,
+.sk-theme-stencil-tablet .sk-el-heading h2,
+.sk-theme-stencil-tablet .sk-el-heading h3 { font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; line-height: 0.92; }
+.sk-theme-stencil-tablet .sk-el-heading h2 { font-size: var(--sk-fs, 92px); }
+.sk-theme-stencil-tablet .sk-el-heading h3 { letter-spacing: 0.02em; line-height: 1.05; }
+.sk-theme-stencil-tablet .sk-el-text p,
+.sk-theme-stencil-tablet .sk-el-bullets { line-height: 1.4; }
+/* Emphasis in body switches to heavy condensed caps rather than bold Inter. */
+.sk-theme-stencil-tablet .sk-el-text strong,
+.sk-theme-stencil-tablet .sk-el-bullets strong {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 1.08em;
+}
+.sk-theme-stencil-tablet .sk-el-bullets li::marker { content: "\25A0  "; color: var(--sk-accent); font-size: 0.8em; }
+
+/* Cover: flush left at poster scale, a heavy condensed label beneath, an orange cover mark bottom left. */
+.sk-theme-stencil-tablet .sk-layout-title { justify-items: start; text-align: left; grid-template: "." 1fr "title" auto "subtitle" auto "." 0.75fr / 1fr; gap: 40px; }
+.sk-theme-stencil-tablet .sk-layout-title .sk-region { align-items: flex-start; }
+.sk-theme-stencil-tablet .sk-layout-title .sk-region-title .sk-el-heading h1 { line-height: 0.84; letter-spacing: -0.015em; }
+.sk-theme-stencil-tablet .sk-layout-title .sk-region-subtitle .sk-el-text p {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+}
+.sk-theme-stencil-tablet .sk-layout-title::after {
+  content: "";
+  position: absolute;
+  left: 140px;
+  bottom: 84px;
+  width: 56px;
+  height: 56px;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 14px;
+  background: #ee7a2e;
+  box-shadow: 72px 0 0 #2d7e73, 144px 0 0 #d8a93b;
+}
+.sk-theme-stencil-tablet .sk-slide[data-bg-image]::after { display: none; }
+
+/* Standard headlines sit on a heavy ink rule. */
+.sk-theme-stencil-tablet .sk-layout-title-body .sk-region-title,
+.sk-theme-stencil-tablet .sk-layout-two-column .sk-region-title,
+.sk-theme-stencil-tablet .sk-layout-grid-3 .sk-region-title { border-bottom: 3px solid var(--sk-text); padding-bottom: 22px; }
+
+/* Tablets: rounded colour blocks, each opening with a giant stencil numeral. */
+.sk-theme-stencil-tablet .sk-card {
+  --sk-accent: var(--sk-text);
+  --sk-muted: var(--sk-text);
+  border-radius: 26px;
+  background: #ee7a2e;
+  color: var(--sk-text);
+}
+.sk-theme-stencil-tablet .sk-layout-grid-3 .sk-card { padding: 34px 36px 40px; }
+.sk-theme-stencil-tablet .sk-region-b.sk-card {
+  --sk-text: #e2dcc9;
+  background: #23655c;
+}
+.sk-theme-stencil-tablet .sk-region-c.sk-card { background: #d8a93b; }
+.sk-theme-stencil-tablet .sk-layout-grid-3 .sk-card::before {
+  content: "01";
+  display: block;
+  font-family: var(--sk-font-heading);
+  font-weight: 700;
+  font-size: 150px;
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.sk-theme-stencil-tablet .sk-layout-grid-3 .sk-region-b.sk-card::before { content: "02"; }
+.sk-theme-stencil-tablet .sk-layout-grid-3 .sk-region-c.sk-card::before { content: "03"; }
+.sk-theme-stencil-tablet .sk-card .sk-el-heading { --sk-fs: 44px; }
+.sk-theme-stencil-tablet .sk-card .sk-el-text { color: var(--sk-muted); }
+
+/* Big number: the section divider, an orange stencil numeral on a black field. */
+.sk-theme-stencil-tablet .sk-layout-big-number:not([data-bg-image]):not([style*="background"]) {
+  --sk-bg: #000000;
+  --sk-surface: #1a1a1a;
+  --sk-text: #e2dcc9;
+  --sk-muted: #a39e91;
+  --sk-accent: #ee7a2e;
+  --sk-accent2: #d8a93b;
+}
+.sk-theme-stencil-tablet .sk-stat-value { font-weight: 700; letter-spacing: -0.02em; }
+.sk-theme-stencil-tablet .sk-layout-big-number .sk-stat-value { font-size: var(--sk-fs, 440px); line-height: 0.82; }
+.sk-theme-stencil-tablet .sk-layout-big-number .sk-stat-label { font-family: var(--sk-font-heading); font-weight: 700; text-transform: uppercase; font-size: 56px; line-height: 0.98; margin-top: 28px; }
+.sk-theme-stencil-tablet .sk-layout-big-number .sk-region-caption .sk-el-text p {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 28px;
+}
+
+/* Quote: a magenta panel with a heavy quote mark beside stencil text. */
+.sk-theme-stencil-tablet .sk-el-quote blockquote {
+  --sk-muted: var(--sk-text);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 44px;
+  padding: 64px 80px 60px 64px;
+  border-radius: 26px;
+  background: #c73b7a;
+  color: #0a0a0a;
+}
+.sk-theme-stencil-tablet .sk-el-quote blockquote::before {
+  content: "\201C";
+  grid-row: 1 / span 2;
+  font-family: "Bowlby One", var(--sk-font-heading);
+  font-size: 260px;
+  line-height: 0.8;
+  height: 170px;
+}
+.sk-theme-stencil-tablet .sk-el-quote blockquote p { font-weight: 400; text-transform: uppercase; letter-spacing: -0.005em; line-height: 1.05; font-size: var(--sk-fs, 64px); }
+.sk-theme-stencil-tablet .sk-el-quote cite {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 28px;
+  color: #0a0a0a;
+}
+.sk-theme-stencil-tablet .sk-layout-quote { padding: 110px 160px; }
+
+/* Code and images: paper tablets with an ink hairline. */
+.sk-theme-stencil-tablet .sk-el-code pre { background: var(--sk-surface); border: 1.5px solid rgba(10, 10, 10, 0.35); border-radius: 22px; }
+.sk-theme-stencil-tablet .sk-el :not(pre) > code { background: var(--sk-surface); border: 1.5px solid rgba(10, 10, 10, 0.3); border-radius: 8px; }
+.sk-theme-stencil-tablet .sk-el-image figcaption,
+.sk-theme-stencil-tablet .sk-chart figcaption,
+.sk-theme-stencil-tablet .sk-chart-legend {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.sk-theme-stencil-tablet .sk-shape { font-family: "Barlow Condensed", sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }

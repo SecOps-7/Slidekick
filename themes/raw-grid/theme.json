@@ -1,0 +1,41 @@
+{
+  "name": "raw-grid",
+  "label": "Raw Grid",
+  "collection": "frontend-slides",
+  "description": "Neo-brutalist grid. White canvas where 3px black borders are the layout, heavy uppercase grotesk headlines, blush pink and sage green region fills, black label tags, hard offset shadows and faint oversized numerals. Good for founder pitches, demo days, stat slides, comparisons and process flows.",
+  "dark": false,
+  "tokens": {
+    "color": {
+      "bg": "#ffffff",
+      "surface": "#f5f5f5",
+      "text": "#0a0a0a",
+      "muted": "#333333",
+      "accent": "#0a0a0a",
+      "accent2": "#c46b60"
+    },
+    "font": {
+      "heading": "\"Archivo\", \"Segoe UI\", system-ui, sans-serif",
+      "body": "\"Archivo\", \"Segoe UI\", system-ui, sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "archivo",
+      "jetbrains-mono"
+    ],
+    "size": {
+      "xs": 20,
+      "sm": 24,
+      "md": 30,
+      "lg": 64,
+      "xl": 104,
+      "xxl": 150
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 120,
+      "base": 240,
+      "slow": 440,
+      "easing": "cubic-bezier(0.7, 0, 0.2, 1)"
+    }
+  }
+}

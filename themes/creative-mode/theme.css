@@ -1,0 +1,127 @@
+/* Creative Mode: cream paper, 4px ink borders, hard offset shadows and flat green, pink, orange and yellow blocks. */
+.sk-theme-creative-mode .sk-slide {
+  --cm-ink: #0f0f0f;
+  --cm-cream: #efe9d9;
+  --cm-cream-2: #e4dcc4;
+  --cm-green: #1f8a4c;
+  --cm-green-dark: #136636;
+  --cm-pink: #f06ca8;
+  --cm-orange: #e85a1f;
+  --cm-yellow: #f5c518;
+}
+.sk-theme-creative-mode .sk-slide::before,
+.sk-theme-creative-mode .sk-slide::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+/* A yellow ink-ringed circle tucked into the top-right corner. */
+.sk-theme-creative-mode .sk-slide::after { width: 190px; height: 190px; right: -66px; top: -66px; border-radius: 50%; background: var(--cm-yellow); border: 4px solid var(--cm-ink); }
+/* A dashed ink rule frames the top of content slides. */
+.sk-theme-creative-mode .sk-slide::before { left: 64px; right: 160px; top: 56px; border-top: 3px dashed var(--cm-ink); }
+/* Cover: a pink stamp with a cream inner ring, rotated six degrees. */
+.sk-theme-creative-mode .sk-layout-title::before {
+  left: auto;
+  right: 120px;
+  top: auto;
+  bottom: 120px;
+  width: 300px;
+  height: 300px;
+  border: 4px solid var(--cm-ink);
+  background: radial-gradient(circle, transparent 0 112px, var(--cm-cream) 112px 117px, transparent 117px), var(--cm-pink);
+  transform: rotate(-6deg);
+  box-shadow: 18px 18px 0 var(--cm-ink);
+}
+.sk-theme-creative-mode .sk-layout-quote::before,
+.sk-theme-creative-mode .sk-layout-big-number::before { display: none; }
+.sk-theme-creative-mode .sk-slide[data-bg-image]::before,
+.sk-theme-creative-mode .sk-slide[data-bg-image]::after,
+.sk-theme-creative-mode .sk-layout-hero-image::before,
+.sk-theme-creative-mode .sk-layout-hero-image::after,
+.sk-theme-creative-mode .sk-layout-full-bleed::before,
+.sk-theme-creative-mode .sk-layout-full-bleed::after { display: none; }
+
+/* Archivo Black is intrinsically heavy: uppercase, tight, never synthesised bold. */
+.sk-theme-creative-mode .sk-el-heading h1,
+.sk-theme-creative-mode .sk-el-heading h2,
+.sk-theme-creative-mode .sk-el-heading h3 { font-weight: 400; font-synthesis: none; text-transform: uppercase; letter-spacing: -0.01em; line-height: 0.92; }
+.sk-theme-creative-mode .sk-el-text p { line-height: 1.4; }
+.sk-theme-creative-mode .sk-el strong { color: var(--sk-text); background: var(--cm-yellow); padding: 0 0.2em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+.sk-theme-creative-mode .sk-layout-title,
+.sk-theme-creative-mode .sk-layout-title-body,
+.sk-theme-creative-mode .sk-layout-two-column,
+.sk-theme-creative-mode .sk-layout-grid-3,
+.sk-theme-creative-mode .sk-layout-live { padding: 120px 96px 100px; }
+
+/* Cover: flush-left jumbo caps, the subtitle in a pink marker block with the orange and ink offset. */
+.sk-theme-creative-mode .sk-layout-title { justify-items: start; text-align: left; grid-template: "." 1fr "title" auto "subtitle" auto "." 0.6fr / 1fr; gap: 64px; padding-right: 480px; }
+.sk-theme-creative-mode .sk-layout-title .sk-region { align-items: flex-start; }
+.sk-theme-creative-mode .sk-layout-title .sk-region-subtitle {
+  --sk-fs: 34px;
+  max-width: 1100px;
+  background: var(--cm-pink);
+  color: var(--cm-ink);
+  border: 4px solid var(--cm-ink);
+  padding: 22px 32px;
+  box-shadow: 24px 24px 0 var(--cm-orange), 24px 24px 0 4px var(--cm-ink);
+}
+.sk-theme-creative-mode .sk-layout-title .sk-region-subtitle .sk-el strong { background: var(--cm-cream); }
+
+/* Grid cells: ink-bordered colour blocks, cream then pink, ending on green. */
+.sk-theme-creative-mode .sk-layout-grid-3 { column-gap: 28px; }
+.sk-theme-creative-mode .sk-card { background: var(--cm-cream); border: 4px solid var(--cm-ink); border-radius: 0; }
+.sk-theme-creative-mode .sk-card .sk-el-text { color: var(--cm-ink); }
+.sk-theme-creative-mode .sk-region-b.sk-card { background: var(--cm-pink); --sk-muted: #0f0f0f; --sk-accent: #0f0f0f; }
+.sk-theme-creative-mode .sk-region-c.sk-card { background: var(--cm-green-dark); color: var(--cm-cream); --sk-text: #efe9d9; --sk-muted: #efe9d9; --sk-accent: #f5c518; }
+.sk-theme-creative-mode .sk-region-c.sk-card .sk-el-heading h3 { color: var(--cm-cream); }
+.sk-theme-creative-mode .sk-region-c.sk-card .sk-el-text,
+.sk-theme-creative-mode .sk-region-c.sk-card .sk-stat-value,
+.sk-theme-creative-mode .sk-region-c.sk-card .sk-stat-label { color: var(--cm-cream); }
+.sk-theme-creative-mode .sk-region-c.sk-card .sk-el strong { color: var(--cm-ink); }
+.sk-theme-creative-mode .sk-card .sk-el-heading { --sk-fs: 40px; }
+.sk-theme-creative-mode .sk-card .sk-el-text { --sk-fs: 26px; }
+
+.sk-theme-creative-mode .sk-layout-title-body .sk-region-title,
+.sk-theme-creative-mode .sk-layout-two-column .sk-region-title,
+.sk-theme-creative-mode .sk-layout-live .sk-region-title { padding-right: 120px; }
+
+/* Stats in Archivo Black; the figure slide is the deck's one green block. */
+.sk-theme-creative-mode .sk-stat-value { font-weight: 400; font-synthesis: none; letter-spacing: 0; color: var(--sk-text); }
+.sk-theme-creative-mode .sk-stat-label { font-family: var(--sk-font-mono); text-transform: uppercase; letter-spacing: 0.08em; font-size: var(--sk-size-xs); color: var(--sk-text); }
+.sk-theme-creative-mode .sk-slide.sk-layout-big-number:not([data-bg-image]) { background-color: var(--cm-green); color: var(--cm-cream); --sk-text: #efe9d9; --sk-muted: #efe9d9; --sk-accent: #f5c518; }
+.sk-theme-creative-mode .sk-slide.sk-layout-big-number:not([data-bg-image]) .sk-stat-value,
+.sk-theme-creative-mode .sk-slide.sk-layout-big-number:not([data-bg-image]) .sk-stat-label,
+.sk-theme-creative-mode .sk-slide.sk-layout-big-number:not([data-bg-image]) .sk-el-text { color: var(--cm-cream); }
+.sk-theme-creative-mode .sk-slide.sk-layout-big-number:not([data-bg-image]) .sk-stat-value { text-shadow: 14px 14px 0 var(--cm-ink); }
+.sk-theme-creative-mode .sk-layout-big-number .sk-stat-label { font-family: var(--sk-font-body); text-transform: none; letter-spacing: 0; font-size: var(--sk-size-lg); }
+.sk-theme-creative-mode .sk-slide.sk-layout-big-number:not([data-bg-image]) .sk-el strong { color: var(--cm-ink); }
+
+/* Quote: heavy caps with an inverted mono kicker block for the attribution. */
+.sk-theme-creative-mode .sk-el-quote blockquote { border-left: 18px solid var(--cm-orange); padding-left: 48px; }
+.sk-theme-creative-mode .sk-el-quote blockquote p { font-weight: 400; font-synthesis: none; text-transform: uppercase; line-height: 1; font-size: calc(var(--sk-fs, var(--sk-size-lg)) * 0.74); }
+.sk-theme-creative-mode .sk-el-quote cite {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 10px 18px;
+  background: var(--cm-ink);
+  color: var(--cm-cream);
+  font-family: var(--sk-font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: var(--sk-size-xs);
+}
+.sk-theme-creative-mode .sk-el-quote cite::before { content: ""; }
+
+.sk-theme-creative-mode .sk-el-bullets li::marker { content: "\25A0  "; color: var(--cm-green); }
+.sk-theme-creative-mode .sk-el-bullets li:nth-child(3n+2)::marker { color: var(--cm-pink); }
+.sk-theme-creative-mode .sk-el-bullets li:nth-child(3n)::marker { color: var(--cm-orange); }
+.sk-theme-creative-mode .sk-el-code pre { background: var(--cm-cream-2); border: 4px solid var(--cm-ink); border-radius: 0; box-shadow: 18px 18px 0 var(--cm-ink); }
+.sk-theme-creative-mode .sk-el :not(pre) > code { border-radius: 0; background: var(--cm-cream-2); }
+.sk-theme-creative-mode .sk-slide:not(.sk-layout-hero-image) .sk-el-image img { border: 4px solid var(--cm-ink); }
+.sk-theme-creative-mode .sk-el-image figcaption,
+.sk-theme-creative-mode .sk-chart-axis,
+.sk-theme-creative-mode .sk-chart-legend { font-family: var(--sk-font-mono); text-transform: uppercase; letter-spacing: 0.08em; }
+.sk-theme-creative-mode .sk-shape { border: 4px solid var(--cm-ink); }
+.sk-theme-creative-mode .sk-chart-legend i { border-radius: 0; border: 3px solid var(--cm-ink); }

@@ -1,0 +1,43 @@
+{
+  "name": "vellum",
+  "label": "Vellum",
+  "description": "Essay pinned to a gallery wall. A single deep periwinkle field, warm chartreuse-yellow italic Cormorant Garamond headlines centred on it, emphasis turning upright, DM Sans body, Courier Prime numbering and a small dusty teal pin mark in the bottom left corner. Near-still motion. Good for research synthesis, white papers, policy briefs, longform essays and calm, considered talks.",
+  "dark": true,
+  "collection": "frontend-slides",
+  "tokens": {
+    "color": {
+      "bg": "#2a3870",
+      "surface": "#1f2858",
+      "text": "#e8d85c",
+      "muted": "#b3ab62",
+      "accent": "#f5e168",
+      "accent2": "#5e9c9a"
+    },
+    "font": {
+      "heading": "\"Cormorant Garamond\", Georgia, serif",
+      "body": "\"DM Sans\", system-ui, sans-serif",
+      "mono": "\"Courier Prime\", \"Courier New\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "cormorant-garamond",
+      "cormorant-garamond-italic",
+      "dm-sans",
+      "courier-prime"
+    ],
+    "size": {
+      "xs": 20,
+      "sm": 24,
+      "md": 30,
+      "lg": 56,
+      "xl": 134,
+      "xxl": 210
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 120,
+      "base": 240,
+      "slow": 360,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "swiss-modern",
+  "label": "Swiss Modern",
+  "description": "Bauhaus-inspired and precise. Pure white with a visible column grid, pure black Archivo ExtraBold headlines over Nunito, a signal red-orange, asymmetric flush-left layouts and bold geometric circles, squares and triangles. Crisp motion. Good for design reviews, architecture, product strategy and portfolio talks.",
+  "dark": false,
+  "collection": "frontend-slides",
+  "tokens": {
+    "color": {
+      "bg": "#ffffff",
+      "surface": "#f2f2f2",
+      "text": "#000000",
+      "muted": "#5a5a5a",
+      "accent": "#d42a00",
+      "accent2": "#ff3300"
+    },
+    "font": {
+      "heading": "\"Archivo\", \"Helvetica Neue\", Arial, sans-serif",
+      "body": "\"Nunito\", \"Helvetica Neue\", Arial, sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "archivo",
+      "nunito",
+      "jetbrains-mono"
+    ],
+    "size": {
+      "xs": 22,
+      "sm": 28,
+      "md": 34,
+      "lg": 58,
+      "xl": 100,
+      "xxl": 160
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 150,
+      "base": 320,
+      "slow": 600,
+      "easing": "cubic-bezier(0.7, 0, 0.2, 1)"
+    }
+  }
+}

@@ -2,6 +2,14 @@
 
 Each release lists its changes by type: New, Changed, Fixed and Internal (also Security, Removed and Deprecated when a release has them). The about page badges every note with its type.
 
+## 1.2.4 (unreleased)
+
+### New
+- 46 new themes: the slideshow styles of [frontend-slides](https://github.com/zarazhangrui/frontend-slides) by Zara Zhang (MIT License), its 12 style presets and its bold template pack, from Bold Signal and Dark Botanical to Cobalt Grid, Neo Grid Bold, Scatterbrain and Retro Windows. Each keeps its palette, type and signature decorations and passes the same contrast and readability checks as the other themes. They come with 40 more self-hosted, openly licensed font families. The editor's theme menu lists them as their own group, and `list_themes` says which collection a theme comes from.
+
+### Internal
+- Dependency updates: the Node base image used to build the web app, and DOMPurify 3.5.1.
+
 ## 1.2.3 (2026-11-29)
 
 ### New

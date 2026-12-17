@@ -1,0 +1,43 @@
+{
+  "name": "long-table",
+  "label": "Long Table",
+  "collection": "frontend-slides",
+  "description": "Supper-club program in one ink. Buttery cream paper with a faint printed dot texture, everything in warm rust terracotta, bold uppercase Bricolage Grotesque headlines, Newsreader italic body, jumbo italic numerals and outlined cards, pills and rules with no fills. Quick, soft motion. Good for hospitality and food brands, dinner series and events, membership pitches, community programs and lifestyle decks that want one warm accent.",
+  "dark": false,
+  "tokens": {
+    "color": {
+      "bg": "#faf1e2",
+      "surface": "#f2e5cf",
+      "text": "#b53d2a",
+      "muted": "#8e2d1f",
+      "accent": "#8e2d1f",
+      "accent2": "#b53d2a"
+    },
+    "font": {
+      "heading": "\"Bricolage Grotesque\", \"Helvetica Neue\", sans-serif",
+      "body": "\"Newsreader\", \"Fraunces\", Georgia, serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "bricolage-grotesque",
+      "newsreader",
+      "newsreader-italic",
+      "jetbrains-mono"
+    ],
+    "size": {
+      "xs": 22,
+      "sm": 26,
+      "md": 32,
+      "lg": 68,
+      "xl": 112,
+      "xxl": 136
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 160,
+      "base": 300,
+      "slow": 580,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    }
+  }
+}

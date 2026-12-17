@@ -1,0 +1,42 @@
+{
+  "name": "coral",
+  "label": "Coral",
+  "collection": "frontend-slides",
+  "description": "Warm magazine poster. Cream paper, near-black ink and coral meeting at hard edges as solid colour panels with a faint diagonal hatch, oversized tracked Bebas Neue caps over Inter, coral-topped cards and a light Inter pull quote on an ink panel. Good for fashion, beauty, fitness, food and lifestyle brands, agency credentials and warm, confident manifestos.",
+  "dark": false,
+  "tokens": {
+    "color": {
+      "bg": "#f5f0e8",
+      "surface": "#ffffff",
+      "text": "#1a1a1a",
+      "muted": "#666666",
+      "accent": "#c43b3b",
+      "accent2": "#d44a4a"
+    },
+    "font": {
+      "heading": "\"Bebas Neue\", \"Oswald\", \"Arial Narrow\", sans-serif",
+      "body": "\"Inter\", system-ui, sans-serif",
+      "mono": "\"IBM Plex Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "bebas-neue",
+      "inter",
+      "ibm-plex-mono"
+    ],
+    "size": {
+      "xs": 20,
+      "sm": 26,
+      "md": 32,
+      "lg": 96,
+      "xl": 150,
+      "xxl": 180
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 240,
+      "base": 520,
+      "slow": 820,
+      "easing": "cubic-bezier(0.25, 1, 0.5, 1)"
+    }
+  }
+}

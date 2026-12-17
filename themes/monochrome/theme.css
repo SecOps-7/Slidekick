@@ -1,0 +1,101 @@
+/* Monochrome (Ivory Ledger): black ink on cream. 1px chrome rules frame content pages,
+   36px rules punctuate, Jost runs ultra-light and Lora italic is the only warmth. */
+.sk-theme-monochrome .sk-slide::before,
+.sk-theme-monochrome .sk-slide::after {
+  content: "";
+  position: absolute;
+  left: 154px;
+  right: 154px;
+  height: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-top: 1px solid var(--sk-text);
+}
+.sk-theme-monochrome .sk-slide::before { top: 72px; }
+.sk-theme-monochrome .sk-slide::after { bottom: 72px; }
+.sk-theme-monochrome .sk-layout-title::before,
+.sk-theme-monochrome .sk-layout-title::after,
+.sk-theme-monochrome .sk-layout-quote::before,
+.sk-theme-monochrome .sk-layout-quote::after,
+.sk-theme-monochrome .sk-layout-big-number::before,
+.sk-theme-monochrome .sk-layout-big-number::after,
+.sk-theme-monochrome .sk-slide[data-bg-image]::before,
+.sk-theme-monochrome .sk-slide[data-bg-image]::after,
+.sk-theme-monochrome .sk-layout-hero-image::before,
+.sk-theme-monochrome .sk-layout-hero-image::after,
+.sk-theme-monochrome .sk-layout-full-bleed::before,
+.sk-theme-monochrome .sk-layout-full-bleed::after { display: none; }
+.sk-theme-monochrome .sk-slide { padding: 120px 154px; }
+.sk-theme-monochrome .sk-layout-hero-image { padding: 0; }
+.sk-theme-monochrome .sk-layout-full-bleed { padding: 80px; }
+.sk-theme-monochrome .sk-layout-quote { padding: 110px 260px; }
+
+/* Type: Jost 200 display, 300 headlines and body; emphasis switches to Lora italic, never bold. */
+.sk-theme-monochrome .sk-el-heading h1 { font-weight: 200; letter-spacing: -0.02em; line-height: 1; }
+.sk-theme-monochrome .sk-el-heading h2 { font-weight: 300; letter-spacing: -0.01em; line-height: 1.15; }
+.sk-theme-monochrome .sk-el-heading h3 { font-weight: 400; line-height: 1.25; }
+.sk-theme-monochrome .sk-el-text p,
+.sk-theme-monochrome .sk-el-bullets { font-weight: 300; line-height: 1.6; }
+.sk-theme-monochrome .sk-el strong,
+.sk-theme-monochrome .sk-el em { font-family: "Lora", Georgia, serif; font-style: italic; font-weight: 400; color: inherit; }
+.sk-theme-monochrome .sk-el-heading strong,
+.sk-theme-monochrome .sk-el-heading em { letter-spacing: 0; }
+.sk-theme-monochrome .sk-el-bullets ul { padding-left: 1.4em; }
+.sk-theme-monochrome .sk-el-bullets li::marker { content: "\2014\00a0"; font-family: var(--sk-font-mono); color: var(--sk-accent2); }
+
+/* The 36px rule above content headlines and statement numbers. */
+.sk-theme-monochrome .sk-layout-title-body .sk-region-title::before,
+.sk-theme-monochrome .sk-layout-two-column .sk-region-title::before,
+.sk-theme-monochrome .sk-layout-grid-3 .sk-region-title::before,
+.sk-theme-monochrome .sk-layout-live .sk-region-title::before,
+.sk-theme-monochrome .sk-layout-big-number .sk-region-number::before,
+.sk-theme-monochrome .sk-layout-title .sk-region-subtitle::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: var(--sk-text);
+}
+
+/* Mono chrome: graphite, uppercase, tracked. */
+.sk-theme-monochrome .sk-stat-label,
+.sk-theme-monochrome .sk-el-quote cite,
+.sk-theme-monochrome .sk-el-image figcaption,
+.sk-theme-monochrome .sk-chart-legend,
+.sk-theme-monochrome .sk-chart figcaption {
+  font-family: var(--sk-font-mono);
+  font-size: var(--sk-size-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sk-muted);
+}
+.sk-theme-monochrome .sk-chart-axis { font-family: var(--sk-font-mono); }
+.sk-theme-monochrome .sk-el-quote cite::before { content: ""; }
+
+/* Cover: chromeless, flush left, a single ultra-light headline. */
+.sk-theme-monochrome .sk-layout-title { justify-items: start; text-align: left; grid-template: "." 1fr "title" auto "subtitle" auto "." 0.8fr / 1fr; }
+.sk-theme-monochrome .sk-layout-title .sk-region { align-items: flex-start; }
+.sk-theme-monochrome .sk-layout-title .sk-region-title .sk-el-heading h1 { font-size: calc(var(--sk-fs, var(--sk-size-xl)) * 1.45); letter-spacing: -0.025em; line-height: 0.96; }
+.sk-theme-monochrome .sk-layout-title .sk-region-subtitle .sk-el-text p { font-weight: 300; }
+
+/* Numbers: Jost 200, tight. */
+.sk-theme-monochrome .sk-stat-value { font-weight: 200; letter-spacing: -0.03em; }
+.sk-theme-monochrome .sk-layout-big-number .sk-region { align-items: center; }
+.sk-theme-monochrome .sk-layout-big-number .sk-stat-label { font-family: var(--sk-font-body); font-size: var(--sk-size-lg); font-weight: 300; text-transform: none; letter-spacing: -0.01em; color: var(--sk-text); }
+
+/* Quote: Lora italic, always. */
+.sk-theme-monochrome .sk-el-quote blockquote p { font-family: "Lora", Georgia, serif; font-style: italic; font-weight: 400; line-height: 1.3; }
+
+/* Insight cards: warm cream, 16px corners, a Lora title, the body set low. */
+.sk-theme-monochrome .sk-card { background: var(--sk-surface); border-radius: 16px; min-height: 360px; padding: 44px 44px 48px; }
+.sk-theme-monochrome .sk-card .sk-el-heading { --sk-fs: 50px; }
+.sk-theme-monochrome .sk-card .sk-el-heading h3 { font-family: "Lora", Georgia, serif; font-weight: 400; line-height: 1.12; }
+.sk-theme-monochrome .sk-card > .sk-el:last-child:not(:first-child) { margin-top: auto; }
+.sk-theme-monochrome .sk-card .sk-el-text { --sk-fs: 28px; color: var(--sk-text); }
+.sk-theme-monochrome .sk-layout-two-column .sk-region-right { border-left: 1px solid var(--sk-text); padding-left: 88px; margin-left: -44px; }
+
+.sk-theme-monochrome .sk-el-code pre { background: var(--sk-surface); border: 1px solid var(--sk-text); }
+.sk-theme-monochrome .sk-el :not(pre) > code { background: transparent; border: 1px solid var(--sk-text); border-radius: 0; }
+.sk-theme-monochrome .sk-shape { background: transparent; border: 1px solid var(--sk-text); color: var(--sk-text); font-weight: 400; }
+.sk-theme-monochrome .sk-shape-pill .sk-shape { border-radius: 0; font-family: var(--sk-font-mono); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.75em; }
+.sk-theme-monochrome .sk-chart-legend i { border-radius: 50%; }

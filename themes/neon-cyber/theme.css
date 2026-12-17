@@ -1,0 +1,100 @@
+/* Neon Cyber: a fading cyan grid, drifting light particles and neon glow on deep navy. */
+.sk-theme-neon-cyber .sk-slide {
+  background-image:
+    radial-gradient(50% 60% at 0% 0%, color-mix(in oklab, var(--sk-accent) 10%, transparent), transparent 70%),
+    radial-gradient(45% 55% at 100% 100%, color-mix(in oklab, var(--sk-accent2) 12%, transparent), transparent 70%);
+}
+.sk-theme-neon-cyber .sk-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--sk-accent) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--sk-accent) 14%, transparent) 1px, transparent 1px);
+  background-size: 80px 80px;
+  background-position: -1px -1px;
+  -webkit-mask-image: radial-gradient(75% 80% at 50% 50%, transparent 35%, #000 100%);
+  mask-image: radial-gradient(75% 80% at 50% 50%, transparent 35%, #000 100%);
+}
+.sk-theme-neon-cyber .sk-slide::after {
+  content: "";
+  position: absolute;
+  inset: -40px 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 6% 18%, var(--sk-accent) 0 3px, transparent 4px),
+    radial-gradient(circle at 14% 82%, var(--sk-accent2) 0 2px, transparent 3px),
+    radial-gradient(circle at 24% 8%, var(--sk-text) 0 2px, transparent 3px),
+    radial-gradient(circle at 38% 94%, var(--sk-accent) 0 2px, transparent 3px),
+    radial-gradient(circle at 57% 6%, var(--sk-accent2) 0 3px, transparent 4px),
+    radial-gradient(circle at 71% 90%, var(--sk-text) 0 2px, transparent 3px),
+    radial-gradient(circle at 84% 12%, var(--sk-accent) 0 2px, transparent 3px),
+    radial-gradient(circle at 94% 40%, var(--sk-accent2) 0 2px, transparent 3px),
+    radial-gradient(circle at 96% 76%, var(--sk-accent) 0 3px, transparent 4px),
+    radial-gradient(circle at 3% 52%, var(--sk-text) 0 2px, transparent 3px);
+  filter: drop-shadow(0 0 6px var(--sk-accent));
+  opacity: 0.7;
+  animation: sk-neon-cyber-drift 18s ease-in-out infinite alternate;
+}
+@keyframes sk-neon-cyber-drift {
+  0% { transform: translate3d(0, 12px, 0); opacity: 0.45; }
+  50% { opacity: 0.85; }
+  100% { transform: translate3d(0, -12px, 0); opacity: 0.55; }
+}
+.sk-theme-neon-cyber .sk-slide[data-bg-image]::before,
+.sk-theme-neon-cyber .sk-slide[data-bg-image]::after,
+.sk-theme-neon-cyber .sk-layout-hero-image::before,
+.sk-theme-neon-cyber .sk-layout-hero-image::after,
+.sk-theme-neon-cyber .sk-layout-full-bleed::before,
+.sk-theme-neon-cyber .sk-layout-full-bleed::after { display: none; }
+
+.sk-theme-neon-cyber .sk-el-heading h1,
+.sk-theme-neon-cyber .sk-el-heading h2 { font-weight: 800; letter-spacing: -0.025em; line-height: 1; }
+.sk-theme-neon-cyber .sk-el-heading h3 { font-weight: 700; letter-spacing: -0.01em; }
+.sk-theme-neon-cyber .sk-el-heading h1 { text-shadow: 0 0 18px color-mix(in oklab, var(--sk-accent) 55%, transparent), 0 0 60px color-mix(in oklab, var(--sk-accent) 30%, transparent); }
+.sk-theme-neon-cyber .sk-el-heading h2 { text-shadow: 0 0 22px color-mix(in oklab, var(--sk-accent) 35%, transparent); }
+.sk-theme-neon-cyber .sk-layout-hero-image .sk-el-heading h1,
+.sk-theme-neon-cyber .sk-layout-hero-image .sk-el-heading h2 { text-shadow: 0 2px 30px rgba(0, 0, 0, 0.5); }
+.sk-theme-neon-cyber .sk-layout-title .sk-region-title::after {
+  content: "";
+  display: block;
+  width: 220px;
+  height: 4px;
+  margin: 40px auto 0;
+  background: linear-gradient(90deg, var(--sk-accent) 0 70%, var(--sk-accent2) 70%);
+  box-shadow: 0 0 18px var(--sk-accent), 0 0 4px var(--sk-accent2);
+}
+.sk-theme-neon-cyber .sk-layout-title .sk-region-subtitle .sk-el-text p { color: var(--sk-muted); }
+.sk-theme-neon-cyber .sk-layout-title-body .sk-region-title,
+.sk-theme-neon-cyber .sk-layout-two-column .sk-region-title,
+.sk-theme-neon-cyber .sk-layout-grid-3 .sk-region-title { padding-left: 32px; border-left: 4px solid var(--sk-accent); box-shadow: -8px 0 18px -10px var(--sk-accent); }
+.sk-theme-neon-cyber .sk-el strong { text-shadow: 0 0 14px color-mix(in oklab, var(--sk-accent) 45%, transparent); }
+.sk-theme-neon-cyber .sk-el-bullets li::marker { content: "\25B8  "; color: var(--sk-accent); }
+.sk-theme-neon-cyber .sk-card {
+  background: linear-gradient(160deg, color-mix(in oklab, var(--sk-surface) 92%, var(--sk-accent)), color-mix(in oklab, var(--sk-surface) 85%, transparent));
+  border: 1px solid color-mix(in oklab, var(--sk-accent) 40%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--sk-accent) 8%, transparent) inset, 0 0 40px -12px color-mix(in oklab, var(--sk-accent) 45%, transparent);
+}
+.sk-theme-neon-cyber .sk-region-b.sk-card {
+  border-color: color-mix(in oklab, var(--sk-accent2) 50%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--sk-accent2) 8%, transparent) inset, 0 0 40px -12px color-mix(in oklab, var(--sk-accent2) 55%, transparent);
+}
+.sk-theme-neon-cyber .sk-card .sk-el-heading h3 { color: var(--sk-accent); }
+.sk-theme-neon-cyber .sk-region-b.sk-card .sk-el-heading h3 { color: var(--sk-accent2); }
+.sk-theme-neon-cyber .sk-stat-value { font-weight: 800; text-shadow: 0 0 30px color-mix(in oklab, var(--sk-accent) 60%, transparent), 0 0 90px color-mix(in oklab, var(--sk-accent) 30%, transparent); }
+.sk-theme-neon-cyber .sk-el-quote blockquote { border-left: 4px solid var(--sk-accent2); padding-left: 56px; box-shadow: -10px 0 24px -14px var(--sk-accent2); }
+.sk-theme-neon-cyber .sk-el-quote blockquote p { font-weight: 700; letter-spacing: -0.015em; }
+.sk-theme-neon-cyber .sk-el-quote cite { padding-left: 60px; color: var(--sk-accent); letter-spacing: 0.08em; text-transform: uppercase; font-size: var(--sk-size-xs); }
+.sk-theme-neon-cyber .sk-el-quote cite::before { content: "// "; }
+.sk-theme-neon-cyber .sk-el-code pre {
+  background: color-mix(in oklab, var(--sk-bg) 70%, #000);
+  border: 1px solid color-mix(in oklab, var(--sk-accent) 35%, transparent);
+  box-shadow: 0 0 36px -14px color-mix(in oklab, var(--sk-accent) 50%, transparent);
+}
+.sk-theme-neon-cyber .sk-el :not(pre) > code { background: color-mix(in oklab, var(--sk-accent) 14%, transparent); color: var(--sk-accent); }
+@media (prefers-reduced-motion: reduce) {
+  .sk-theme-neon-cyber .sk-slide::after { animation: none; }
+}

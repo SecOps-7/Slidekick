@@ -1,0 +1,112 @@
+/* Grove: hairline chrome bars framing each page, a short coral rule above headlines,
+   Playfair at 400 with italic coral emphasis, em-dash bullets and a parchment quote page. */
+.sk-theme-grove .sk-slide::before,
+.sk-theme-grove .sk-slide::after {
+  content: "";
+  position: absolute;
+  left: 154px;
+  right: 154px;
+  height: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-top: 1px solid color-mix(in srgb, var(--sk-text) 16%, transparent);
+}
+.sk-theme-grove .sk-slide::before { top: 72px; }
+.sk-theme-grove .sk-slide::after { bottom: 72px; }
+/* Chromeless moments: cover, quote, statement number, pictures. */
+.sk-theme-grove .sk-layout-title::before,
+.sk-theme-grove .sk-layout-title::after,
+.sk-theme-grove .sk-layout-quote::before,
+.sk-theme-grove .sk-layout-quote::after,
+.sk-theme-grove .sk-layout-big-number::before,
+.sk-theme-grove .sk-layout-big-number::after,
+.sk-theme-grove .sk-slide[data-bg-image]::before,
+.sk-theme-grove .sk-slide[data-bg-image]::after,
+.sk-theme-grove .sk-layout-hero-image::before,
+.sk-theme-grove .sk-layout-hero-image::after,
+.sk-theme-grove .sk-layout-full-bleed::before,
+.sk-theme-grove .sk-layout-full-bleed::after { display: none; }
+.sk-theme-grove .sk-slide { padding: 120px 154px; }
+.sk-theme-grove .sk-layout-hero-image { padding: 0; }
+.sk-theme-grove .sk-layout-full-bleed { padding: 80px; }
+
+/* Type: Playfair never bold; Jost light; emphasis is italic coral. */
+.sk-theme-grove .sk-el-heading h1,
+.sk-theme-grove .sk-el-heading h2,
+.sk-theme-grove .sk-el-heading h3 { font-weight: 400; letter-spacing: -0.01em; line-height: 1.12; }
+.sk-theme-grove .sk-el-heading em,
+.sk-theme-grove .sk-el-heading strong { font-style: italic; font-weight: 400; color: var(--sk-accent); }
+.sk-theme-grove .sk-el-text p,
+.sk-theme-grove .sk-el-bullets { font-weight: 300; line-height: 1.6; }
+.sk-theme-grove .sk-el strong { font-weight: 400; }
+.sk-theme-grove .sk-el-bullets ul { padding-left: 1.4em; }
+.sk-theme-grove .sk-el-bullets li::marker { content: "\2014\00a0"; font-family: var(--sk-font-mono); font-weight: 300; color: var(--sk-accent); }
+
+/* Kicker beat: a 36px coral hairline above content headlines. */
+.sk-theme-grove .sk-layout-title-body .sk-region-title::before,
+.sk-theme-grove .sk-layout-two-column .sk-region-title::before,
+.sk-theme-grove .sk-layout-grid-3 .sk-region-title::before,
+.sk-theme-grove .sk-layout-live .sk-region-title::before,
+.sk-theme-grove .sk-layout-title .sk-region-title::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: var(--sk-accent);
+  margin-bottom: 4px;
+}
+
+/* Thin mono chrome. */
+.sk-theme-grove .sk-stat-label,
+.sk-theme-grove .sk-el-quote cite,
+.sk-theme-grove .sk-el-image figcaption,
+.sk-theme-grove .sk-chart-legend,
+.sk-theme-grove .sk-chart figcaption {
+  font-family: var(--sk-font-mono);
+  font-size: var(--sk-size-xs);
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.sk-theme-grove .sk-chart-axis { font-family: var(--sk-font-mono); font-weight: 300; }
+.sk-theme-grove .sk-el-quote cite::before { content: ""; }
+
+/* Cover: chromeless, flush left, large Playfair. */
+.sk-theme-grove .sk-layout-title { justify-items: start; text-align: left; grid-template: "." 1fr "title" auto "subtitle" auto "." 0.8fr / 1fr; }
+.sk-theme-grove .sk-layout-title .sk-region { align-items: flex-start; }
+.sk-theme-grove .sk-layout-title .sk-region-title .sk-el-heading h1 { font-size: calc(var(--sk-fs, var(--sk-size-xl)) * 1.4); line-height: 1; letter-spacing: -0.015em; }
+.sk-theme-grove .sk-layout-title .sk-region-subtitle .sk-el-text p { font-weight: 300; }
+
+/* Stats: Playfair coral on a hairline. */
+.sk-theme-grove .sk-stat-value { font-weight: 400; letter-spacing: -0.02em; }
+.sk-theme-grove .sk-layout-big-number .sk-stat-label { font-family: var(--sk-font-heading); font-size: var(--sk-size-lg); font-weight: 400; letter-spacing: -0.01em; text-transform: none; color: var(--sk-text); }
+
+/* Cards: no fill, defined by a hairline and the type. */
+.sk-theme-grove .sk-card { background: transparent; border-radius: 0; padding: 0 8px 40px 0; border-bottom: 1px solid color-mix(in srgb, var(--sk-text) 20%, transparent); }
+.sk-theme-grove .sk-card .sk-el-heading { --sk-fs: 44px; }
+.sk-theme-grove .sk-card .sk-el-text { --sk-fs: 28px; }
+.sk-theme-grove .sk-layout-two-column .sk-region-right { border-left: 1px solid color-mix(in srgb, var(--sk-text) 14%, transparent); padding-left: 88px; margin-left: -44px; }
+
+/* Quote: a parchment page, a huge coral quote mark and an italic body. */
+.sk-theme-grove .sk-layout-quote:not([data-bg-image]) {
+  --sk-bg: #e8e4d6;
+  --sk-surface: #dedad0;
+  --sk-text: #192b1b;
+  --sk-muted: #3e5240;
+  --sk-accent: #a8423b;
+  background-color: #e8e4d6;
+}
+.sk-theme-grove .sk-el-quote blockquote::before {
+  content: "\201C";
+  display: block;
+  font-family: var(--sk-font-heading);
+  font-size: 154px;
+  line-height: 0.6;
+  height: 70px;
+  color: #c8524a;
+}
+.sk-theme-grove .sk-el-quote blockquote p { font-style: italic; font-weight: 400; line-height: 1.3; letter-spacing: -0.01em; }
+
+.sk-theme-grove .sk-el-code pre { background: var(--sk-surface); border: 1px solid color-mix(in srgb, var(--sk-text) 14%, transparent); }
+.sk-theme-grove .sk-el :not(pre) > code { background: var(--sk-surface); border-radius: 0; }
+.sk-theme-grove .sk-shape-pill .sk-shape { font-family: var(--sk-font-mono); font-weight: 300; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.75em; }

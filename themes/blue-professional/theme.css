@@ -1,0 +1,100 @@
+/* Blue Professional: one cobalt accent, tinted rounded cards and quiet decoration on open slides only. */
+.sk-theme-blue-professional .sk-el-heading h1 { font-weight: 700; letter-spacing: -0.02em; line-height: 1.08; }
+.sk-theme-blue-professional .sk-el-heading h2 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+.sk-theme-blue-professional .sk-el-heading h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+.sk-theme-blue-professional .sk-el-text p,
+.sk-theme-blue-professional .sk-el-bullets { color: var(--sk-muted); line-height: 1.55; }
+.sk-theme-blue-professional .sk-el-bullets li::marker { content: "\25CF  "; color: var(--sk-accent); font-size: 0.6em; }
+/* The 60 by 4 cobalt accent line above every section title. */
+.sk-theme-blue-professional .sk-region-title::before {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin-bottom: 8px;
+  border-radius: 2px;
+  background: var(--sk-accent);
+}
+.sk-theme-blue-professional .sk-layout-hero-image .sk-region-title::before { display: none; }
+/* Cover: left-aligned, a diagonal cobalt tint panel on the right and a 3 by 3 dot grid. */
+.sk-theme-blue-professional .sk-layout-title { justify-items: start; text-align: left; grid-template: "." 1fr "title" auto "subtitle" auto "." 1fr / 1fr; }
+.sk-theme-blue-professional .sk-layout-title .sk-region { align-items: flex-start; max-width: 1180px; }
+.sk-theme-blue-professional .sk-layout-title .sk-region-title::before { width: 80px; margin-bottom: 20px; }
+.sk-theme-blue-professional .sk-layout-title .sk-region-subtitle { --sk-fs: var(--sk-size-md); }
+.sk-theme-blue-professional .sk-layout-title::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 36%;
+  z-index: 0;
+  pointer-events: none;
+  background: rgba(30, 43, 250, 0.11);
+  clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%);
+}
+.sk-theme-blue-professional .sk-layout-title::after,
+.sk-theme-blue-professional .sk-layout-big-number::after {
+  content: "";
+  position: absolute;
+  left: 140px;
+  top: 96px;
+  width: 54px;
+  height: 54px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.3;
+  background: radial-gradient(circle, var(--sk-accent) 0 4.5px, transparent 5px) 0 0 / 18px 18px;
+}
+.sk-theme-blue-professional .sk-layout-big-number::after { left: auto; right: 140px; top: auto; bottom: 110px; }
+/* Quote and closing: two concentric hairline circles. */
+.sk-theme-blue-professional .sk-layout-quote::before,
+.sk-theme-blue-professional .sk-layout-quote::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 760px;
+  height: 760px;
+  margin: -380px 0 0 -380px;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  border: 1.5px solid rgba(30, 43, 250, 0.2);
+  opacity: 0.8;
+}
+.sk-theme-blue-professional .sk-layout-quote::after { width: 540px; height: 540px; margin: -270px 0 0 -270px; }
+.sk-theme-blue-professional .sk-layout-quote .sk-region { align-items: center; text-align: center; }
+.sk-theme-blue-professional .sk-el-quote blockquote::before {
+  content: "\201C";
+  display: block;
+  height: 84px;
+  font-family: var(--sk-font-heading);
+  font-weight: 700;
+  font-size: 200px;
+  line-height: 0.9;
+  color: rgba(30, 43, 250, 0.2);
+}
+.sk-theme-blue-professional .sk-el-quote blockquote p { font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
+.sk-theme-blue-professional .sk-el-quote cite { text-transform: uppercase; letter-spacing: 0.06em; font-family: var(--sk-font-heading); font-weight: 500; font-size: var(--sk-size-xs); }
+.sk-theme-blue-professional .sk-el-quote cite::before { content: none; }
+/* Tinted cards, numbered in cobalt like the source's agenda items. */
+.sk-theme-blue-professional .sk-card { background: rgba(30, 43, 250, 0.04); border: 1.5px solid rgba(30, 43, 250, 0.2); border-radius: var(--sk-radius); }
+.sk-theme-blue-professional .sk-card::before { content: "01"; font-family: var(--sk-font-heading); font-weight: 700; font-size: 38px; line-height: 1; color: var(--sk-accent); }
+.sk-theme-blue-professional .sk-region-b.sk-card::before { content: "02"; }
+.sk-theme-blue-professional .sk-region-c.sk-card::before { content: "03"; }
+.sk-theme-blue-professional .sk-card .sk-el-heading { color: var(--sk-text); }
+.sk-theme-blue-professional .sk-stat-value { font-weight: 700; letter-spacing: -0.03em; }
+.sk-theme-blue-professional .sk-layout-big-number .sk-stat-label { color: var(--sk-text); font-family: var(--sk-font-heading); font-weight: 500; letter-spacing: -0.01em; }
+.sk-theme-blue-professional .sk-layout-two-column .sk-region-right { border-left: 2px solid rgba(30, 43, 250, 0.2); padding-left: 56px; margin-left: -28px; }
+.sk-theme-blue-professional .sk-el-code pre { background: rgba(30, 43, 250, 0.04); border: 1.5px solid rgba(30, 43, 250, 0.2); }
+.sk-theme-blue-professional .sk-el :not(pre) > code { background: rgba(30, 43, 250, 0.08); color: var(--sk-accent); border-radius: 100px; padding: 0.08em 0.5em; }
+.sk-theme-blue-professional .sk-el-image figure,
+.sk-theme-blue-professional .sk-el-image img { border-radius: var(--sk-radius); }
+.sk-theme-blue-professional .sk-layout-hero-image .sk-el-image figure,
+.sk-theme-blue-professional .sk-layout-hero-image .sk-el-image img { border-radius: 0; }
+.sk-theme-blue-professional .sk-layout-hero-image .sk-el-text p { color: inherit; }
+.sk-theme-blue-professional .sk-slide[data-bg-image]::before,
+.sk-theme-blue-professional .sk-slide[data-bg-image]::after { display: none; }
+.sk-theme-blue-professional .sk-slide[data-bg-image] .sk-el-text p,
+.sk-theme-blue-professional .sk-slide[data-bg-image] .sk-el-bullets { color: inherit; }

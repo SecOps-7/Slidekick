@@ -1,0 +1,122 @@
+/* Coral: solid coral, ink and cream planes meeting at hard edges, a diagonal hatch, tracked Bebas caps. */
+.sk-theme-coral .sk-slide {
+  --co-coral: #e85d5d;
+  --co-ink: #1a1a1a;
+  --co-cream: #f5f0e8;
+  --co-hatch: repeating-linear-gradient(45deg, transparent 0 27px, rgba(0, 0, 0, 0.06) 27px 54px);
+}
+.sk-theme-coral .sk-slide::before,
+.sk-theme-coral .sk-slide::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+/* Content slides: a slim coral band down the left edge. */
+.sk-theme-coral .sk-slide::before { left: 0; top: 0; bottom: 0; width: 28px; background: var(--co-coral); }
+.sk-theme-coral .sk-slide::after { display: none; }
+.sk-theme-coral .sk-slide[data-bg-image]::before,
+.sk-theme-coral .sk-slide[data-bg-image]::after,
+.sk-theme-coral .sk-layout-hero-image::before,
+.sk-theme-coral .sk-layout-hero-image::after,
+.sk-theme-coral .sk-layout-full-bleed::before,
+.sk-theme-coral .sk-layout-full-bleed::after { display: none; }
+
+/* Bebas has one weight: never synthesise bold; always tracked. */
+.sk-theme-coral .sk-el-heading h1,
+.sk-theme-coral .sk-el-heading h2,
+.sk-theme-coral .sk-el-heading h3 { font-weight: 400; font-synthesis: none; text-transform: uppercase; letter-spacing: 0.03em; line-height: 0.95; }
+.sk-theme-coral .sk-el-text p { line-height: 1.6; }
+.sk-theme-coral .sk-el strong { font-weight: 700; }
+
+/* Cover: a hatched coral top section over cream, the title below with an ink rule. */
+.sk-theme-coral .sk-slide.sk-layout-title::before { left: 0; right: 0; top: 0; bottom: auto; width: auto; height: 32%; background: var(--co-hatch), var(--co-coral); }
+.sk-theme-coral .sk-slide.sk-layout-title::after {
+  display: block;
+  left: 0;
+  right: 0;
+  top: calc(32% - 4px);
+  height: 8px;
+  background: var(--co-ink);
+}
+.sk-theme-coral .sk-layout-title { justify-items: start; text-align: left; grid-template: "." 390px "title" auto "subtitle" auto "." 1fr / 1fr; gap: 30px; }
+.sk-theme-coral .sk-layout-title .sk-region { align-items: flex-start; }
+.sk-theme-coral .sk-layout-title .sk-region-title .sk-el-heading h1 { font-size: calc(var(--sk-fs, var(--sk-size-xl)) * 1.05); letter-spacing: 0.035em; line-height: 0.9; }
+.sk-theme-coral .sk-layout-title .sk-region-subtitle { --sk-fs: 36px; width: 100%; max-width: none; border-top: 4px solid rgba(26, 26, 26, 0.15); padding-top: 26px; color: var(--sk-muted); }
+
+/* Section headline with the 80 by 6 coral accent line. */
+.sk-theme-coral .sk-layout-title-body .sk-region-title::after,
+.sk-theme-coral .sk-layout-two-column .sk-region-title::after,
+.sk-theme-coral .sk-layout-grid-3 .sk-region-title::after,
+.sk-theme-coral .sk-layout-live .sk-region-title::after {
+  content: "";
+  display: block;
+  width: 106px;
+  height: 6px;
+  margin-top: 22px;
+  background: var(--co-coral);
+}
+/* Two-column: the left column becomes a hatched coral panel with ink type. */
+.sk-theme-coral .sk-layout-two-column .sk-region-left { background: var(--co-hatch), var(--co-coral); color: var(--co-ink); padding: 56px; --sk-text: #1a1a1a; --sk-muted: #1a1a1a; --sk-accent: #1a1a1a; }
+.sk-theme-coral .sk-layout-two-column .sk-region-left .sk-el-text,
+.sk-theme-coral .sk-layout-two-column .sk-region-left .sk-el strong,
+.sk-theme-coral .sk-layout-two-column .sk-region-left .sk-el a { color: var(--co-ink); }
+
+/* Column cards: white with a coral top border and a coral icon square. */
+.sk-theme-coral .sk-card { background: var(--sk-surface); border-radius: 0; border-top: 7px solid var(--co-coral); }
+.sk-theme-coral .sk-card::before {
+  content: "1";
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  flex: none;
+  background: var(--co-coral);
+  color: #ffffff;
+  font-family: var(--sk-font-heading);
+  font-size: 40px;
+  line-height: 1;
+}
+.sk-theme-coral .sk-region-b.sk-card::before { content: "2"; }
+.sk-theme-coral .sk-region-c.sk-card::before { content: "3"; }
+.sk-theme-coral .sk-card .sk-el-heading { --sk-fs: 54px; }
+.sk-theme-coral .sk-card .sk-el-text { --sk-fs: 27px; }
+
+.sk-theme-coral .sk-stat-value { font-weight: 400; font-synthesis: none; letter-spacing: 0.02em; }
+.sk-theme-coral .sk-stat-label { text-transform: uppercase; letter-spacing: 0.16em; font-weight: 700; font-size: var(--sk-size-xs); }
+
+/* Statement figure: the ink register, a coral figure, cream text. */
+.sk-theme-coral .sk-slide.sk-layout-big-number:not([data-bg-image]) { background-color: var(--co-ink); color: var(--co-cream); --sk-text: #f5f0e8; --sk-muted: #b0b0b0; --sk-accent: #e85d5d; }
+.sk-theme-coral .sk-slide.sk-layout-big-number:not([data-bg-image]) .sk-stat-value { color: var(--co-coral); }
+.sk-theme-coral .sk-slide.sk-layout-big-number:not([data-bg-image]) .sk-stat-label,
+.sk-theme-coral .sk-slide.sk-layout-big-number:not([data-bg-image]) .sk-el-text { color: var(--co-cream); }
+.sk-theme-coral .sk-slide.sk-layout-big-number:not([data-bg-image]) .sk-el strong { color: var(--co-coral); }
+.sk-theme-coral .sk-layout-big-number .sk-stat-label { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: var(--sk-size-lg); font-family: var(--sk-font-heading); }
+
+/* Quote: a hatched coral panel with a giant mark beside an ink panel carrying light Inter. */
+.sk-theme-coral .sk-slide.sk-layout-quote:not([data-bg-image]) { background-color: var(--co-ink); color: var(--co-cream); --sk-text: #f5f0e8; --sk-muted: #b0b0b0; --sk-accent: #e85d5d; padding: 110px 140px 110px calc(40% + 110px); }
+.sk-theme-coral .sk-slide.sk-layout-quote:not([data-bg-image])::before { left: 0; top: 0; bottom: 0; width: 40%; background: repeating-linear-gradient(-45deg, transparent 0 40px, rgba(0, 0, 0, 0.06) 40px 80px), var(--co-coral); }
+.sk-theme-coral .sk-slide.sk-layout-quote:not([data-bg-image])::after {
+  content: "\201C";
+  display: block;
+  left: 0;
+  width: 40%;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: var(--sk-font-heading);
+  font-size: 520px;
+  line-height: 0.75;
+  height: 300px;
+  color: rgba(0, 0, 0, 0.35);
+}
+.sk-theme-coral .sk-el-quote blockquote p { font-family: var(--sk-font-body); font-weight: 300; line-height: 1.4; }
+.sk-theme-coral .sk-el-quote cite { color: inherit; font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; font-size: var(--sk-size-xs); }
+.sk-theme-coral .sk-el-quote cite::before { content: ""; display: block; width: 80px; height: 6px; margin-bottom: 26px; background: var(--co-coral); }
+.sk-theme-coral .sk-slide.sk-layout-quote:not([data-bg-image]) .sk-el strong { color: var(--co-coral); }
+
+.sk-theme-coral .sk-el-bullets li::marker { content: "\25A0  "; color: var(--co-coral); font-size: 0.75em; }
+.sk-theme-coral .sk-el-code pre { background: var(--sk-surface); border: 0; border-left: 7px solid var(--co-coral); border-radius: 0; }
+.sk-theme-coral .sk-el :not(pre) > code { border-radius: 0; }
+.sk-theme-coral .sk-el-image figcaption,
+.sk-theme-coral .sk-chart-legend { text-transform: uppercase; letter-spacing: 0.14em; }

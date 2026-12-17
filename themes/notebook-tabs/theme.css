@@ -1,0 +1,84 @@
+/* Notebook Tabs: a cream paper page on a dark desk, binder holes down the left, coloured divider tabs on the right. */
+.sk-theme-notebook-tabs .sk-slide { background-color: #2d2d2d; }
+.sk-theme-notebook-tabs .sk-slide:not(.sk-layout-hero-image):not(.sk-layout-full-bleed):not(.sk-layout-quote) { padding: 104px 210px 104px 160px; }
+.sk-theme-notebook-tabs .sk-layout-quote { padding: 110px 300px 110px 260px; }
+/* The paper page, with its binder holes. */
+.sk-theme-notebook-tabs .sk-slide::before {
+  content: "";
+  position: absolute;
+  left: 40px;
+  top: 40px;
+  bottom: 40px;
+  right: 132px;
+  z-index: 0;
+  pointer-events: none;
+  box-sizing: border-box;
+  padding: 72px 0;
+  border-radius: 6px;
+  background-color: var(--sk-bg);
+  background-image: radial-gradient(circle, #2d2d2d 0 12px, rgba(0, 0, 0, 0.14) 12.5px 14.5px, transparent 15px);
+  background-size: 30px 92px;
+  background-position: 26px 0;
+  background-repeat: no-repeat space;
+  background-origin: content-box;
+  background-clip: border-box;
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.6), 0 2px 0 rgba(0, 0, 0, 0.08);
+}
+/* Divider tabs peeking out from behind the right edge of the page. */
+.sk-theme-notebook-tabs .sk-slide::after {
+  content: "";
+  position: absolute;
+  right: 80px;
+  top: 150px;
+  width: 80px;
+  height: 760px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 0 10px 10px 0;
+  background: linear-gradient(180deg,
+    #98d4bb 0 18%, transparent 18% 20.5%,
+    #c7b8ea 20.5% 38.5%, transparent 38.5% 41%,
+    #f4b8c5 41% 59%, transparent 59% 61.5%,
+    #a8d8ea 61.5% 79.5%, transparent 79.5% 82%,
+    #ffe6a7 82% 100%);
+}
+.sk-theme-notebook-tabs .sk-slide[data-bg-image]::before,
+.sk-theme-notebook-tabs .sk-slide[data-bg-image]::after,
+.sk-theme-notebook-tabs .sk-layout-hero-image::before,
+.sk-theme-notebook-tabs .sk-layout-hero-image::after,
+.sk-theme-notebook-tabs .sk-layout-full-bleed::before,
+.sk-theme-notebook-tabs .sk-layout-full-bleed::after { display: none; }
+.sk-theme-notebook-tabs .sk-layout-full-bleed { background-color: var(--sk-bg); }
+
+.sk-theme-notebook-tabs .sk-el-heading h1,
+.sk-theme-notebook-tabs .sk-el-heading h2 { font-weight: 700; letter-spacing: -0.01em; line-height: 1.04; }
+.sk-theme-notebook-tabs .sk-el-heading h3 { font-weight: 600; }
+.sk-theme-notebook-tabs .sk-layout-title .sk-region-title .sk-el-heading h1 { font-size: calc(var(--sk-fs, var(--sk-size-xl)) * 1.2); font-weight: 600; }
+.sk-theme-notebook-tabs .sk-layout-title .sk-region-title::after {
+  content: "";
+  display: block;
+  width: 260px;
+  height: 7px;
+  margin: 36px auto 0;
+  border-top: 2px solid var(--sk-text);
+  border-bottom: 1px solid var(--sk-text);
+}
+.sk-theme-notebook-tabs .sk-layout-title .sk-region-subtitle .sk-el-text p { font-family: var(--sk-font-heading); font-style: italic; }
+.sk-theme-notebook-tabs .sk-layout-title-body .sk-region-title,
+.sk-theme-notebook-tabs .sk-layout-two-column .sk-region-title,
+.sk-theme-notebook-tabs .sk-layout-grid-3 .sk-region-title { border-bottom: 1px solid color-mix(in oklab, var(--sk-text) 25%, transparent); padding-bottom: 20px; }
+
+/* Cards: white index cards, each topped with a tab colour. */
+.sk-theme-notebook-tabs .sk-card { background: var(--sk-surface); border-top: 12px solid #98d4bb; border-radius: var(--sk-radius); box-shadow: 0 16px 34px -22px rgba(0, 0, 0, 0.4); }
+.sk-theme-notebook-tabs .sk-region-b.sk-card { border-top-color: #c7b8ea; }
+.sk-theme-notebook-tabs .sk-region-c.sk-card { border-top-color: #f4b8c5; }
+.sk-theme-notebook-tabs .sk-el-bullets li::marker { content: "\25A0  "; color: var(--sk-accent); font-size: 0.7em; }
+.sk-theme-notebook-tabs .sk-el-bullets li:nth-child(3n+2)::marker { color: var(--sk-accent2); }
+.sk-theme-notebook-tabs .sk-el-bullets li:nth-child(3n)::marker { color: #c25a78; }
+.sk-theme-notebook-tabs .sk-stat-value { font-weight: 600; color: var(--sk-text); }
+.sk-theme-notebook-tabs .sk-layout-big-number .sk-stat-value { color: var(--sk-accent); }
+.sk-theme-notebook-tabs .sk-el-quote blockquote p { font-style: italic; font-weight: 500; line-height: 1.15; }
+.sk-theme-notebook-tabs .sk-el-quote blockquote { border-left: 6px solid #98d4bb; padding-left: 48px; }
+.sk-theme-notebook-tabs .sk-el-quote cite { text-transform: uppercase; letter-spacing: 0.16em; font-size: var(--sk-size-xs); }
+.sk-theme-notebook-tabs .sk-el-code pre { background: var(--sk-surface); border: 1px solid color-mix(in oklab, var(--sk-text) 14%, transparent); border-left: 6px solid #a8d8ea; }
+.sk-theme-notebook-tabs .sk-el :not(pre) > code { background: #ffe6a7; }

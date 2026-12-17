@@ -1,0 +1,159 @@
+/* Cobalt Grid: cream paper, a permanent cobalt graph-paper grid, hairline frame, pixel-glitch scanlines and a QR patch. */
+.sk-theme-cobalt-grid .sk-slide {
+  --cg-ink: #1f2be0;
+  --cg-paper: #f0ebde;
+  --cg-grid: rgba(31, 43, 224, 0.1);
+  --cg-faint: rgba(31, 43, 224, 0.22);
+  background-image:
+    linear-gradient(var(--cg-ink), var(--cg-ink)),
+    linear-gradient(var(--cg-ink), var(--cg-ink)),
+    linear-gradient(to right, var(--cg-grid) 2px, transparent 2px),
+    linear-gradient(to bottom, var(--cg-grid) 2px, transparent 2px);
+  background-size: calc(100% - 140px) 3px, calc(100% - 140px) 3px, 44px 44px, 44px 44px;
+  background-position: 70px 28px, 70px calc(100% - 24px), 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+}
+.sk-theme-cobalt-grid .sk-slide[data-bg-image] { background-size: cover; background-position: center; background-repeat: no-repeat; }
+.sk-theme-cobalt-grid .sk-layout-hero-image,
+.sk-theme-cobalt-grid .sk-layout-full-bleed { background-image: none; }
+
+/* QR-style mosaic: a discrete patch with its paper fill. */
+.sk-theme-cobalt-grid .sk-slide::before {
+  content: "";
+  position: absolute;
+  right: 70px;
+  top: 56px;
+  width: 97px;
+  height: 97px;
+  z-index: 0;
+  pointer-events: none;
+  box-shadow: 0 0 0 3px var(--cg-paper);
+  background:
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 5px 5px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 16px 5px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 27px 5px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 60px 5px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 71px 5px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 82px 5px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 5px 16px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 27px 16px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 60px 16px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 82px 16px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 5px 27px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 16px 27px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 27px 27px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 60px 27px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 71px 27px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 82px 27px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 38px 38px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 49px 38px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 16px 49px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 38px 49px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 49px 49px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 71px 49px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 27px 60px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 38px 60px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 60px 60px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 82px 60px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 5px 71px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 16px 71px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 27px 71px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 49px 71px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 60px 71px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 5px 82px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 27px 82px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 49px 82px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 71px 82px / 10px 10px no-repeat,
+    linear-gradient(var(--cg-ink), var(--cg-ink)) 82px 82px / 10px 10px no-repeat,
+    var(--cg-paper);
+}
+/* Pixel-glitch column: stair-stepped scanlines down the right edge of declarative slides. */
+.sk-theme-cobalt-grid .sk-slide::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 380px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.85;
+  background:
+    repeating-linear-gradient(90deg, var(--cg-ink) 0 3px, transparent 3px 11px) right 0 top 0px / 380px 170px no-repeat,
+    repeating-linear-gradient(90deg, var(--cg-ink) 0 3px, transparent 3px 11px) right 0 top 170px / 300px 150px no-repeat,
+    repeating-linear-gradient(90deg, var(--cg-ink) 0 3px, transparent 3px 11px) right 0 top 320px / 340px 120px no-repeat,
+    repeating-linear-gradient(90deg, var(--cg-ink) 0 3px, transparent 3px 11px) right 0 top 440px / 220px 200px no-repeat,
+    repeating-linear-gradient(90deg, var(--cg-ink) 0 3px, transparent 3px 11px) right 0 top 640px / 270px 140px no-repeat,
+    repeating-linear-gradient(90deg, var(--cg-ink) 0 3px, transparent 3px 11px) right 0 top 780px / 150px 160px no-repeat,
+    repeating-linear-gradient(90deg, var(--cg-ink) 0 3px, transparent 3px 11px) right 0 top 940px / 90px 140px no-repeat;
+}
+.sk-theme-cobalt-grid .sk-slide:not(.sk-layout-title):not(.sk-layout-quote)::after { display: none; }
+.sk-theme-cobalt-grid .sk-layout-title::before,
+.sk-theme-cobalt-grid .sk-layout-quote::before { right: 300px; top: 120px; }
+.sk-theme-cobalt-grid .sk-layout-big-number::before { display: none; }
+.sk-theme-cobalt-grid .sk-slide[data-bg-image]::before,
+.sk-theme-cobalt-grid .sk-slide[data-bg-image]::after,
+.sk-theme-cobalt-grid .sk-layout-hero-image::before,
+.sk-theme-cobalt-grid .sk-layout-hero-image::after,
+.sk-theme-cobalt-grid .sk-layout-full-bleed::before,
+.sk-theme-cobalt-grid .sk-layout-full-bleed::after { display: none; }
+
+.sk-theme-cobalt-grid .sk-layout-title-body,
+.sk-theme-cobalt-grid .sk-layout-two-column,
+.sk-theme-cobalt-grid .sk-layout-grid-3,
+.sk-theme-cobalt-grid .sk-layout-live { padding: 150px 120px 110px 110px; }
+.sk-theme-cobalt-grid .sk-el-heading h1,
+.sk-theme-cobalt-grid .sk-el-heading h2,
+.sk-theme-cobalt-grid .sk-el-heading h3 { font-weight: 400; letter-spacing: -0.008em; line-height: 0.96; }
+.sk-theme-cobalt-grid .sk-el-text p { line-height: 1.5; }
+.sk-theme-cobalt-grid .sk-el strong { color: var(--sk-text); font-weight: 700; }
+.sk-theme-cobalt-grid .sk-el em { font-family: var(--sk-font-heading); }
+
+/* Cover: flush-left display beside the glitch column, an editorial callout below. */
+.sk-theme-cobalt-grid .sk-layout-title { justify-items: start; text-align: left; grid-template: "." 1fr "title" auto "subtitle" auto "." 0.5fr / 1fr; padding: 110px 520px 110px 110px; }
+.sk-theme-cobalt-grid .sk-layout-title .sk-region { align-items: flex-start; }
+.sk-theme-cobalt-grid .sk-layout-title .sk-region-title .sk-el-heading h1 { line-height: 0.92; }
+.sk-theme-cobalt-grid .sk-layout-title .sk-region-subtitle { --sk-fs: 44px; font-family: var(--sk-font-heading); border-top: 3px solid var(--cg-ink); padding-top: 26px; }
+.sk-theme-cobalt-grid .sk-layout-title .sk-region-subtitle .sk-el-text p { line-height: 1.15; }
+
+/* Topbar: the section headline sits on a cobalt rule. */
+.sk-theme-cobalt-grid .sk-layout-title-body .sk-region-title,
+.sk-theme-cobalt-grid .sk-layout-two-column .sk-region-title,
+.sk-theme-cobalt-grid .sk-layout-grid-3 .sk-region-title,
+.sk-theme-cobalt-grid .sk-layout-live .sk-region-title { border-bottom: 3px solid var(--cg-ink); padding-bottom: 22px; padding-right: 140px; }
+.sk-theme-cobalt-grid .sk-layout-two-column .sk-region-right { border-left: 2px solid var(--cg-faint); padding-left: 44px; margin-left: -44px; }
+
+/* Index cards: a faint top rule and a mono catalogue number. */
+.sk-theme-cobalt-grid .sk-card { background: transparent; border-radius: 0; border-top: 2px solid var(--cg-faint); padding: 28px 8px 0 0; }
+.sk-theme-cobalt-grid .sk-layout-grid-3 .sk-card { padding: 28px 8px 0 0; }
+.sk-theme-cobalt-grid .sk-card::before { content: "01"; font-family: var(--sk-font-mono); font-size: var(--sk-size-sm); letter-spacing: 0.06em; color: var(--sk-text); }
+.sk-theme-cobalt-grid .sk-region-b.sk-card::before { content: "02"; }
+.sk-theme-cobalt-grid .sk-region-c.sk-card::before { content: "03"; }
+.sk-theme-cobalt-grid .sk-card .sk-el-heading { --sk-fs: 50px; }
+.sk-theme-cobalt-grid .sk-card .sk-el-text { color: var(--sk-text); }
+
+.sk-theme-cobalt-grid .sk-stat-value { font-weight: 400; letter-spacing: -0.015em; }
+.sk-theme-cobalt-grid .sk-stat-label,
+.sk-theme-cobalt-grid .sk-el-quote cite,
+.sk-theme-cobalt-grid .sk-el-image figcaption { font-family: var(--sk-font-body); font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; font-size: var(--sk-size-xs); color: var(--sk-text); }
+.sk-theme-cobalt-grid .sk-layout-big-number { justify-items: start; text-align: left; }
+.sk-theme-cobalt-grid .sk-layout-big-number .sk-stat-label { font-family: var(--sk-font-heading); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: var(--sk-size-lg); line-height: 1.05; }
+.sk-theme-cobalt-grid .sk-layout-big-number .sk-region { align-items: flex-start; }
+.sk-theme-cobalt-grid .sk-layout-big-number .sk-region-caption { border-top: 3px solid var(--cg-ink); padding-top: 26px; }
+
+/* Quote: beside the glitch column, with a cobalt attribution rule. */
+.sk-theme-cobalt-grid .sk-layout-quote { padding: 150px 520px 110px 150px; }
+.sk-theme-cobalt-grid .sk-el-quote blockquote p { font-weight: 400; line-height: 1.05; letter-spacing: -0.005em; }
+.sk-theme-cobalt-grid .sk-el-quote cite { border-top: 2px solid var(--cg-ink); padding-top: 18px; }
+.sk-theme-cobalt-grid .sk-el-quote cite::before { content: ""; }
+
+/* Lists read as index rows with faint cobalt dividers and square markers. */
+.sk-theme-cobalt-grid .sk-el-bullets li { margin: 0; padding: 0.4em 0 0.4em 0.3em; border-bottom: 2px solid var(--cg-faint); }
+.sk-theme-cobalt-grid .sk-el-bullets ul > li::marker { content: "\25A0  "; font-size: 0.7em; color: var(--sk-text); }
+.sk-theme-cobalt-grid .sk-el-bullets ol > li::marker { content: counter(list-item, decimal-leading-zero) "  "; font-family: var(--sk-font-mono); color: var(--sk-text); }
+
+.sk-theme-cobalt-grid .sk-el-code pre { background: var(--cg-paper); border: 3px solid var(--cg-ink); border-radius: 0; }
+.sk-theme-cobalt-grid .sk-el :not(pre) > code { border-radius: 0; background: var(--cg-grid); }
+.sk-theme-cobalt-grid .sk-chart-axis,
+.sk-theme-cobalt-grid .sk-chart-legend { font-family: var(--sk-font-mono); letter-spacing: 0.04em; }
+.sk-theme-cobalt-grid .sk-chart-grid line { stroke: var(--cg-faint); }

@@ -1,0 +1,78 @@
+/* Dark Botanical: soft blurred circles of blush, terracotta and gold, thin gold verticals and italic serif. */
+.sk-theme-dark-botanical .sk-slide::before {
+  content: "";
+  position: absolute;
+  right: -220px;
+  top: -240px;
+  width: 820px;
+  height: 820px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 34% 64%, color-mix(in oklab, var(--sk-accent2) 75%, transparent) 0 17%, transparent 27%),
+    radial-gradient(circle at 64% 44%, color-mix(in oklab, var(--sk-accent) 80%, transparent) 0 19%, transparent 29%),
+    radial-gradient(circle at 44% 26%, color-mix(in oklab, #c9b896 70%, transparent) 0 10%, transparent 19%),
+    radial-gradient(circle at 72% 74%, color-mix(in oklab, #b5694a 70%, transparent) 0 9%, transparent 17%);
+  filter: blur(26px);
+  opacity: 0.42;
+  animation: sk-botanical-drift 32s ease-in-out infinite alternate;
+}
+@keyframes sk-botanical-drift {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to   { transform: translate3d(-40px, 30px, 0) rotate(14deg); }
+}
+/* Thin vertical accent lines near the left edge. */
+.sk-theme-dark-botanical .sk-slide::after {
+  content: "";
+  position: absolute;
+  left: 72px;
+  top: 120px;
+  bottom: 120px;
+  width: 16px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent, var(--sk-accent) 30% 70%, transparent) 0 0 / 1px 100% no-repeat,
+    linear-gradient(180deg, transparent 20%, color-mix(in oklab, var(--sk-accent2) 70%, transparent) 50%, transparent 80%) 14px 0 / 1px 100% no-repeat;
+}
+.sk-theme-dark-botanical .sk-slide[data-bg-image]::before,
+.sk-theme-dark-botanical .sk-slide[data-bg-image]::after,
+.sk-theme-dark-botanical .sk-layout-hero-image::before,
+.sk-theme-dark-botanical .sk-layout-hero-image::after,
+.sk-theme-dark-botanical .sk-layout-full-bleed::after { display: none; }
+
+.sk-theme-dark-botanical .sk-el-heading h1,
+.sk-theme-dark-botanical .sk-el-heading h2 { font-weight: 500; letter-spacing: -0.01em; line-height: 1.02; }
+.sk-theme-dark-botanical .sk-el-heading h3 { font-weight: 600; }
+.sk-theme-dark-botanical .sk-el-text p,
+.sk-theme-dark-botanical .sk-el-bullets { font-weight: 300; }
+.sk-theme-dark-botanical .sk-el strong { font-weight: 500; }
+
+/* Title: centred italic signature with a gold hairline. */
+.sk-theme-dark-botanical .sk-layout-title .sk-region-title .sk-el-heading h1 { font-style: italic; font-weight: 400; font-size: calc(var(--sk-fs, var(--sk-size-xl)) * 1.25); }
+.sk-theme-dark-botanical .sk-layout-title .sk-region-title::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 72px;
+  margin: 36px auto 0;
+  background: linear-gradient(180deg, var(--sk-accent), transparent);
+}
+.sk-theme-dark-botanical .sk-layout-title .sk-region-subtitle { color: var(--sk-muted); letter-spacing: 0.01em; }
+.sk-theme-dark-botanical .sk-layout-title-body .sk-region-title .sk-el-heading :is(h1, h2),
+.sk-theme-dark-botanical .sk-layout-two-column .sk-region-title .sk-el-heading :is(h1, h2),
+.sk-theme-dark-botanical .sk-layout-grid-3 .sk-region-title .sk-el-heading :is(h1, h2) { font-style: italic; }
+.sk-theme-dark-botanical .sk-layout-two-column .sk-region-right { border-left: 1px solid color-mix(in oklab, var(--sk-accent) 35%, transparent); padding-left: 64px; margin-left: -32px; }
+
+.sk-theme-dark-botanical .sk-card { background: color-mix(in oklab, var(--sk-surface) 85%, transparent); border: 1px solid color-mix(in oklab, var(--sk-accent) 28%, transparent); }
+.sk-theme-dark-botanical .sk-card .sk-el-heading :is(h2, h3) { font-style: italic; color: var(--sk-accent); }
+.sk-theme-dark-botanical .sk-region-b.sk-card .sk-el-heading :is(h2, h3) { color: var(--sk-accent2); }
+.sk-theme-dark-botanical .sk-region-c.sk-card .sk-el-heading :is(h2, h3) { color: #c9b896; }
+.sk-theme-dark-botanical .sk-el-bullets li::marker { content: "\2013  "; color: var(--sk-accent); }
+.sk-theme-dark-botanical .sk-stat-value { font-weight: 400; font-style: italic; letter-spacing: -0.02em; }
+.sk-theme-dark-botanical .sk-el-quote blockquote p { font-style: italic; font-weight: 400; line-height: 1.12; font-size: calc(var(--sk-fs, var(--sk-size-lg)) * 1.15); }
+.sk-theme-dark-botanical .sk-el-quote cite { color: var(--sk-accent); letter-spacing: 0.2em; text-transform: uppercase; font-size: var(--sk-size-xs); }
+.sk-theme-dark-botanical .sk-el-code pre { border-color: color-mix(in oklab, var(--sk-accent) 28%, transparent); }
+@media (prefers-reduced-motion: reduce) {
+  .sk-theme-dark-botanical .sk-slide::before { animation: none; }
+}

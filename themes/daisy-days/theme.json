@@ -1,0 +1,43 @@
+{
+  "name": "daisy-days",
+  "label": "Daisy Days",
+  "collection": "frontend-slides",
+  "description": "Cheerful storybook pastel. Cream paper with a turquoise cover, chunky rounded Fredoka headlines over friendly Quicksand, white sticker cards with charcoal outlines and hard offset shadows, outlined pastel bullet dots, and daisies and a rainbow peeking in from the corners. Bouncy motion. Good for education, kids and family, wellness programmes, community workshops and warm, playful kick-offs.",
+  "dark": false,
+  "tokens": {
+    "color": {
+      "bg": "#f5f0e6",
+      "surface": "#ffffff",
+      "text": "#2d2d2d",
+      "muted": "#666666",
+      "accent": "#c43737",
+      "accent2": "#2c9585"
+    },
+    "font": {
+      "heading": "\"Fredoka\", \"Quicksand\", system-ui, sans-serif",
+      "body": "\"Quicksand\", system-ui, sans-serif",
+      "mono": "\"IBM Plex Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "fredoka",
+      "quicksand",
+      "ibm-plex-mono"
+    ],
+    "size": {
+      "xs": 21,
+      "sm": 26,
+      "md": 32,
+      "lg": 78,
+      "xl": 124,
+      "xxl": 160
+    },
+    "radius": 26,
+    "motion": {
+      "fast": 240,
+      "base": 500,
+      "slow": 820,
+      "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      "bounce": 0.3
+    }
+  }
+}

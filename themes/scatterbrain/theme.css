@@ -1,0 +1,159 @@
+/* Scatterbrain: desk paper with a faint grid, pinned sticky notes, masking tape and pencil doodles. */
+.sk-theme-scatterbrain .sk-slide {
+  background-image:
+    radial-gradient(42% 38% at 8% 6%, rgba(255, 224, 102, 0.24), transparent 70%),
+    radial-gradient(40% 40% at 94% 90%, rgba(165, 216, 255, 0.24), transparent 70%),
+    radial-gradient(30% 30% at 92% 10%, rgba(255, 201, 201, 0.22), transparent 70%),
+    linear-gradient(rgba(45, 42, 38, 0.075) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(45, 42, 38, 0.075) 2px, transparent 2px);
+  background-size: auto, auto, auto, 40px 40px, 40px 40px;
+}
+.sk-theme-scatterbrain .sk-slide[data-bg-image] { background-size: cover; background-position: center; }
+
+/* Pencil doodles in two corners, inside the slide padding: a loose circle top left, a squiggle bottom right. */
+.sk-theme-scatterbrain .sk-slide::before,
+.sk-theme-scatterbrain .sk-slide::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--sk-text);
+  opacity: 0.18;
+}
+.sk-theme-scatterbrain .sk-slide::before {
+  left: 40px;
+  top: 28px;
+  width: 86px;
+  height: 78px;
+  -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 86 78'><path d='M48 6C24 4 6 20 6 40s18 34 40 32 34-18 32-38C76 16 58 6 40 9' fill='none' stroke='black' stroke-width='4' stroke-linecap='round'/></svg>") center / contain no-repeat;
+  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 86 78'><path d='M48 6C24 4 6 20 6 40s18 34 40 32 34-18 32-38C76 16 58 6 40 9' fill='none' stroke='black' stroke-width='4' stroke-linecap='round'/></svg>") center / contain no-repeat;
+}
+.sk-theme-scatterbrain .sk-slide::after {
+  right: 48px;
+  bottom: 34px;
+  width: 190px;
+  height: 56px;
+  -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 56'><path d='M6 36C22 8 38 8 50 30s28 22 42 0 30-22 42 0 28 22 50-6' fill='none' stroke='black' stroke-width='4' stroke-linecap='round'/></svg>") center / contain no-repeat;
+  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 56'><path d='M6 36C22 8 38 8 50 30s28 22 42 0 30-22 42 0 28 22 50-6' fill='none' stroke='black' stroke-width='4' stroke-linecap='round'/></svg>") center / contain no-repeat;
+}
+.sk-theme-scatterbrain .sk-slide[data-bg-image]::before,
+.sk-theme-scatterbrain .sk-slide[data-bg-image]::after,
+.sk-theme-scatterbrain .sk-layout-hero-image::before,
+.sk-theme-scatterbrain .sk-layout-hero-image::after,
+.sk-theme-scatterbrain .sk-layout-full-bleed::before,
+.sk-theme-scatterbrain .sk-layout-full-bleed::after { display: none; }
+
+/* Type: Shrikhand has one weight, so never fake a bold. */
+.sk-theme-scatterbrain .sk-el-heading h1,
+.sk-theme-scatterbrain .sk-el-heading h2,
+.sk-theme-scatterbrain .sk-el-heading h3 { font-weight: 400; letter-spacing: 0.02em; line-height: 1.1; }
+.sk-theme-scatterbrain .sk-el-heading h2 { font-size: var(--sk-fs, 64px); }
+.sk-theme-scatterbrain .sk-el-heading strong {
+  font-weight: 400;
+  color: inherit;
+  background: linear-gradient(transparent 58%, rgba(255, 212, 59, 0.85) 58%, rgba(255, 212, 59, 0.85) 92%, transparent 92%);
+  padding: 0 0.08em;
+}
+.sk-theme-scatterbrain .sk-el-text p,
+.sk-theme-scatterbrain .sk-el-bullets { line-height: 1.55; }
+.sk-theme-scatterbrain .sk-el-bullets li::marker { content: "\2713  "; color: var(--sk-accent); font-weight: 700; }
+
+/* Sticky notes: a soft lift, a slight hand-placed tilt and a thumbtack. */
+.sk-theme-scatterbrain .sk-card,
+.sk-theme-scatterbrain .sk-layout-title .sk-region-title,
+.sk-theme-scatterbrain .sk-layout-big-number .sk-region-number,
+.sk-theme-scatterbrain .sk-el-quote blockquote {
+  --sk-accent: var(--sk-text);
+  --sk-muted: #46423c;
+  position: relative;
+  border-radius: 0;
+  background: linear-gradient(135deg, #ffe066 0%, #ffd43b 100%);
+  box-shadow: 2px 3px 15px rgba(45, 42, 38, 0.15), 0 1px 3px rgba(45, 42, 38, 0.25);
+}
+.sk-theme-scatterbrain .sk-card::before,
+.sk-theme-scatterbrain .sk-layout-title .sk-region-title::before,
+.sk-theme-scatterbrain .sk-layout-big-number .sk-region-number::before,
+.sk-theme-scatterbrain .sk-el-quote blockquote::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ff6b6b, #c92a2a);
+  box-shadow: 0 2px 4px rgba(45, 42, 38, 0.25), inset -2px -2px 4px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+}
+/* Masking tape on the notes that matter most: the cover note and the quote. */
+.sk-theme-scatterbrain .sk-layout-title .sk-region-title::after,
+.sk-theme-scatterbrain .sk-el-quote blockquote::after {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 44px;
+  width: 128px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 1px 2px rgba(45, 42, 38, 0.08);
+  transform: rotate(-4deg);
+  z-index: 1;
+}
+
+.sk-theme-scatterbrain .sk-card { transform: rotate(-2deg); }
+.sk-theme-scatterbrain .sk-region-b.sk-card { background: linear-gradient(135deg, #a5d8ff 0%, #74c0fc 100%); transform: rotate(1.5deg); }
+.sk-theme-scatterbrain .sk-region-c.sk-card { background: linear-gradient(135deg, #ffc9c9 0%, #ff9f9f 100%); transform: rotate(-1deg); }
+.sk-theme-scatterbrain .sk-region-b.sk-card::before { background: radial-gradient(circle at 30% 30%, #4dabf7, #1864ab); }
+.sk-theme-scatterbrain .sk-region-c.sk-card::before { background: radial-gradient(circle at 30% 30%, #69db7c, #2f9e44); }
+.sk-theme-scatterbrain .sk-card .sk-el-text { color: var(--sk-muted); }
+
+/* Cover: the title is a big pinned and taped note, the subtitle is handwritten. */
+.sk-theme-scatterbrain .sk-layout-title .sk-region-title { padding: 52px 72px 60px; transform: rotate(-1.5deg); max-width: 1500px; }
+.sk-theme-scatterbrain .sk-layout-title .sk-region-subtitle .sk-el-text p {
+  font-family: "Caveat", cursive;
+  font-weight: 600;
+  font-size: calc(var(--sk-fs, var(--sk-size-lg)) * 1.25);
+  line-height: 1.2;
+}
+.sk-theme-scatterbrain .sk-layout-title .sk-region-subtitle { transform: rotate(1deg); }
+
+/* Big number: a green note, pinned with a green tack. */
+.sk-theme-scatterbrain .sk-layout-big-number .sk-region-number {
+  padding: 56px 88px 60px;
+  background: linear-gradient(135deg, #b2f2bb 0%, #8ce99a 100%);
+  transform: rotate(2deg);
+}
+.sk-theme-scatterbrain .sk-layout-big-number .sk-region-number::before { background: radial-gradient(circle at 30% 30%, #69db7c, #2f9e44); }
+.sk-theme-scatterbrain .sk-stat-value { font-weight: 400; letter-spacing: 0; }
+.sk-theme-scatterbrain .sk-layout-big-number .sk-stat-value { font-size: var(--sk-fs, 260px); line-height: 1.05; }
+.sk-theme-scatterbrain .sk-layout-big-number .sk-region-caption .sk-el-text p { font-family: "Caveat", cursive; font-weight: 600; font-size: calc(var(--sk-fs, var(--sk-size-md)) * 1.3); }
+
+/* Quote: a statement note with pin and tape, signed in handwriting. */
+.sk-theme-scatterbrain .sk-el-quote blockquote { padding: 72px 88px 64px; transform: rotate(-1deg); }
+.sk-theme-scatterbrain .sk-el-quote blockquote p { font-weight: 400; letter-spacing: 0.02em; line-height: 1.15; font-size: var(--sk-fs, 62px); }
+.sk-theme-scatterbrain .sk-el-quote cite { font-family: "Caveat", cursive; font-weight: 600; font-size: calc(var(--sk-size-sm) * 1.35); color: var(--sk-text); margin-top: 28px; }
+.sk-theme-scatterbrain .sk-layout-hero-image .sk-el-quote blockquote,
+.sk-theme-scatterbrain .sk-slide[data-bg-image] .sk-el-quote blockquote { transform: none; }
+
+/* Code, images and charts sit on white paper cards, like polaroids. */
+.sk-theme-scatterbrain .sk-el-code pre {
+  background: #fff;
+  border: 0;
+  border-radius: 0;
+  box-shadow: 2px 3px 15px rgba(45, 42, 38, 0.15), 0 1px 3px rgba(45, 42, 38, 0.25);
+  transform: rotate(1deg);
+}
+.sk-theme-scatterbrain .sk-slide:not(.sk-layout-hero-image):not(.sk-layout-full-bleed) .sk-el-image figure {
+  background: #fff;
+  padding: 16px 16px 20px;
+  border-radius: 0;
+  box-shadow: 2px 3px 15px rgba(45, 42, 38, 0.15), 0 1px 3px rgba(45, 42, 38, 0.25);
+  transform: rotate(-1deg);
+}
+.sk-theme-scatterbrain .sk-slide:not(.sk-layout-hero-image):not(.sk-layout-full-bleed) .sk-el-image img { border-radius: 0; }
+.sk-theme-scatterbrain .sk-el-image figcaption { font-family: "Caveat", cursive; font-size: calc(var(--sk-size-xs) * 1.4); color: var(--sk-text); }
+.sk-theme-scatterbrain .sk-chart { background: #fff; padding: 36px 40px; box-shadow: 2px 3px 15px rgba(45, 42, 38, 0.15), 0 1px 3px rgba(45, 42, 38, 0.25); }
+.sk-theme-scatterbrain .sk-shape { box-shadow: 2px 3px 10px rgba(45, 42, 38, 0.18); }
+.sk-theme-scatterbrain .sk-el :not(pre) > code { background: rgba(255, 224, 102, 0.6); border-radius: 2px; }

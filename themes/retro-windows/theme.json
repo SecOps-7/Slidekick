@@ -1,0 +1,42 @@
+{
+  "name": "retro-windows",
+  "label": "Retro Windows",
+  "collection": "frontend-slides",
+  "description": "Windows 95 nostalgia. Every slide is a beveled grey window on a grey desktop, with a navy title bar and its three buttons, faint CRT scanlines, navy headlines, Press Start 2P pixel titles and figures, and cards as little sub-windows. Good for retro gaming, Y2K brands, tech-history talks and tongue-in-cheek decks.",
+  "dark": false,
+  "tokens": {
+    "color": {
+      "bg": "#d4d0c8",
+      "surface": "#ffffff",
+      "text": "#222222",
+      "muted": "#555555",
+      "accent": "#000080",
+      "accent2": "#008000"
+    },
+    "font": {
+      "heading": "\"IBM Plex Sans\", Tahoma, Verdana, sans-serif",
+      "body": "\"IBM Plex Sans\", Tahoma, Verdana, sans-serif",
+      "mono": "\"VT323\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "ibm-plex-sans",
+      "vt323",
+      "press-start-2p"
+    ],
+    "size": {
+      "xs": 20,
+      "sm": 24,
+      "md": 30,
+      "lg": 56,
+      "xl": 84,
+      "xxl": 120
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 100,
+      "base": 200,
+      "slow": 380,
+      "easing": "cubic-bezier(0.2, 0, 0, 1)"
+    }
+  }
+}

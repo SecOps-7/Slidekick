@@ -1,0 +1,44 @@
+{
+  "name": "bold-poster",
+  "label": "Bold Poster",
+  "collection": "frontend-slides",
+  "description": "Editorial poster. White sheet, brown-black ink and one fire-engine red, massive tilted Shrikhand display over a literary Libre Baskerville body, ink-ruled tables, red em-dash bullets and a red poster trim along the bottom. Good for brand manifestos, founder vision decks, cultural pitches and any few words that should land like a magazine cover.",
+  "dark": false,
+  "tokens": {
+    "color": {
+      "bg": "#ffffff",
+      "surface": "#f5f2ef",
+      "text": "#1c1410",
+      "muted": "#5c4e46",
+      "accent": "#d8000f",
+      "accent2": "#4a3a32"
+    },
+    "font": {
+      "heading": "\"Shrikhand\", Georgia, serif",
+      "body": "\"Libre Baskerville\", Georgia, serif",
+      "mono": "\"Space Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "shrikhand",
+      "libre-baskerville",
+      "libre-baskerville-italic",
+      "space-grotesk",
+      "space-mono"
+    ],
+    "size": {
+      "xs": 20,
+      "sm": 26,
+      "md": 31,
+      "lg": 70,
+      "xl": 118,
+      "xxl": 150
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 220,
+      "base": 550,
+      "slow": 820,
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  }
+}

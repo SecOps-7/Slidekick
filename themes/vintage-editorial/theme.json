@@ -1,0 +1,42 @@
+{
+  "name": "vintage-editorial",
+  "label": "Vintage Editorial",
+  "description": "Witty and confident. Warm cream paper, heavy Fraunces display serif over Work Sans, a circle, line and dot ornament, a soft sand disc in the corner and bold black-bordered boxes with offset shadows. Good for opinion pieces, brand narratives, newsletters and personality-led talks.",
+  "collection": "frontend-slides",
+  "dark": false,
+  "tokens": {
+    "color": {
+      "bg": "#f5f3ee",
+      "surface": "#ebe3d6",
+      "text": "#1a1a1a",
+      "muted": "#555555",
+      "accent": "#9a4a24",
+      "accent2": "#8a6a4a"
+    },
+    "font": {
+      "heading": "\"Fraunces\", Georgia, serif",
+      "body": "\"Work Sans\", system-ui, sans-serif",
+      "mono": "\"IBM Plex Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "fraunces",
+      "work-sans",
+      "ibm-plex-mono"
+    ],
+    "size": {
+      "xs": 22,
+      "sm": 28,
+      "md": 34,
+      "lg": 56,
+      "xl": 92,
+      "xxl": 144
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 220,
+      "base": 480,
+      "slow": 820,
+      "easing": "cubic-bezier(0.65, 0, 0.35, 1)"
+    }
+  }
+}

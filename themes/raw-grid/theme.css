@@ -1,0 +1,126 @@
+/* Raw Grid: 3px black borders are the layout. Full-bleed header bands, pastel region fills,
+   cards that share their borders, hard black offset shadows and faint wallpaper numerals. */
+.sk-theme-raw-grid .sk-el-heading h1,
+.sk-theme-raw-grid .sk-el-heading h2 { font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.95; }
+.sk-theme-raw-grid .sk-el-heading h3 { font-weight: 800; text-transform: uppercase; letter-spacing: 0.01em; }
+.sk-theme-raw-grid .sk-el-text p,
+.sk-theme-raw-grid .sk-el-bullets { font-weight: 500; }
+.sk-theme-raw-grid .sk-el strong { font-weight: 900; }
+.sk-theme-raw-grid .sk-el em { font-style: normal; font-weight: 800; }
+
+/* Cover: flush-left display beside a pink column and a green block, split by 3px rules. */
+.sk-theme-raw-grid .sk-layout-title:not([data-bg-image]) { padding-right: 620px; }
+.sk-theme-raw-grid .sk-layout-title { justify-items: start; text-align: left; grid-template: "." 1fr "title" auto "subtitle" auto "." 0.8fr / 1fr; }
+.sk-theme-raw-grid .sk-layout-title .sk-region { align-items: flex-start; }
+.sk-theme-raw-grid .sk-layout-title::before,
+.sk-theme-raw-grid .sk-layout-title::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  width: 480px;
+  z-index: 0;
+  pointer-events: none;
+  border-left: 3px solid #0a0a0a;
+}
+.sk-theme-raw-grid .sk-layout-title::before { top: 0; height: 640px; background: #f2d4cf; border-bottom: 3px solid #0a0a0a; }
+.sk-theme-raw-grid .sk-layout-title::after { bottom: 0; height: 437px; background: #e5edd6; }
+.sk-theme-raw-grid .sk-layout-title .sk-region-subtitle { border-top: 3px solid var(--sk-text); padding-top: 28px; }
+
+/* Content slides: the title becomes a full-bleed green header band ruled off in black. */
+.sk-theme-raw-grid .sk-layout-title-body .sk-region-title,
+.sk-theme-raw-grid .sk-layout-two-column .sk-region-title,
+.sk-theme-raw-grid .sk-layout-grid-3 .sk-region-title,
+.sk-theme-raw-grid .sk-layout-live .sk-region-title {
+  margin: -110px -140px 0;
+  padding: 64px 140px 34px;
+  background: #e5edd6;
+  border-bottom: 3px solid #0a0a0a;
+}
+.sk-theme-raw-grid .sk-slide[data-bg-image] .sk-region-title { background: transparent; border-bottom: 0; }
+.sk-theme-raw-grid .sk-layout-grid-3 .sk-region-title { margin-bottom: 0; }
+.sk-theme-raw-grid .sk-layout-two-column { column-gap: 0; }
+.sk-theme-raw-grid .sk-layout-two-column .sk-region-left { padding-right: 64px; }
+.sk-theme-raw-grid .sk-layout-two-column .sk-region-right { border-left: 3px solid var(--sk-text); padding-left: 64px; }
+
+.sk-theme-raw-grid .sk-el-bullets ul { list-style: none; padding-left: 0; }
+.sk-theme-raw-grid .sk-el-bullets ul > li::before { content: "\2192\00a0"; font-weight: 900; }
+
+/* Cards meet border to border: white, pink, green, one shared hard shadow. */
+.sk-theme-raw-grid .sk-layout-grid-3 { column-gap: 0; }
+.sk-theme-raw-grid .sk-card {
+  background: #ffffff;
+  border: 3px solid #0a0a0a;
+  border-radius: 0;
+  box-shadow: 6px 6px 0 #0a0a0a;
+  overflow: hidden;
+}
+.sk-theme-raw-grid .sk-region-b.sk-card { background: #f2d4cf; margin-left: -3px; }
+.sk-theme-raw-grid .sk-region-c.sk-card { background: #e5edd6; margin-left: -3px; }
+.sk-theme-raw-grid .sk-card::after {
+  position: absolute;
+  left: 40px;
+  top: 10px;
+  z-index: -1;
+  pointer-events: none;
+  font-family: var(--sk-font-heading);
+  font-size: 120px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #0a0a0a;
+  opacity: 0.22;
+}
+.sk-theme-raw-grid .sk-region-a.sk-card::after { content: "01"; }
+.sk-theme-raw-grid .sk-region-b.sk-card::after { content: "02"; }
+.sk-theme-raw-grid .sk-region-c.sk-card::after { content: "03"; }
+.sk-theme-raw-grid .sk-layout-grid-3 .sk-card { padding-top: 120px; }
+.sk-theme-raw-grid .sk-card .sk-el-heading { --sk-fs: 40px; }
+.sk-theme-raw-grid .sk-card .sk-el-text { color: var(--sk-text); }
+
+/* Stat tiles: bordered, pink, lifted on a hard shadow. */
+.sk-theme-raw-grid .sk-stat-value { font-weight: 900; letter-spacing: -0.04em; color: var(--sk-text); }
+.sk-theme-raw-grid .sk-layout-big-number .sk-el-stat { background: #f2d4cf; border: 3px solid #0a0a0a; box-shadow: 6px 6px 0 #0a0a0a; padding: 48px 80px 56px; }
+.sk-theme-raw-grid .sk-layout-big-number .sk-stat-value { font-size: var(--sk-fs, 300px); }
+.sk-theme-raw-grid .sk-layout-big-number .sk-stat-label { font-size: 40px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.01em; }
+/* Black label tags. */
+.sk-theme-raw-grid .sk-el-quote cite,
+.sk-theme-raw-grid .sk-stat-label {
+  display: inline-block;
+  width: fit-content;
+  background: #0a0a0a;
+  color: #ffffff;
+  padding: 8px 18px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.sk-theme-raw-grid .sk-layout-big-number .sk-stat-label { background: none; color: var(--sk-text); padding: 0; width: auto; }
+.sk-theme-raw-grid .sk-el-quote cite::before { content: "\2192\00a0"; }
+
+/* Quote: a green bordered block with a faint oversized quote mark. */
+.sk-theme-raw-grid .sk-el-quote blockquote { position: relative; background: #e5edd6; border: 3px solid #0a0a0a; box-shadow: 6px 6px 0 #0a0a0a; padding: 150px 90px 70px; }
+.sk-theme-raw-grid .sk-el-quote blockquote::before {
+  content: "\201C";
+  position: absolute;
+  left: 70px;
+  top: 26px;
+  font-family: var(--sk-font-heading);
+  font-size: 220px;
+  font-weight: 900;
+  line-height: 0.8;
+  opacity: 0.15;
+  pointer-events: none;
+}
+.sk-theme-raw-grid .sk-el-quote blockquote p { position: relative; font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; line-height: 1.02; }
+
+.sk-theme-raw-grid .sk-el-code pre { background: #f5f5f5; border: 3px solid #0a0a0a; box-shadow: 6px 6px 0 #0a0a0a; }
+.sk-theme-raw-grid .sk-el :not(pre) > code { background: #0a0a0a; color: #ffffff; border-radius: 0; }
+.sk-theme-raw-grid .sk-shape { border: 3px solid #0a0a0a; box-shadow: 4px 4px 0 #0a0a0a; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+.sk-theme-raw-grid .sk-shape-pill .sk-shape { border-radius: 0; }
+.sk-theme-raw-grid .sk-el-image figure { border: 3px solid #0a0a0a; border-radius: 0; }
+.sk-theme-raw-grid .sk-layout-hero-image .sk-el-image figure,
+.sk-theme-raw-grid .sk-layout-full-bleed .sk-el-image figure { border: 0; }
+.sk-theme-raw-grid .sk-el-image img { border-radius: 0; }
+.sk-theme-raw-grid .sk-slide[data-bg-image]::before,
+.sk-theme-raw-grid .sk-slide[data-bg-image]::after { display: none; }

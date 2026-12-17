@@ -1,0 +1,103 @@
+/* Broadside: ink and fire. Hairline chrome on content slides, an orange cover, slash bullets. */
+.sk-theme-broadside .sk-layout-title,
+.sk-theme-broadside .sk-layout-title-body,
+.sk-theme-broadside .sk-layout-two-column,
+.sk-theme-broadside .sk-layout-grid-3,
+.sk-theme-broadside .sk-layout-big-number,
+.sk-theme-broadside .sk-layout-live { padding: 110px 106px; }
+.sk-theme-broadside .sk-slide::before,
+.sk-theme-broadside .sk-slide::after {
+  content: "";
+  position: absolute;
+  left: 106px;
+  right: 106px;
+  height: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-top: 2px solid #34342f;
+}
+.sk-theme-broadside .sk-slide::before { top: 60px; }
+.sk-theme-broadside .sk-slide::after { bottom: 60px; }
+/* Declarative slides drop the chrome and let the type own the field. */
+.sk-theme-broadside .sk-layout-title::before,
+.sk-theme-broadside .sk-layout-title::after,
+.sk-theme-broadside .sk-layout-quote::before,
+.sk-theme-broadside .sk-layout-quote::after,
+.sk-theme-broadside .sk-layout-big-number::before,
+.sk-theme-broadside .sk-layout-big-number::after,
+.sk-theme-broadside .sk-slide[data-bg-image]::before,
+.sk-theme-broadside .sk-slide[data-bg-image]::after,
+.sk-theme-broadside .sk-layout-hero-image::before,
+.sk-theme-broadside .sk-layout-hero-image::after,
+.sk-theme-broadside .sk-layout-full-bleed::before,
+.sk-theme-broadside .sk-layout-full-bleed::after { display: none; }
+
+.sk-theme-broadside .sk-el-heading h1,
+.sk-theme-broadside .sk-el-heading h2 { font-weight: 800; letter-spacing: -0.03em; line-height: 0.92; }
+.sk-theme-broadside .sk-el-heading h3 { font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; }
+.sk-theme-broadside .sk-el-text p { line-height: 1.5; }
+.sk-theme-broadside .sk-el em { font-style: normal; color: var(--sk-accent); }
+
+/* Content headline: a short fire stub stands in for the mono kicker. */
+.sk-theme-broadside .sk-layout-title-body .sk-region-title::before,
+.sk-theme-broadside .sk-layout-two-column .sk-region-title::before,
+.sk-theme-broadside .sk-layout-grid-3 .sk-region-title::before,
+.sk-theme-broadside .sk-layout-live .sk-region-title::before {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  background: var(--sk-accent);
+}
+
+/* Cover: the orange register, dark ink on fire, flush left. */
+.sk-theme-broadside .sk-slide.sk-layout-title:not([data-bg-image]) { background-color: #e85d26; color: #111111; --sk-text: #111111; --sk-muted: rgba(17, 17, 17, 0.78); --sk-accent: #111111; }
+.sk-theme-broadside .sk-layout-title { justify-items: start; text-align: left; grid-template: "." 1fr "title" auto "subtitle" auto "." 0.35fr / 1fr; }
+.sk-theme-broadside .sk-layout-title .sk-region { align-items: flex-start; }
+.sk-theme-broadside .sk-layout-title .sk-region-title .sk-el-heading h1 { font-size: calc(var(--sk-fs, var(--sk-size-xl)) * 1.3); letter-spacing: -0.045em; line-height: 0.86; }
+.sk-theme-broadside .sk-slide.sk-layout-title:not([data-bg-image]) .sk-el-heading h1 { color: #111111; }
+.sk-theme-broadside .sk-layout-title .sk-region-subtitle { --sk-fs: 40px; border-top: 2px solid rgba(17, 17, 17, 0.25); padding-top: 28px; }
+.sk-theme-broadside .sk-slide.sk-layout-title:not([data-bg-image]) .sk-region-subtitle { color: rgba(17, 17, 17, 0.8); }
+.sk-theme-broadside .sk-slide.sk-layout-title:not([data-bg-image]) .sk-el strong { color: #111111; }
+
+/* Stat cards: top hairline only, orange figure. */
+.sk-theme-broadside .sk-card { background: transparent; border-radius: 0; border-top: 2px solid #34342f; padding: 40px 32px 0 0; }
+.sk-theme-broadside .sk-layout-grid-3 .sk-card { padding: 40px 32px 0 0; }
+.sk-theme-broadside .sk-card .sk-el-heading { --sk-fs: 52px; }
+.sk-theme-broadside .sk-layout-two-column .sk-region-right { border-left: 2px solid #34342f; padding-left: 60px; margin-left: -28px; }
+.sk-theme-broadside .sk-stat-value { font-weight: 800; letter-spacing: -0.045em; }
+.sk-theme-broadside .sk-layout-big-number { justify-items: start; text-align: left; }
+.sk-theme-broadside .sk-layout-big-number .sk-region { align-items: flex-start; }
+
+/* Pull quote: an oversized orange mark, heavy type at about three quarters width. */
+.sk-theme-broadside .sk-el-quote blockquote::before {
+  content: "\201C";
+  display: block;
+  font-family: var(--sk-font-heading);
+  font-weight: 800;
+  font-size: 260px;
+  line-height: 0.6;
+  height: 120px;
+  color: var(--sk-accent);
+}
+.sk-theme-broadside .sk-el-quote blockquote p { font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; max-width: 78%; }
+.sk-theme-broadside .sk-el-quote cite,
+.sk-theme-broadside .sk-stat-label,
+.sk-theme-broadside .sk-el-image figcaption,
+.sk-theme-broadside .sk-chart-legend { font-family: var(--sk-font-mono); text-transform: uppercase; letter-spacing: 0.14em; font-size: var(--sk-size-xs); }
+.sk-theme-broadside .sk-layout-big-number .sk-stat-label { font-family: var(--sk-font-body); text-transform: none; letter-spacing: 0; font-size: var(--sk-size-lg); }
+.sk-theme-broadside .sk-el-quote cite::before { content: ""; }
+
+.sk-theme-broadside .sk-el-bullets ul { list-style: none; padding-left: 0; }
+.sk-theme-broadside .sk-el-bullets ul > li { position: relative; padding-left: 1.3em; }
+.sk-theme-broadside .sk-el-bullets ul > li::before {
+  content: "/";
+  position: absolute;
+  left: 0;
+  font-family: var(--sk-font-mono);
+  font-weight: 700;
+  color: var(--sk-accent);
+}
+.sk-theme-broadside .sk-el-code pre { background: var(--sk-surface); border: 2px solid #34342f; border-radius: 0; }
+.sk-theme-broadside .sk-el :not(pre) > code { border-radius: 0; }
+.sk-theme-broadside .sk-el a { text-decoration: none; border-bottom: 2px solid var(--sk-accent); }

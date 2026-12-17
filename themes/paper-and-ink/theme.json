@@ -1,0 +1,44 @@
+{
+  "name": "paper-and-ink",
+  "label": "Paper & Ink",
+  "description": "Literary and thoughtful. Warm cream paper, charcoal ink and a single crimson, elegant Cormorant Garamond headlines over Source Serif body, crimson drop caps, ruled pull quotes and fine double rules with a diamond ornament. Unhurried motion. Good for essays, research, storytelling, book talks and reflective keynotes.",
+  "dark": false,
+  "collection": "frontend-slides",
+  "tokens": {
+    "color": {
+      "bg": "#faf9f7",
+      "surface": "#f2efe9",
+      "text": "#1a1a1a",
+      "muted": "#5c5752",
+      "accent": "#c41e3a",
+      "accent2": "#57524c"
+    },
+    "font": {
+      "heading": "\"Cormorant Garamond\", \"Cormorant\", Garamond, Georgia, serif",
+      "body": "\"Source Serif 4\", Georgia, serif",
+      "mono": "\"IBM Plex Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "cormorant-garamond",
+      "cormorant-garamond-italic",
+      "source-serif-4",
+      "source-serif-4-italic",
+      "ibm-plex-mono"
+    ],
+    "size": {
+      "xs": 22,
+      "sm": 27,
+      "md": 32,
+      "lg": 62,
+      "xl": 100,
+      "xxl": 150
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 260,
+      "base": 560,
+      "slow": 960,
+      "easing": "cubic-bezier(0.45, 0, 0.25, 1)"
+    }
+  }
+}

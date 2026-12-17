@@ -1,0 +1,44 @@
+{
+  "name": "block-frame",
+  "label": "BlockFrame",
+  "description": "Neobrutalist pop. Off-white and candy pastel grounds (pink, ice blue, spring green, yellow, cream), 4px black borders with hard 8px offset shadows, heavy uppercase Inter headlines, Space Grotesk labels, tilted tiles, a pink star burst and a striped sticker block. Snappy, springy motion. Good for indie SaaS launches, agency credentials, creative reviews and brand redesigns.",
+  "dark": false,
+  "collection": "frontend-slides",
+  "tokens": {
+    "color": {
+      "bg": "#fffdf5",
+      "surface": "#ffffff",
+      "text": "#000000",
+      "muted": "#3a3a3a",
+      "accent": "#c21aa6",
+      "accent2": "#4f9a3a"
+    },
+    "font": {
+      "heading": "\"Inter\", system-ui, sans-serif",
+      "body": "\"Inter\", system-ui, sans-serif",
+      "mono": "\"Space Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "inter",
+      "space-grotesk",
+      "space-mono",
+      "space-mono-700"
+    ],
+    "size": {
+      "xs": 22,
+      "sm": 28,
+      "md": 32,
+      "lg": 60,
+      "xl": 100,
+      "xxl": 150
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 120,
+      "base": 260,
+      "slow": 460,
+      "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      "bounce": 0.3
+    }
+  }
+}

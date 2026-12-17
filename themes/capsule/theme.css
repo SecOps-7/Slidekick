@@ -1,0 +1,132 @@
+/* Capsule: pills everywhere. Ink-outlined candy shapes, soft offset shadows, Bodoni over Space Grotesk. */
+.sk-theme-capsule .sk-slide {
+  --cap-ink: #1e1e1e;
+  --cap-coral: #e85d4e;
+  --cap-lime: #c4d94e;
+  --cap-sky: #8bb4f7;
+  --cap-violet: #a06ce8;
+  --cap-yellow: #f2d160;
+  --cap-lavender: #c5b5e0;
+  --cap-peach: #f5b895;
+  --cap-mint: #a8e6cf;
+  --cap-shadow: rgba(26, 26, 26, 0.1);
+  background-image:
+    radial-gradient(circle at 94% 50%, var(--cap-peach) 0 16px, var(--cap-ink) 16px 18px, transparent 19px),
+    radial-gradient(circle at 4% 30%, var(--cap-mint) 0 12px, var(--cap-ink) 12px 14px, transparent 15px),
+    radial-gradient(ellipse at 0% 0%, rgba(197, 181, 224, 0.32), transparent 45%),
+    radial-gradient(ellipse at 100% 100%, rgba(196, 217, 78, 0.22), transparent 45%);
+}
+.sk-theme-capsule .sk-slide[data-bg-image] { background-size: cover; }
+/* Two tilted floating capsules: flat, outlined, never over the content. */
+.sk-theme-capsule .sk-slide::before,
+.sk-theme-capsule .sk-slide::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  border: 3px solid var(--cap-ink);
+  border-radius: 999px;
+}
+.sk-theme-capsule .sk-slide::before { width: 200px; height: 76px; left: -70px; top: 20px; background: var(--cap-yellow); transform: rotate(-14deg); }
+.sk-theme-capsule .sk-slide::after { width: 168px; height: 64px; right: -30px; bottom: 48px; background: var(--cap-sky); transform: rotate(18deg); }
+.sk-theme-capsule .sk-layout-title::before { width: 260px; height: 96px; left: 120px; top: 90px; }
+.sk-theme-capsule .sk-layout-title::after { width: 220px; height: 84px; right: 140px; bottom: 110px; background: var(--cap-coral); transform: rotate(12deg); }
+.sk-theme-capsule .sk-layout-quote::after,
+.sk-theme-capsule .sk-layout-big-number::after { background: var(--cap-lime); }
+.sk-theme-capsule .sk-slide[data-bg-image]::before,
+.sk-theme-capsule .sk-slide[data-bg-image]::after,
+.sk-theme-capsule .sk-layout-hero-image::before,
+.sk-theme-capsule .sk-layout-hero-image::after,
+.sk-theme-capsule .sk-layout-full-bleed::before,
+.sk-theme-capsule .sk-layout-full-bleed::after { display: none; }
+
+.sk-theme-capsule .sk-el-heading h1,
+.sk-theme-capsule .sk-el-heading h2 { font-weight: 800; letter-spacing: -0.025em; line-height: 0.98; }
+.sk-theme-capsule .sk-el-heading h3 { font-weight: 700; letter-spacing: -0.01em; }
+.sk-theme-capsule .sk-el-text p { line-height: 1.55; }
+/* Emphasis becomes an outlined lime pill, the system's quote highlight. */
+.sk-theme-capsule .sk-el strong {
+  color: var(--sk-text);
+  background: var(--cap-lime);
+  border: 2px solid var(--cap-ink);
+  border-radius: 999px;
+  padding: 0 0.35em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.sk-theme-capsule .sk-el em { font-style: italic; }
+
+/* Cover: a coral pill rule under the headline, an uppercase tracked subtitle. */
+.sk-theme-capsule .sk-layout-title .sk-region-title::after {
+  content: "";
+  display: block;
+  width: 110px;
+  height: 8px;
+  margin: 40px auto 0;
+  border-radius: 999px;
+  background: var(--cap-coral);
+}
+.sk-theme-capsule .sk-layout-title .sk-region-subtitle { --sk-fs: 30px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--sk-muted); }
+.sk-theme-capsule .sk-layout-title .sk-region-subtitle .sk-el-text p { line-height: 1.5; }
+.sk-theme-capsule .sk-layout-title-body .sk-region-title::after,
+.sk-theme-capsule .sk-layout-two-column .sk-region-title::after,
+.sk-theme-capsule .sk-layout-grid-3 .sk-region-title::after,
+.sk-theme-capsule .sk-layout-live .sk-region-title::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 6px;
+  margin-top: 24px;
+  border-radius: 999px;
+  background: var(--cap-coral);
+}
+.sk-theme-capsule .sk-layout-grid-3 .sk-region-title { align-items: center; text-align: center; }
+
+/* Pill cards: white, outlined, softly lifted, each with a candy dot. */
+.sk-theme-capsule .sk-card { background: var(--sk-surface); border: 2px solid var(--cap-ink); box-shadow: 10px 10px 0 var(--cap-shadow); }
+.sk-theme-capsule .sk-card::before {
+  content: "";
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid var(--cap-ink);
+  background: var(--cap-coral);
+}
+.sk-theme-capsule .sk-region-b.sk-card::before { background: var(--cap-lime); }
+.sk-theme-capsule .sk-region-c.sk-card::before { background: var(--cap-sky); }
+.sk-theme-capsule .sk-card .sk-el-heading { --sk-fs: 48px; }
+.sk-theme-capsule .sk-card .sk-el-text { --sk-fs: 28px; }
+
+.sk-theme-capsule .sk-stat-value { font-weight: 800; letter-spacing: -0.03em; }
+.sk-theme-capsule .sk-stat-label { text-transform: uppercase; letter-spacing: 0.1em; }
+.sk-theme-capsule .sk-layout-big-number .sk-stat-label { text-transform: none; letter-spacing: 0; }
+
+.sk-theme-capsule .sk-el-quote blockquote p { font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+.sk-theme-capsule .sk-el-quote cite { text-transform: uppercase; letter-spacing: 0.12em; font-size: var(--sk-size-xs); color: var(--sk-text); }
+.sk-theme-capsule .sk-el-quote cite::before { content: ""; display: inline-block; width: 48px; height: 6px; margin-right: 18px; vertical-align: middle; border-radius: 999px; background: var(--cap-coral); }
+
+.sk-theme-capsule .sk-el-bullets ul { list-style: none; padding-left: 0; }
+.sk-theme-capsule .sk-el-bullets ul > li { position: relative; padding-left: 1.25em; }
+.sk-theme-capsule .sk-el-bullets ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.32em;
+  width: 0.62em;
+  height: 0.62em;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid var(--cap-ink);
+  background: var(--cap-coral);
+}
+.sk-theme-capsule .sk-el-bullets ul > li:nth-child(4n+2)::before { background: var(--cap-lime); }
+.sk-theme-capsule .sk-el-bullets ul > li:nth-child(4n+3)::before { background: var(--cap-sky); }
+.sk-theme-capsule .sk-el-bullets ul > li:nth-child(4n)::before { background: var(--cap-violet); }
+
+.sk-theme-capsule .sk-el-code pre { background: var(--sk-surface); border: 2px solid var(--cap-ink); box-shadow: 10px 10px 0 var(--cap-shadow); }
+.sk-theme-capsule .sk-el :not(pre) > code { border-radius: 999px; padding: 0.05em 0.5em; }
+.sk-theme-capsule .sk-slide:not(.sk-layout-hero-image) .sk-el-image figure { border: 2px solid var(--cap-ink); box-shadow: 14px 14px 0 var(--cap-shadow); }
+.sk-theme-capsule .sk-slide:not(.sk-layout-hero-image) .sk-el-image figcaption { padding: 0 24px 16px; text-transform: uppercase; letter-spacing: 0.1em; }
+.sk-theme-capsule .sk-shape { border: 2px solid var(--cap-ink); }
+.sk-theme-capsule .sk-chart-legend i { border-radius: 50%; border: 2px solid var(--cap-ink); }

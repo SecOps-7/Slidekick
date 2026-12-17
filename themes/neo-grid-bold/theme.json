@@ -1,0 +1,41 @@
+{
+  "name": "neo-grid-bold",
+  "label": "Neo-Grid Bold",
+  "collection": "frontend-slides",
+  "description": "Editorial neo-brutalist poster. Ecru paper panels inset on a putty frame, near-black ink and one electric lemon yellow for signal blocks and highlighter swatches, heavy uppercase Space Grotesk, tracked JetBrains Mono labels, a 2x2 block corner mark and strictly square corners. Snappy motion. Good for design-led pitches, brand work, founder talks, keynotes and stat-heavy comparisons.",
+  "dark": false,
+  "tokens": {
+    "color": {
+      "bg": "#ecece8",
+      "surface": "#f5f4ef",
+      "text": "#0a0a0a",
+      "muted": "#5a5a56",
+      "accent": "#0a0a0a",
+      "accent2": "#7a7a75"
+    },
+    "font": {
+      "heading": "\"Space Grotesk\", \"Helvetica Neue\", sans-serif",
+      "body": "\"Space Grotesk\", \"Helvetica Neue\", sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "space-grotesk",
+      "jetbrains-mono"
+    ],
+    "size": {
+      "xs": 22,
+      "sm": 24,
+      "md": 30,
+      "lg": 72,
+      "xl": 112,
+      "xxl": 140
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 120,
+      "base": 260,
+      "slow": 480,
+      "easing": "cubic-bezier(0.85, 0, 0.15, 1)"
+    }
+  }
+}

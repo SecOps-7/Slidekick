@@ -1,0 +1,44 @@
+{
+  "name": "cobalt-grid",
+  "label": "Cobalt Grid",
+  "collection": "frontend-slides",
+  "description": "Two-colour trend report. Warm cream paper on a permanent cobalt graph-paper grid, electric cobalt Newsreader serifs over Hanken Grotesk and DM Mono, slim hairline frames, a stair-stepped pixel-glitch scanline column and a QR-style mosaic patch. Good for design and research bulletins, studio annuals, architecture and art decks and curated trend reports.",
+  "dark": false,
+  "tokens": {
+    "color": {
+      "bg": "#f0ebde",
+      "surface": "#e6e0ce",
+      "text": "#1f2be0",
+      "muted": "#4650dc",
+      "accent": "#1f2be0",
+      "accent2": "#5560e5"
+    },
+    "font": {
+      "heading": "\"Newsreader\", Georgia, serif",
+      "body": "\"Hanken Grotesk\", system-ui, sans-serif",
+      "mono": "\"DM Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "newsreader",
+      "newsreader-italic",
+      "hanken-grotesk",
+      "dm-mono",
+      "dm-mono-500"
+    ],
+    "size": {
+      "xs": 19,
+      "sm": 24,
+      "md": 30,
+      "lg": 84,
+      "xl": 140,
+      "xxl": 160
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 180,
+      "base": 320,
+      "slow": 560,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    }
+  }
+}

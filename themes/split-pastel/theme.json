@@ -1,0 +1,42 @@
+{
+  "name": "split-pastel",
+  "label": "Split Pastel",
+  "description": "Playful and modern. A peach and lavender split background with a fine grid over the right panel, mint, butter and pink badge pills, rounded outlined buttons and chunky Outfit type. Bouncy motion. Good for creative briefs, workshops, community events and friendly product updates.",
+  "collection": "frontend-slides",
+  "dark": false,
+  "tokens": {
+    "color": {
+      "bg": "#f5e6dc",
+      "surface": "#e4dff0",
+      "text": "#1a1a1a",
+      "muted": "#57505a",
+      "accent": "#6b4fa0",
+      "accent2": "#c0587e"
+    },
+    "font": {
+      "heading": "\"Outfit\", system-ui, sans-serif",
+      "body": "\"Outfit\", system-ui, sans-serif",
+      "mono": "\"DM Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "outfit",
+      "dm-mono"
+    ],
+    "size": {
+      "xs": 22,
+      "sm": 28,
+      "md": 35,
+      "lg": 56,
+      "xl": 86,
+      "xxl": 136
+    },
+    "radius": 24,
+    "motion": {
+      "fast": 220,
+      "base": 460,
+      "slow": 780,
+      "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      "bounce": 0.3
+    }
+  }
+}

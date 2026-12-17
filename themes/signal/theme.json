@@ -1,0 +1,43 @@
+{
+  "name": "signal",
+  "label": "Signal",
+  "description": "Literary intelligence briefing. Deep editorial navy with a near-invisible 80px grid, warm bone type, Source Serif headlines whose emphasis turns italic antique gold, DM Sans body, IBM Plex Mono labels and hairline rules, with two-column slides switching to cream paper. Good for investor and board decks, consulting deliverables, policy briefs and anything that should feel quietly authoritative.",
+  "dark": true,
+  "collection": "frontend-slides",
+  "tokens": {
+    "color": {
+      "bg": "#1c2644",
+      "surface": "#232f55",
+      "text": "#e2dcd0",
+      "muted": "#8e9aac",
+      "accent": "#c8a870",
+      "accent2": "#717e94"
+    },
+    "font": {
+      "heading": "\"Source Serif 4\", Georgia, serif",
+      "body": "\"DM Sans\", system-ui, sans-serif",
+      "mono": "\"IBM Plex Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "source-serif-4",
+      "source-serif-4-italic",
+      "dm-sans",
+      "ibm-plex-mono"
+    ],
+    "size": {
+      "xs": 20,
+      "sm": 26,
+      "md": 30,
+      "lg": 52,
+      "xl": 100,
+      "xxl": 176
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 260,
+      "base": 650,
+      "slow": 850,
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    }
+  }
+}

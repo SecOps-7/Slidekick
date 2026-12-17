@@ -1,0 +1,106 @@
+/* Soft Editorial: cream paper, rounded pastel cards, italic serif emphasis and a swatch row on the cover. */
+
+/* Headlines: Cormorant at 500; emphasis drops to a lighter italic in the same ink. */
+.sk-theme-soft-editorial .sk-el-heading h1,
+.sk-theme-soft-editorial .sk-el-heading h2,
+.sk-theme-soft-editorial .sk-el-heading h3 { font-weight: 500; letter-spacing: -0.01em; line-height: 0.98; }
+.sk-theme-soft-editorial .sk-el-heading h2 { font-size: var(--sk-fs, 92px); }
+.sk-theme-soft-editorial .sk-el-heading h3 { line-height: 1.05; }
+.sk-theme-soft-editorial .sk-el-heading strong,
+.sk-theme-soft-editorial .sk-el-heading em { font-style: italic; font-weight: 400; color: inherit; }
+.sk-theme-soft-editorial .sk-el-text p,
+.sk-theme-soft-editorial .sk-el-bullets { line-height: 1.5; }
+.sk-theme-soft-editorial .sk-el-text strong { font-weight: 600; }
+.sk-theme-soft-editorial .sk-el-text em { font-family: var(--sk-font-heading); font-size: 1.12em; }
+
+/* Cover: flush left display serif, an italic opener beneath, three pastel swatches top right. */
+.sk-theme-soft-editorial .sk-layout-title { justify-items: start; text-align: left; grid-template: "." 1fr "title" auto "subtitle" auto "." 0.7fr / 1fr; }
+.sk-theme-soft-editorial .sk-layout-title .sk-region { align-items: flex-start; }
+.sk-theme-soft-editorial .sk-layout-title .sk-region-title .sk-el-heading h1 { letter-spacing: -0.02em; line-height: 0.92; }
+.sk-theme-soft-editorial .sk-layout-title .sk-region-subtitle .sk-el-text p {
+  font-family: var(--sk-font-heading);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.1;
+}
+.sk-theme-soft-editorial .sk-layout-title::after {
+  content: "";
+  position: absolute;
+  top: 60px;
+  right: 80px;
+  width: 200px;
+  height: 56px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 28px 28px, #e1a4c2 27px, transparent 28px),
+    radial-gradient(circle at 100px 28px, #d6dd63 27px, transparent 28px),
+    radial-gradient(circle at 172px 28px, #e8c9b6 27px, transparent 28px);
+}
+.sk-theme-soft-editorial .sk-slide[data-bg-image]::after { display: none; }
+
+/* Cards: rounded pastel fills, text always ink. */
+.sk-theme-soft-editorial .sk-card {
+  --sk-accent: var(--sk-text);
+  --sk-muted: #3f372b;
+  border-radius: 32px;
+  background: #e1a4c2;
+}
+.sk-theme-soft-editorial .sk-layout-grid-3 .sk-card { padding: 52px 48px 56px; }
+.sk-theme-soft-editorial .sk-region-b.sk-card { background: #d6dd63; }
+.sk-theme-soft-editorial .sk-region-c.sk-card { background: #b7c7a8; }
+.sk-theme-soft-editorial .sk-card .sk-el-heading { --sk-fs: 64px; }
+.sk-theme-soft-editorial .sk-card .sk-el-text { color: var(--sk-muted); }
+
+/* Lists: a small rose dot; numbered lists count in italic lowercase roman numerals. */
+.sk-theme-soft-editorial .sk-el-bullets li::marker { content: "\25CF  "; color: var(--sk-accent); font-size: 0.6em; }
+.sk-theme-soft-editorial .sk-el-bullets ol { list-style-type: lower-roman; }
+.sk-theme-soft-editorial .sk-el-bullets ol li::marker { content: counter(list-item, lower-roman) ".  "; font-family: var(--sk-font-heading); font-style: italic; font-size: 1.15em; }
+
+/* Drop cap on the opening paragraph of a two-column read. */
+.sk-theme-soft-editorial .sk-layout-two-column .sk-region-left > .sk-el-text:first-child p:first-child::first-letter {
+  float: left;
+  font-family: var(--sk-font-heading);
+  font-weight: 500;
+  font-size: 132px;
+  line-height: 0.85;
+  padding: 8px 14px 0 0;
+  color: var(--sk-text);
+}
+
+/* Big number: a lemon hero card. */
+.sk-theme-soft-editorial .sk-layout-big-number .sk-region-number {
+  --sk-accent: var(--sk-text);
+  --sk-muted: #3f372b;
+  padding: 64px 96px 72px;
+  border-radius: 36px;
+  background: #d6dd63;
+}
+.sk-theme-soft-editorial .sk-stat-value { font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
+.sk-theme-soft-editorial .sk-layout-big-number .sk-stat-value { font-size: var(--sk-fs, 300px); line-height: 0.9; }
+.sk-theme-soft-editorial .sk-layout-big-number .sk-stat-label { font-family: var(--sk-font-heading); font-style: italic; font-weight: 500; font-size: 52px; line-height: 1.1; }
+.sk-theme-soft-editorial .sk-layout-big-number .sk-region-caption .sk-el-text p { font-family: var(--sk-font-heading); font-style: italic; font-size: 36px; }
+
+/* Quote: centred, a large italic blush quote mark above. */
+.sk-theme-soft-editorial .sk-layout-quote { text-align: center; }
+.sk-theme-soft-editorial .sk-el-quote blockquote::before {
+  content: "\201C";
+  display: block;
+  font-family: var(--sk-font-heading);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 220px;
+  line-height: 0.7;
+  height: 110px;
+  color: #d9a88c;
+}
+.sk-theme-soft-editorial .sk-el-quote blockquote p { font-weight: 500; letter-spacing: -0.01em; line-height: 1.05; font-size: var(--sk-fs, 84px); }
+.sk-theme-soft-editorial .sk-el-quote cite { font-weight: 500; color: var(--sk-text); font-size: var(--sk-size-sm); }
+
+/* Code and images: soft translucent cards, no borders, no shadows. */
+.sk-theme-soft-editorial .sk-el-code pre { background: rgba(255, 255, 255, 0.55); border: 0; border-radius: 24px; }
+.sk-theme-soft-editorial .sk-el :not(pre) > code { background: rgba(255, 255, 255, 0.7); border-radius: 999px; padding: 0.08em 0.5em; }
+.sk-theme-soft-editorial .sk-el-image figcaption,
+.sk-theme-soft-editorial .sk-chart figcaption { font-family: var(--sk-font-heading); font-style: italic; font-size: 26px; }
+.sk-theme-soft-editorial .sk-shape { border-radius: 999px; }
+.sk-theme-soft-editorial .sk-layout-two-column .sk-region-right { justify-content: center; }

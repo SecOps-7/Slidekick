@@ -1,0 +1,43 @@
+{
+  "name": "grove",
+  "label": "Grove",
+  "collection": "frontend-slides",
+  "description": "Quiet monograph. Deep forest green with warm cream type and a single terracotta coral, Playfair Display never set bold with italic coral emphasis, light Jost body, thin mono labels, hairline chrome bars, short coral rules, em-dash bullets and parchment quote pages. Slow, patient motion. Good for sustainability and wellness brands, nature and food, literary and arts decks, and advisory reports that want patience over urgency.",
+  "dark": true,
+  "tokens": {
+    "color": {
+      "bg": "#192b1b",
+      "surface": "#1e3221",
+      "text": "#d4cfbf",
+      "muted": "#a19e8e",
+      "accent": "#e07669",
+      "accent2": "#c8524a"
+    },
+    "font": {
+      "heading": "\"Playfair Display\", Georgia, serif",
+      "body": "\"Jost\", \"Helvetica Neue\", sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "playfair-display",
+      "playfair-display-italic",
+      "jost",
+      "jetbrains-mono"
+    ],
+    "size": {
+      "xs": 22,
+      "sm": 26,
+      "md": 32,
+      "lg": 62,
+      "xl": 104,
+      "xxl": 120
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 300,
+      "base": 700,
+      "slow": 900,
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    }
+  }
+}

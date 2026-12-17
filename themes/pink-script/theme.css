@@ -1,0 +1,103 @@
+/* Pink Script: a warm black page lit from the upper left, film grain, a hairline inner frame
+   and fuchsia serif titles with a neon halo. No shadows, no radius. */
+.sk-theme-pink-script .sk-slide {
+  background-image: radial-gradient(ellipse 90% 70% at 30% 30%, #1a1218 0%, #0a0709 55%, #050306 100%);
+}
+.sk-theme-pink-script .sk-slide[data-bg-image] { background-size: cover; }
+/* Film grain. */
+.sk-theme-pink-script .sk-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.5) 0.7px, transparent 1.2px),
+    radial-gradient(rgba(255, 220, 235, 0.4) 0.7px, transparent 1.2px);
+  background-size: 4px 5px, 7px 6px;
+  background-position: 0 0, 2px 3px;
+  mix-blend-mode: screen;
+  opacity: 0.08;
+}
+/* Hairline inner frame. */
+.sk-theme-pink-script .sk-slide::after {
+  content: "";
+  position: absolute;
+  inset: 36px;
+  z-index: 0;
+  pointer-events: none;
+  border: 1px solid rgba(245, 237, 241, 0.16);
+}
+.sk-theme-pink-script .sk-slide[data-bg-image]::before,
+.sk-theme-pink-script .sk-slide[data-bg-image]::after,
+.sk-theme-pink-script .sk-layout-hero-image::before,
+.sk-theme-pink-script .sk-layout-hero-image::after { display: none; }
+
+.sk-theme-pink-script .sk-el-text p,
+.sk-theme-pink-script .sk-el-bullets { font-weight: 300; }
+.sk-theme-pink-script .sk-el-heading h1,
+.sk-theme-pink-script .sk-el-heading h2,
+.sk-theme-pink-script .sk-el-heading h3 { font-weight: 400; letter-spacing: -0.01em; line-height: 0.98; padding-bottom: 0.1em; }
+/* Emphasis switches to pink, upright. */
+.sk-theme-pink-script .sk-el strong { color: var(--sk-accent); font-weight: inherit; }
+.sk-theme-pink-script .sk-el-heading em,
+.sk-theme-pink-script .sk-el-quote em { font-style: normal; color: var(--sk-accent); }
+
+/* Cover: the hero script in fuchsia with its halo, set flush left. */
+.sk-theme-pink-script .sk-layout-title { justify-items: start; text-align: left; grid-template: "." 1fr "title" auto "subtitle" auto "." 0.8fr / 1fr; }
+.sk-theme-pink-script .sk-layout-title .sk-region { align-items: flex-start; }
+.sk-theme-pink-script .sk-layout-title .sk-region-title .sk-el-heading h1 {
+  color: var(--sk-accent);
+  line-height: 0.88;
+  text-shadow: 0 0 80px rgba(237, 61, 140, 0.28);
+}
+.sk-theme-pink-script .sk-layout-title .sk-region-subtitle { border-top: 1px solid rgba(237, 61, 140, 0.45); padding-top: 30px; }
+.sk-theme-pink-script .sk-layout-title .sk-region-subtitle .sk-el-text p { font-size: 40px; }
+
+/* Content headlines sit on a hairline pink rule. */
+.sk-theme-pink-script .sk-layout-title-body .sk-region-title,
+.sk-theme-pink-script .sk-layout-two-column .sk-region-title,
+.sk-theme-pink-script .sk-layout-grid-3 .sk-region-title,
+.sk-theme-pink-script .sk-layout-live .sk-region-title { border-bottom: 1px solid rgba(237, 61, 140, 0.45); padding-bottom: 18px; }
+/* Callout rail: a pink left rule on the right column. */
+.sk-theme-pink-script .sk-layout-two-column .sk-region-right { border-left: 1px solid var(--sk-accent); padding-left: 44px; }
+
+.sk-theme-pink-script .sk-el-bullets li::marker { content: "\2014  "; color: var(--sk-accent); }
+.sk-theme-pink-script .sk-el-bullets li + li { border-top: 1px solid rgba(245, 237, 241, 0.14); padding-top: 0.45em; }
+
+/* Cards are flat columns under a pink top rule, like process steps. */
+.sk-theme-pink-script .sk-card { background: transparent; border-radius: 0; border-top: 1px solid var(--sk-accent); padding: 40px 8px 0; }
+.sk-theme-pink-script .sk-layout-grid-3 .sk-card { padding: 40px 8px 0; }
+.sk-theme-pink-script .sk-card .sk-el-heading { --sk-fs: 50px; }
+
+/* Stats: fuchsia serif figures with the halo. */
+.sk-theme-pink-script .sk-stat-value { font-weight: 400; letter-spacing: -0.02em; text-shadow: 0 0 80px rgba(237, 61, 140, 0.25); }
+.sk-theme-pink-script .sk-layout-big-number .sk-stat-value { font-size: var(--sk-fs, 440px); line-height: 0.9; text-shadow: 0 0 120px rgba(237, 61, 140, 0.3); }
+.sk-theme-pink-script .sk-layout-big-number .sk-stat-label { font-family: var(--sk-font-heading); font-size: 56px; line-height: 1.1; }
+
+/* Quote: a large paper-blush serif. */
+.sk-theme-pink-script .sk-el-quote blockquote::before {
+  content: "\201C";
+  display: block;
+  height: 120px;
+  font-family: var(--sk-font-heading);
+  font-size: 260px;
+  line-height: 0.8;
+  color: var(--sk-accent);
+  text-shadow: 0 0 80px rgba(237, 61, 140, 0.3);
+}
+.sk-theme-pink-script .sk-el-quote blockquote p { font-weight: 400; line-height: 1.08; }
+
+/* Mono catalogue labels. */
+.sk-theme-pink-script .sk-el-quote cite,
+.sk-theme-pink-script .sk-stat-label,
+.sk-theme-pink-script .sk-el-image figcaption,
+.sk-theme-pink-script .sk-chart-legend { font-family: var(--sk-font-mono); text-transform: uppercase; letter-spacing: 0.14em; }
+.sk-theme-pink-script .sk-el-quote cite { color: var(--sk-accent); font-size: 22px; }
+.sk-theme-pink-script .sk-el-quote cite::before { content: ""; }
+.sk-theme-pink-script .sk-layout-big-number .sk-stat-label { text-transform: none; letter-spacing: 0; }
+
+.sk-theme-pink-script .sk-el-code pre { background: rgba(20, 16, 22, 0.7); border: 1px solid rgba(237, 61, 140, 0.32); border-radius: 0; }
+.sk-theme-pink-script .sk-el :not(pre) > code { border-radius: 0; background: rgba(237, 61, 140, 0.12); }
+.sk-theme-pink-script .sk-shape { border-radius: 0; font-family: var(--sk-font-mono); text-transform: uppercase; letter-spacing: 0.08em; }
+.sk-theme-pink-script .sk-shape-pill .sk-shape { border-radius: 0; }

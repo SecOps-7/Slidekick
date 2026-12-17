@@ -1,0 +1,97 @@
+/* Vellum: one periwinkle field, centred italic serif, a teal pin mark in the corner and nothing else. */
+
+/* The pin annotation: a small teal tack and a short typed rule, bottom left on every slide. */
+.sk-theme-vellum .sk-slide::after {
+  content: "";
+  position: absolute;
+  left: 115px;
+  bottom: 56px;
+  width: 92px;
+  height: 18px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 9px 9px, var(--sk-accent2) 8px, transparent 9px),
+    linear-gradient(var(--sk-accent2), var(--sk-accent2)) 34px 8px / 56px 2px no-repeat;
+}
+.sk-theme-vellum .sk-slide[data-bg-image]::after,
+.sk-theme-vellum .sk-layout-hero-image::after,
+.sk-theme-vellum .sk-layout-full-bleed::after { display: none; }
+
+/* Everything centred, like wall text. Lists keep their left edge inside a centred block. */
+.sk-theme-vellum .sk-slide:not(.sk-layout-hero-image) { text-align: center; }
+.sk-theme-vellum .sk-slide:not(.sk-layout-hero-image) .sk-el-text p { margin-inline: auto; }
+.sk-theme-vellum .sk-slide:not(.sk-layout-hero-image) .sk-el-bullets { align-self: center; text-align: left; max-width: 1300px; }
+.sk-theme-vellum .sk-el-code pre { text-align: left; }
+.sk-theme-vellum .sk-layout-title .sk-region,
+.sk-theme-vellum .sk-layout-big-number .sk-region { align-items: center; }
+
+/* Headlines: italic Cormorant at 400; emphasis flips to upright, heavier and brighter. */
+.sk-theme-vellum .sk-el-heading h1,
+.sk-theme-vellum .sk-el-heading h2,
+.sk-theme-vellum .sk-el-heading h3 { font-style: italic; font-weight: 400; letter-spacing: -0.01em; line-height: 0.98; }
+.sk-theme-vellum .sk-el-heading h2 { font-size: var(--sk-fs, 80px); line-height: 1.05; }
+.sk-theme-vellum .sk-el-heading h3 { font-weight: 500; letter-spacing: 0; line-height: 1.15; }
+.sk-theme-vellum .sk-el-heading strong,
+.sk-theme-vellum .sk-el-heading em { font-style: normal; font-weight: 600; color: var(--sk-accent); }
+.sk-theme-vellum .sk-el-text strong,
+.sk-theme-vellum .sk-el-bullets strong { font-weight: 600; }
+.sk-theme-vellum .sk-el-text p,
+.sk-theme-vellum .sk-el-bullets { line-height: 1.6; }
+
+/* Cover: a 28px teal rule between the title and the lead. */
+.sk-theme-vellum .sk-layout-title .sk-region-title .sk-el-heading h1 { line-height: 0.92; }
+.sk-theme-vellum .sk-layout-title .sk-region-title::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 2px;
+  margin: 36px auto 0;
+  background: var(--sk-accent2);
+}
+
+/* Lists are numbered in typed teal, never dotted. */
+.sk-theme-vellum .sk-el-bullets li::marker {
+  content: counter(list-item, decimal-leading-zero) "   ";
+  font-family: var(--sk-font-mono);
+  font-size: 0.8em;
+  color: var(--sk-accent2);
+}
+.sk-theme-vellum .sk-el-bullets li { padding-left: 0.4em; }
+
+/* Cards: pin stats, centred, divided by faint hairlines. */
+.sk-theme-vellum .sk-card { background: transparent; border-radius: 0; align-items: center; text-align: center; }
+.sk-theme-vellum .sk-region-a.sk-card,
+.sk-theme-vellum .sk-region-b.sk-card { border-right: 1px solid rgba(232, 216, 92, 0.2); }
+.sk-theme-vellum .sk-card .sk-el-heading h3 { font-weight: 500; }
+
+/* Stats: italic serif numerals; labels typed. */
+.sk-theme-vellum .sk-stat-value { font-style: italic; font-weight: 400; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
+.sk-theme-vellum .sk-stat-label { font-family: var(--sk-font-body); }
+.sk-theme-vellum .sk-layout-big-number .sk-region-caption .sk-el-text p { font-family: var(--sk-font-mono); font-size: var(--sk-size-sm); letter-spacing: 0.06em; }
+
+/* Quote: a large teal italic quote mark above a centred italic quote. */
+.sk-theme-vellum .sk-layout-quote { padding: 130px 280px; }
+.sk-theme-vellum .sk-el-quote blockquote::before {
+  content: "\201C";
+  display: block;
+  font-family: var(--sk-font-heading);
+  font-style: italic;
+  font-size: 150px;
+  line-height: 0.6;
+  height: 70px;
+  color: var(--sk-accent2);
+}
+.sk-theme-vellum .sk-el-quote blockquote p { font-style: italic; font-weight: 400; line-height: 1.2; font-size: var(--sk-fs, 64px); }
+.sk-theme-vellum .sk-el-quote cite { font-family: var(--sk-font-mono); font-size: var(--sk-size-xs); letter-spacing: 0.06em; }
+
+/* Two columns: a faint hairline between the panels. */
+.sk-theme-vellum .sk-layout-two-column .sk-region-right { border-left: 1px solid rgba(232, 216, 92, 0.2); padding-left: 88px; margin-left: -44px; }
+
+/* Code, images, captions: flat, square, typed labels. */
+.sk-theme-vellum .sk-el-code pre { background: var(--sk-surface); border: 1px solid rgba(232, 216, 92, 0.2); border-radius: 0; }
+.sk-theme-vellum .sk-el :not(pre) > code { border-radius: 0; }
+.sk-theme-vellum .sk-el-image figcaption,
+.sk-theme-vellum .sk-chart figcaption,
+.sk-theme-vellum .sk-chart-legend { font-family: var(--sk-font-mono); letter-spacing: 0.04em; }
+.sk-theme-vellum .sk-chart-legend i { border-radius: 0; }

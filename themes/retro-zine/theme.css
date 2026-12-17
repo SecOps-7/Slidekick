@@ -1,0 +1,122 @@
+/* Retro Zine: khaki paper with riso grain, green Bebas headlines, cream cards on offset green
+   slabs, masking tape, drop caps, black marker highlights and Caveat bylines. */
+.sk-theme-retro-zine .sk-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(26, 26, 26, 0.5) 0.8px, transparent 1.3px),
+    radial-gradient(rgba(255, 255, 255, 0.6) 0.8px, transparent 1.3px);
+  background-size: 4px 5px, 6px 7px;
+  background-position: 0 0, 2px 3px;
+  opacity: 0.12;
+}
+/* A strip of masking tape across the top right corner. */
+.sk-theme-retro-zine .sk-slide::after {
+  content: "";
+  position: absolute;
+  right: -30px;
+  top: 34px;
+  width: 260px;
+  height: 56px;
+  z-index: 0;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transform: rotate(32deg);
+}
+.sk-theme-retro-zine .sk-slide[data-bg-image]::before,
+.sk-theme-retro-zine .sk-slide[data-bg-image]::after,
+.sk-theme-retro-zine .sk-layout-hero-image::before,
+.sk-theme-retro-zine .sk-layout-hero-image::after,
+.sk-theme-retro-zine .sk-layout-full-bleed::after { display: none; }
+
+/* Bebas: uppercase, opened up, single weight, green. */
+.sk-theme-retro-zine .sk-el-heading { color: var(--sk-accent); }
+.sk-theme-retro-zine .sk-el-heading h1,
+.sk-theme-retro-zine .sk-el-heading h2,
+.sk-theme-retro-zine .sk-el-heading h3 { font-weight: 400; text-transform: uppercase; letter-spacing: 0.03em; line-height: 0.92; }
+.sk-theme-retro-zine .sk-layout-hero-image .sk-el-heading { color: inherit; }
+.sk-theme-retro-zine .sk-el-text p { line-height: 1.5; }
+/* Inline highlight: a black marker swipe. */
+.sk-theme-retro-zine .sk-el strong { color: var(--sk-bg); background: var(--sk-text); padding: 0 0.2em; font-weight: 600; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.sk-theme-retro-zine .sk-el-heading strong { font-weight: 400; color: #c8b99a; background: #1a1a1a; }
+.sk-theme-retro-zine .sk-el em { font-style: normal; font-family: "Caveat", cursive; font-weight: 600; font-size: 1.2em; }
+
+/* Cover: flush-left green display, a handwritten subtitle. */
+.sk-theme-retro-zine .sk-layout-title { justify-items: start; text-align: left; grid-template: "." 1fr "title" auto "subtitle" auto "." 0.8fr / 1fr; }
+.sk-theme-retro-zine .sk-layout-title .sk-region { align-items: flex-start; }
+.sk-theme-retro-zine .sk-layout-title .sk-region-subtitle { border-top: 3px solid var(--sk-text); padding-top: 24px; }
+.sk-theme-retro-zine .sk-layout-title .sk-region-subtitle .sk-el-text p { font-family: "Caveat", cursive; font-weight: 600; font-size: 64px; line-height: 1.1; }
+
+/* Content headers: green Bebas over a 3px black rule. */
+.sk-theme-retro-zine .sk-layout-title-body .sk-region-title,
+.sk-theme-retro-zine .sk-layout-two-column .sk-region-title,
+.sk-theme-retro-zine .sk-layout-grid-3 .sk-region-title,
+.sk-theme-retro-zine .sk-layout-live .sk-region-title { border-bottom: 3px solid var(--sk-text); padding-bottom: 16px; }
+.sk-theme-retro-zine .sk-layout-two-column .sk-region-right { border-left: 2px solid var(--sk-text); padding-left: 44px; }
+/* Drop cap on the opening paragraph of the left column. */
+.sk-theme-retro-zine .sk-layout-two-column .sk-region-left > .sk-el-text:first-child p::first-letter {
+  float: left;
+  margin: 0.06em 14px 0 0;
+  font-family: var(--sk-font-heading);
+  font-size: 3.4em;
+  line-height: 0.8;
+  color: var(--sk-accent);
+}
+
+.sk-theme-retro-zine .sk-el-bullets li::marker { content: "\25A0  "; color: var(--sk-accent); font-size: 0.8em; }
+
+/* Cards: cream paper on an offset green slab, set down by hand. */
+.sk-theme-retro-zine .sk-card {
+  background: var(--sk-surface);
+  border: 3px solid var(--sk-text);
+  border-radius: 0;
+  box-shadow: 12px 12px 0 var(--sk-accent);
+  transform: rotate(-1deg);
+}
+.sk-theme-retro-zine .sk-region-b.sk-card { transform: rotate(1.2deg); }
+.sk-theme-retro-zine .sk-region-c.sk-card { transform: rotate(-0.4deg); }
+.sk-theme-retro-zine .sk-card::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -18px;
+  width: 110px;
+  height: 32px;
+  margin-left: -55px;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transform: rotate(-6deg);
+}
+.sk-theme-retro-zine .sk-card .sk-el-heading { --sk-fs: 64px; }
+.sk-theme-retro-zine .sk-card .sk-el-text { color: var(--sk-text); }
+
+/* Stats: big green Bebas figures. */
+.sk-theme-retro-zine .sk-stat-value { font-weight: 400; letter-spacing: 0.02em; }
+.sk-theme-retro-zine .sk-layout-big-number .sk-stat-value { font-size: var(--sk-fs, 440px); line-height: 0.85; }
+.sk-theme-retro-zine .sk-stat-label { color: var(--sk-text); font-family: var(--sk-font-heading); text-transform: uppercase; letter-spacing: 0.2em; }
+.sk-theme-retro-zine .sk-layout-big-number .sk-stat-label { font-family: "Caveat", cursive; font-weight: 600; font-size: 60px; text-transform: none; letter-spacing: 0; line-height: 1.1; transform: rotate(-1.5deg); }
+
+/* Quote: the manifesto statement on a solid green field with a handwritten byline. */
+.sk-theme-retro-zine .sk-layout-quote:not([data-bg-image]) {
+  --sk-bg: #00552e;
+  --sk-text: #f4efe6;
+  --sk-muted: #f4efe6;
+  --sk-accent: #f4efe6;
+  background-color: #00552e;
+}
+.sk-theme-retro-zine .sk-el-quote blockquote p { font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; line-height: 0.98; font-size: calc(var(--sk-fs, var(--sk-size-lg)) * 1.05); }
+.sk-theme-retro-zine .sk-el-quote blockquote::after { content: ""; display: block; width: 80px; height: 4px; margin-top: 40px; background: currentColor; }
+.sk-theme-retro-zine .sk-el-quote cite { margin-top: 20px; font-family: "Caveat", cursive; font-weight: 600; font-size: 52px; color: var(--sk-text); }
+
+.sk-theme-retro-zine .sk-el-code pre { background: var(--sk-surface); border: 3px solid var(--sk-text); border-radius: 0; box-shadow: 12px 12px 0 var(--sk-accent); }
+.sk-theme-retro-zine .sk-el :not(pre) > code { border-radius: 0; background: var(--sk-surface); }
+.sk-theme-retro-zine .sk-shape { border: 3px solid var(--sk-text); font-family: var(--sk-font-heading); font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; font-size: 1.15em; }
+.sk-theme-retro-zine .sk-shape-pill .sk-shape { border-radius: 0; transform: rotate(-3deg); }
+.sk-theme-retro-zine .sk-el-image figure,
+.sk-theme-retro-zine .sk-el-image img { border-radius: 0; }
+.sk-theme-retro-zine .sk-chart-legend i { border-radius: 0; }

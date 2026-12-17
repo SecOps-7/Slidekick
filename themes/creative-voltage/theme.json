@@ -1,0 +1,44 @@
+{
+  "name": "creative-voltage",
+  "label": "Creative Voltage",
+  "description": "Energetic retro-modern. Midnight navy split with an electric blue halftone panel, neon chartreuse badges and callouts, wide Syne headlines and Space Mono body with a hand-written flourish. Springy motion. Good for creative pitches, studio showcases, hackathons and launches.",
+  "collection": "frontend-slides",
+  "dark": true,
+  "tokens": {
+    "color": {
+      "bg": "#1a1a2e",
+      "surface": "#24243f",
+      "text": "#ffffff",
+      "muted": "#a3a7c2",
+      "accent": "#d4ff00",
+      "accent2": "#0066ff"
+    },
+    "font": {
+      "heading": "\"Syne\", system-ui, sans-serif",
+      "body": "\"Space Mono\", ui-monospace, monospace",
+      "mono": "\"Space Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "syne",
+      "space-mono",
+      "space-mono-700",
+      "caveat"
+    ],
+    "size": {
+      "xs": 21,
+      "sm": 26,
+      "md": 31,
+      "lg": 52,
+      "xl": 88,
+      "xxl": 144
+    },
+    "radius": 6,
+    "motion": {
+      "fast": 160,
+      "base": 340,
+      "slow": 600,
+      "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      "bounce": 0.3
+    }
+  }
+}

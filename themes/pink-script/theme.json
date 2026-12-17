@@ -1,0 +1,42 @@
+{
+  "name": "pink-script",
+  "label": "Pink Script (After Hours)",
+  "collection": "frontend-slides",
+  "description": "Late-night couture editorial. Warm black lit from one corner, a soft film grain and hairline inner frame, oversized DM Serif Display titles in hot fuchsia with a neon halo, light Inter prose and mono catalogue labels. Good for fashion and creator brands, nightlife launches, luxury reveals and editorial features.",
+  "dark": true,
+  "tokens": {
+    "color": {
+      "bg": "#060507",
+      "surface": "#141016",
+      "text": "#f5edf1",
+      "muted": "#8f888c",
+      "accent": "#ed3d8c",
+      "accent2": "#ff66a8"
+    },
+    "font": {
+      "heading": "\"DM Serif Display\", Georgia, serif",
+      "body": "\"Inter\", system-ui, sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "dm-serif-display",
+      "inter",
+      "jetbrains-mono"
+    ],
+    "size": {
+      "xs": 20,
+      "sm": 24,
+      "md": 30,
+      "lg": 88,
+      "xl": 180,
+      "xxl": 260
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 260,
+      "base": 620,
+      "slow": 1100,
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  }
+}

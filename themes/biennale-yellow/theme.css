@@ -1,0 +1,89 @@
+/* Biennale Yellow: paper, ink and yellow. A sun bloom with an ember counter-glow, hairline rules, poster-scale serif. */
+.sk-theme-biennale-yellow .sk-slide {
+  background-image:
+    radial-gradient(ellipse 46% 56% at 84% 22%, rgba(241, 238, 46, 0.9) 0%, rgba(241, 238, 46, 0.55) 34%, rgba(240, 218, 124, 0.2) 60%, rgba(233, 229, 219, 0) 86%),
+    radial-gradient(circle 420px at 4% 100%, rgba(226, 107, 74, 0.2), rgba(226, 107, 74, 0) 72%);
+}
+.sk-theme-biennale-yellow .sk-layout-title {
+  background-image:
+    radial-gradient(ellipse 44% 50% at 70% 44%, rgba(241, 238, 46, 0.95) 0%, rgba(241, 238, 46, 0.6) 36%, rgba(240, 218, 124, 0.22) 62%, rgba(233, 229, 219, 0) 88%),
+    radial-gradient(circle 380px at 2% 2%, rgba(226, 107, 74, 0.18), rgba(226, 107, 74, 0) 72%);
+}
+.sk-theme-biennale-yellow .sk-layout-big-number {
+  background-image:
+    radial-gradient(ellipse 40% 60% at 50% 44%, rgba(241, 238, 46, 0.9) 0%, rgba(241, 238, 46, 0.5) 36%, rgba(240, 218, 124, 0.2) 62%, rgba(233, 229, 219, 0) 88%),
+    radial-gradient(circle 360px at 98% 98%, rgba(226, 107, 74, 0.2), rgba(226, 107, 74, 0) 72%);
+}
+/* The quote is a flooded yellow poster panel. */
+.sk-theme-biennale-yellow .sk-layout-quote {
+  background-color: #f1ee2e;
+  background-image: radial-gradient(ellipse 60% 70% at 20% 100%, rgba(248, 243, 155, 0.9), rgba(248, 243, 155, 0) 80%);
+}
+/* A header-band hairline across the top of every surface. */
+.sk-theme-biennale-yellow .sk-slide::after {
+  content: "";
+  position: absolute;
+  left: 76px;
+  right: 76px;
+  top: 64px;
+  height: 1px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--sk-text);
+}
+/* Block-tile underprint on the cover: translucent yellow blocks on an 8-row by 4-column grid. */
+.sk-theme-biennale-yellow .sk-layout-title::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  right: 76px;
+  top: 65px;
+  bottom: 76px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(241, 238, 46, 0.55), rgba(241, 238, 46, 0.55)) 0 62.5% / 50% 25% no-repeat,
+    linear-gradient(rgba(241, 238, 46, 0.45), rgba(241, 238, 46, 0.45)) 100% 0 / 25% 37.5% no-repeat,
+    linear-gradient(rgba(241, 238, 46, 0.65), rgba(241, 238, 46, 0.65)) 66.7% 100% / 25% 25% no-repeat;
+}
+.sk-theme-biennale-yellow .sk-slide[data-bg-image]::before,
+.sk-theme-biennale-yellow .sk-slide[data-bg-image]::after,
+.sk-theme-biennale-yellow .sk-layout-hero-image::before,
+.sk-theme-biennale-yellow .sk-layout-hero-image::after,
+.sk-theme-biennale-yellow .sk-layout-full-bleed::after { display: none; }
+
+/* Instrument Serif lives at weight 400: tight leading, negative tracking, never bold. */
+.sk-theme-biennale-yellow .sk-el-heading h1,
+.sk-theme-biennale-yellow .sk-el-heading h2,
+.sk-theme-biennale-yellow .sk-el-heading h3 { font-weight: 400; letter-spacing: -0.018em; line-height: 0.94; }
+.sk-theme-biennale-yellow .sk-el-heading h3 { letter-spacing: -0.005em; line-height: 1.04; font-size: var(--sk-fs, calc(var(--sk-size-md) * 1.5)); }
+.sk-theme-biennale-yellow .sk-el-heading em,
+.sk-theme-biennale-yellow .sk-el-heading strong { font-weight: 400; }
+.sk-theme-biennale-yellow .sk-el strong { color: var(--sk-text); font-weight: 600; }
+.sk-theme-biennale-yellow .sk-el-text p,
+.sk-theme-biennale-yellow .sk-el-bullets { line-height: 1.5; }
+.sk-theme-biennale-yellow .sk-layout-title { justify-items: start; text-align: left; grid-template: "." 1fr "title" auto "subtitle" auto "." 0.3fr / 1fr; }
+.sk-theme-biennale-yellow .sk-layout-title .sk-region { align-items: flex-start; }
+.sk-theme-biennale-yellow .sk-layout-title .sk-region-title .sk-el-heading h1 { font-size: calc(var(--sk-fs, var(--sk-size-xl)) * 1.4); line-height: 0.86; }
+.sk-theme-biennale-yellow .sk-layout-title .sk-region-subtitle { --sk-fs: var(--sk-size-md); max-width: 980px; border-top: 1px solid var(--sk-text); padding-top: 24px; }
+.sk-theme-biennale-yellow .sk-layout-title-body .sk-region-title,
+.sk-theme-biennale-yellow .sk-layout-two-column .sk-region-title,
+.sk-theme-biennale-yellow .sk-layout-grid-3 .sk-region-title { border-bottom: 1px solid var(--sk-text); padding-bottom: 24px; }
+.sk-theme-biennale-yellow .sk-layout-two-column .sk-region-right { border-left: 1px solid var(--sk-text); padding-left: 56px; }
+/* Numbered strand rows: serif numerals, soft hairlines between rows. */
+.sk-theme-biennale-yellow .sk-el-bullets ul { list-style: none; padding-left: 0; counter-reset: sk-strand; }
+.sk-theme-biennale-yellow .sk-el-bullets ul > li { position: relative; counter-increment: sk-strand; margin: 0; padding: 0.4em 0 0.4em 2.6em; border-bottom: 1px solid rgba(27, 37, 102, 0.2); }
+.sk-theme-biennale-yellow .sk-el-bullets ul > li::before { content: counter(sk-strand, decimal-leading-zero); position: absolute; left: 0; top: 0.24em; font-family: var(--sk-font-heading); font-size: 1.3em; }
+.sk-theme-biennale-yellow .sk-card { background: transparent; border-radius: 0; border-top: 1px solid var(--sk-text); padding: 28px 4px 0; }
+.sk-theme-biennale-yellow .sk-card .sk-el-text { color: var(--sk-text); }
+.sk-theme-biennale-yellow .sk-stat-value { color: var(--sk-text); font-weight: 400; letter-spacing: -0.04em; line-height: 0.86; }
+.sk-theme-biennale-yellow .sk-stat-label { font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; font-size: var(--sk-size-xs); color: var(--sk-text); }
+.sk-theme-biennale-yellow .sk-layout-big-number .sk-stat-label { font-family: var(--sk-font-heading); font-weight: 400; text-transform: none; letter-spacing: -0.005em; font-size: var(--sk-size-lg); }
+.sk-theme-biennale-yellow .sk-layout-quote { padding: 110px 200px; }
+.sk-theme-biennale-yellow .sk-el-quote blockquote p { font-style: italic; letter-spacing: -0.005em; line-height: 1.04; }
+.sk-theme-biennale-yellow .sk-layout-quote .sk-el-quote blockquote p { font-size: var(--sk-fs, calc(var(--sk-size-lg) * 1.2)); }
+.sk-theme-biennale-yellow .sk-el-quote cite { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--sk-text); color: var(--sk-text); font-weight: 600; text-transform: uppercase; letter-spacing: 0.22em; font-size: var(--sk-size-xs); }
+.sk-theme-biennale-yellow .sk-el-quote cite::before { content: none; }
+.sk-theme-biennale-yellow .sk-el-code pre { background: transparent; border: 0; border-top: 1px solid var(--sk-text); border-bottom: 1px solid var(--sk-text); border-radius: 0; }
+.sk-theme-biennale-yellow .sk-el :not(pre) > code { background: rgba(241, 238, 46, 0.7); border-radius: 0; }
+.sk-theme-biennale-yellow .sk-el-image figcaption { font-family: var(--sk-font-mono); }

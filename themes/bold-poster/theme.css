@@ -1,0 +1,81 @@
+/* Bold Poster: tilted Shrikhand display, ink-ruled tables, red em-dash bullets and a red poster trim. */
+.sk-theme-bold-poster .sk-slide::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--sk-accent);
+}
+.sk-theme-bold-poster .sk-slide[data-bg-image]::after,
+.sk-theme-bold-poster .sk-layout-hero-image::after,
+.sk-theme-bold-poster .sk-layout-full-bleed::after { display: none; }
+
+/* Shrikhand has a single weight: never synthesise bold. */
+.sk-theme-bold-poster .sk-el-heading h1,
+.sk-theme-bold-poster .sk-el-heading h2,
+.sk-theme-bold-poster .sk-el-heading h3 { font-weight: 400; letter-spacing: 0.01em; line-height: 0.98; font-synthesis: none; }
+.sk-theme-bold-poster .sk-el-text p { line-height: 1.65; }
+.sk-theme-bold-poster .sk-el strong { font-family: "Space Grotesk", system-ui, sans-serif; font-weight: 600; }
+
+/* Cover: flush-left stack, the headline tilted in red like the hero word. */
+.sk-theme-bold-poster .sk-layout-title { justify-items: start; text-align: left; grid-template: "." 1fr "title" auto "subtitle" auto "." 0.7fr / 1fr; gap: 64px; }
+.sk-theme-bold-poster .sk-layout-title .sk-region { align-items: flex-start; }
+.sk-theme-bold-poster .sk-layout-title .sk-region-title .sk-el-heading h1 {
+  color: var(--sk-accent);
+  font-size: calc(var(--sk-fs, var(--sk-size-xl)) * 1.25);
+  line-height: 0.92;
+  transform: rotate(-4deg);
+  transform-origin: left center;
+}
+.sk-theme-bold-poster .sk-layout-title .sk-region-subtitle { border-left: 6px solid var(--sk-accent); padding-left: 28px; }
+.sk-theme-bold-poster .sk-layout-title .sk-region-subtitle .sk-el-text p { line-height: 1.45; }
+
+/* Section header: a short red rule stands in for the tracked red eyebrow. */
+.sk-theme-bold-poster .sk-layout-title-body .sk-region-title::before,
+.sk-theme-bold-poster .sk-layout-two-column .sk-region-title::before,
+.sk-theme-bold-poster .sk-layout-grid-3 .sk-region-title::before,
+.sk-theme-bold-poster .sk-layout-live .sk-region-title::before {
+  content: "";
+  display: block;
+  width: 88px;
+  height: 8px;
+  background: var(--sk-accent);
+}
+.sk-theme-bold-poster .sk-layout-two-column .sk-region-right { border-left: 4px solid var(--sk-accent); padding-left: 40px; }
+
+/* Pillars: three cards become one ink-ruled table with striped columns. */
+.sk-theme-bold-poster .sk-layout-grid-3 { column-gap: 0; }
+.sk-theme-bold-poster .sk-card { background: var(--sk-bg); border: 4px solid var(--sk-text); border-radius: 0; box-shadow: none; }
+.sk-theme-bold-poster .sk-region-b.sk-card { background: var(--sk-surface); border-left-width: 0; border-right-width: 0; }
+.sk-theme-bold-poster .sk-card .sk-el-heading h3 { line-height: 1.08; }
+.sk-theme-bold-poster .sk-card .sk-el-text { color: var(--sk-text); }
+
+/* Numbers are red Shrikhand, tilted like a stamped sports-page figure. */
+.sk-theme-bold-poster .sk-stat-value { font-weight: 400; letter-spacing: 0; font-synthesis: none; color: var(--sk-accent); }
+.sk-theme-bold-poster .sk-layout-big-number .sk-stat-value { transform: rotate(-6deg); margin-bottom: 40px; }
+.sk-theme-bold-poster .sk-stat-label { font-family: var(--sk-font-body); }
+
+/* Statement: a full-bleed red panel with white display type and the stacked press shadow. */
+.sk-theme-bold-poster .sk-slide.sk-layout-quote:not([data-bg-image]) { background-color: #d8000f; color: #ffffff; --sk-text: #ffffff; --sk-muted: #ffffff; --sk-accent: #ffffff; }
+.sk-theme-bold-poster .sk-slide.sk-layout-quote::after { background: #1c1410; }
+.sk-theme-bold-poster .sk-layout-quote .sk-el-quote blockquote p {
+  color: #ffffff;
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: 1.12;
+  text-shadow: 3px 3px 0 rgba(28, 20, 16, 0.25), 6px 6px 0 rgba(28, 20, 16, 0.2), 9px 9px 0 rgba(28, 20, 16, 0.15);
+}
+.sk-theme-bold-poster .sk-layout-quote .sk-el-quote cite { color: #ffffff; }
+.sk-theme-bold-poster .sk-el-quote blockquote p { font-weight: 400; font-synthesis: none; }
+.sk-theme-bold-poster .sk-el-quote cite { font-family: "Space Grotesk", system-ui, sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; font-size: var(--sk-size-xs); }
+
+.sk-theme-bold-poster .sk-el-bullets li { line-height: 1.5; }
+.sk-theme-bold-poster .sk-el-bullets li::marker { content: "\2014  "; color: var(--sk-accent); font-weight: 700; }
+.sk-theme-bold-poster .sk-el-code pre { background: var(--sk-surface); border: 3px solid var(--sk-text); border-radius: 0; }
+.sk-theme-bold-poster .sk-el a { color: var(--sk-text); text-decoration-color: var(--sk-accent); text-decoration-thickness: 3px; }
+.sk-theme-bold-poster .sk-el-image figcaption,
+.sk-theme-bold-poster .sk-chart-legend { font-family: "Space Grotesk", system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.12em; }

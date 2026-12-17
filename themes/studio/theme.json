@@ -1,0 +1,43 @@
+{
+  "name": "studio",
+  "label": "Studio",
+  "description": "Design-studio manifesto. Warm near-black with acid yellow type, massive uppercase heavy Barlow headlines treated as graphic mass, IBM Plex Mono labels, hairline rules and em dash bullets, with big-number slides flipping to a full acid-yellow field. Sharp, quick motion. Good for studio credentials, agency pitches, brand showcases and any deck that should be a brand statement.",
+  "dark": true,
+  "collection": "frontend-slides",
+  "tokens": {
+    "color": {
+      "bg": "#1c1c1c",
+      "surface": "#242422",
+      "text": "#f5d200",
+      "muted": "#a38d0b",
+      "accent": "#f5d200",
+      "accent2": "#84730f"
+    },
+    "font": {
+      "heading": "\"Barlow\", \"Arial Narrow\", system-ui, sans-serif",
+      "body": "\"Barlow\", system-ui, sans-serif",
+      "mono": "\"IBM Plex Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "barlow",
+      "barlow-600",
+      "barlow-800",
+      "ibm-plex-mono"
+    ],
+    "size": {
+      "xs": 20,
+      "sm": 24,
+      "md": 30,
+      "lg": 56,
+      "xl": 144,
+      "xxl": 220
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 180,
+      "base": 500,
+      "slow": 750,
+      "easing": "cubic-bezier(0.77, 0, 0.175, 1)"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "editorial-tri-tone",
+  "label": "Editorial Tri-Tone",
+  "collection": "frontend-slides",
+  "description": "Independent arts magazine in three inks. Golden butter paper, blush pink and deep burgundy, heavy Bricolage Grotesque headlines broken by Instrument Serif italic asides, tracked mono section marks, soft rounded value cards and a dot-row folio. Good for editorial pitches, fashion and lifestyle brands, art direction reviews and any deck that wants tri-tone discipline instead of neutrals.",
+  "dark": false,
+  "tokens": {
+    "color": {
+      "bg": "#f2d86a",
+      "surface": "#f2b6c6",
+      "text": "#7a1f35",
+      "muted": "#8a3048",
+      "accent": "#7a1f35",
+      "accent2": "#a8435b"
+    },
+    "font": {
+      "heading": "\"Bricolage Grotesque\", \"Helvetica Neue\", sans-serif",
+      "body": "\"Bricolage Grotesque\", \"Helvetica Neue\", sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "bricolage-grotesque",
+      "instrument-serif",
+      "instrument-serif-400-italic",
+      "jetbrains-mono"
+    ],
+    "size": {
+      "xs": 22,
+      "sm": 26,
+      "md": 30,
+      "lg": 72,
+      "xl": 116,
+      "xxl": 150
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 200,
+      "base": 440,
+      "slow": 780,
+      "easing": "cubic-bezier(0.3, 0, 0.1, 1)"
+    }
+  }
+}

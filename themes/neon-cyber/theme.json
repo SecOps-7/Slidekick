@@ -1,0 +1,42 @@
+{
+  "name": "neon-cyber",
+  "label": "Neon Cyber",
+  "description": "Futuristic and techy. Deep navy with electric cyan and hot magenta, glowing neon headlines, a fading cyan grid and drifting light particles, in a bold Bricolage Grotesque over clean Manrope. Confident, smooth motion. Good for tech launches, AI and security talks, hackathons and product demos.",
+  "dark": true,
+  "collection": "frontend-slides",
+  "tokens": {
+    "color": {
+      "bg": "#0a0f1c",
+      "surface": "#111a2e",
+      "text": "#e8f6ff",
+      "muted": "#8a9bbd",
+      "accent": "#00ffcc",
+      "accent2": "#ff00aa"
+    },
+    "font": {
+      "heading": "\"Bricolage Grotesque\", \"Space Grotesk\", system-ui, sans-serif",
+      "body": "\"Manrope\", system-ui, sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "bricolage-grotesque",
+      "manrope",
+      "jetbrains-mono"
+    ],
+    "size": {
+      "xs": 22,
+      "sm": 28,
+      "md": 34,
+      "lg": 54,
+      "xl": 88,
+      "xxl": 136
+    },
+    "radius": 6,
+    "motion": {
+      "fast": 180,
+      "base": 420,
+      "slow": 760,
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "biennale-yellow",
+  "label": "Biennale Yellow",
+  "description": "Art-biennale poster. Warm parchment with soft solar-yellow sun blooms and a faint ember glow, deep indigo ink for every line, tall Instrument Serif display type, wide-tracked Archivo labels, 1px hairline rules, numbered strand lists and a flooded yellow poster panel for quotes. No shadows, no rounded corners. Good for exhibitions, cultural institutions, design conferences, curatorial pitches and literary publications.",
+  "dark": false,
+  "collection": "frontend-slides",
+  "tokens": {
+    "color": {
+      "bg": "#e9e5db",
+      "surface": "#dcd6c4",
+      "text": "#1b2566",
+      "muted": "#3c447a",
+      "accent": "#26318a",
+      "accent2": "#c05b3f"
+    },
+    "font": {
+      "heading": "\"Instrument Serif\", Georgia, serif",
+      "body": "\"Archivo\", \"Helvetica Neue\", Arial, sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "instrument-serif",
+      "instrument-serif-400-italic",
+      "archivo",
+      "jetbrains-mono"
+    ],
+    "size": {
+      "xs": 20,
+      "sm": 26,
+      "md": 32,
+      "lg": 76,
+      "xl": 128,
+      "xxl": 220
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 200,
+      "base": 420,
+      "slow": 760,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    }
+  }
+}

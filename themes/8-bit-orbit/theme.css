@@ -1,0 +1,105 @@
+/* 8-Bit Orbit: a 40px cyan grid, a pixel starfield, CRT scan lines and vignette, corner brackets and stacked pixel shadows. Every step is a multiple of 4px. */
+.sk-theme-8-bit-orbit .sk-slide {
+  background-image:
+    linear-gradient(rgba(94, 220, 244, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(94, 220, 244, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+/* Starfield: one 4px pixel repeated by hard box-shadows, twinkling in steps. */
+.sk-theme-8-bit-orbit .sk-slide::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 4px;
+  z-index: 0;
+  pointer-events: none;
+  background: transparent;
+  box-shadow:
+    92px 60px 0 #5edcf4, 316px 32px 0 #f4d03f, 540px 88px 0 #f0a6ca, 812px 44px 0 #5edcf4,
+    1096px 76px 0 #ffffff, 1356px 36px 0 #f4d03f, 1604px 92px 0 #5edcf4, 1844px 52px 0 #f0a6ca,
+    48px 300px 0 #f4d03f, 1872px 268px 0 #5edcf4, 72px 612px 0 #f0a6ca, 1860px 560px 0 #f4d03f,
+    36px 884px 0 #5edcf4, 1880px 832px 0 #ffffff, 204px 1028px 0 #f4d03f, 468px 996px 0 #5edcf4,
+    760px 1040px 0 #f0a6ca, 1036px 1004px 0 #5edcf4, 1312px 1036px 0 #f4d03f, 1588px 1000px 0 #f0a6ca,
+    1796px 1044px 0 #5edcf4, 24px 452px 0 #ffffff, 1896px 420px 0 #f0a6ca, 1900px 700px 0 #5edcf4;
+  animation: sk-8-bit-orbit-twinkle 3s steps(2, end) infinite;
+}
+@keyframes sk-8-bit-orbit-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+/* CRT overlay: scan lines, a vignette and two cyan corner brackets. */
+.sk-theme-8-bit-orbit .sk-slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(#5edcf4, #5edcf4) left 40px top 40px / 48px 8px no-repeat,
+    linear-gradient(#5edcf4, #5edcf4) left 40px top 40px / 8px 48px no-repeat,
+    linear-gradient(#5edcf4, #5edcf4) right 40px bottom 40px / 48px 8px no-repeat,
+    linear-gradient(#5edcf4, #5edcf4) right 40px bottom 40px / 8px 48px no-repeat,
+    repeating-linear-gradient(0deg, transparent 0 2px, rgba(0, 0, 0, 0.2) 2px 4px),
+    radial-gradient(ellipse at center, transparent 55%, rgba(10, 14, 39, 0.55) 100%);
+}
+.sk-theme-8-bit-orbit .sk-slide[data-bg-image]::before,
+.sk-theme-8-bit-orbit .sk-layout-hero-image::before,
+.sk-theme-8-bit-orbit .sk-layout-full-bleed::before { display: none; }
+.sk-theme-8-bit-orbit .sk-slide[data-bg-image]::after,
+.sk-theme-8-bit-orbit .sk-layout-hero-image::after,
+.sk-theme-8-bit-orbit .sk-layout-full-bleed::after { background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(0, 0, 0, 0.14) 2px 4px); }
+
+.sk-theme-8-bit-orbit .sk-el-heading h1,
+.sk-theme-8-bit-orbit .sk-el-heading h2,
+.sk-theme-8-bit-orbit .sk-el-heading h3 { font-weight: 700; line-height: 1.12; letter-spacing: 0.01em; color: var(--sk-accent); }
+.sk-theme-8-bit-orbit .sk-el-heading h1 { font-weight: 900; letter-spacing: 0.03em; text-shadow: 4px 4px 0 #f4d03f, 8px 8px 0 #0f1b3d; }
+.sk-theme-8-bit-orbit .sk-el-heading h2 { text-shadow: 4px 4px 0 #0f1b3d; }
+.sk-theme-8-bit-orbit .sk-layout-hero-image .sk-el-heading h1,
+.sk-theme-8-bit-orbit .sk-layout-hero-image .sk-el-heading h2 { color: #ffffff; text-shadow: 4px 4px 0 #0a0e27; }
+.sk-theme-8-bit-orbit .sk-el-text p,
+.sk-theme-8-bit-orbit .sk-el-bullets { line-height: 1.6; }
+.sk-theme-8-bit-orbit .sk-layout-title .sk-region-title .sk-el-heading h1 { font-size: calc(var(--sk-fs, var(--sk-size-xl)) * 1.25); }
+.sk-theme-8-bit-orbit .sk-layout-title .sk-region-subtitle .sk-el-text p { color: var(--sk-muted); }
+/* Section titles carry a yellow pixel bar, like the source's label pill. */
+.sk-theme-8-bit-orbit .sk-layout-title-body .sk-region-title::before,
+.sk-theme-8-bit-orbit .sk-layout-two-column .sk-region-title::before,
+.sk-theme-8-bit-orbit .sk-layout-grid-3 .sk-region-title::before {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 8px;
+  margin-bottom: 4px;
+  background: #f4d03f;
+  box-shadow: 4px 4px 0 #0f1b3d;
+}
+.sk-theme-8-bit-orbit .sk-el-bullets li::marker { content: "+  "; color: var(--sk-accent); font-family: var(--sk-font-mono); font-weight: 700; }
+/* Tiles: cyan glass, a 2px frame and L-shaped corner brackets; the middle tile is featured. */
+.sk-theme-8-bit-orbit .sk-card {
+  border-radius: 0;
+  border: 2px solid rgba(94, 220, 244, 0.25);
+  background:
+    linear-gradient(#5edcf4, #5edcf4) left top / 28px 4px no-repeat,
+    linear-gradient(#5edcf4, #5edcf4) left top / 4px 28px no-repeat,
+    linear-gradient(#5edcf4, #5edcf4) right bottom / 28px 4px no-repeat,
+    linear-gradient(#5edcf4, #5edcf4) right bottom / 4px 28px no-repeat,
+    rgba(94, 220, 244, 0.08);
+}
+.sk-theme-8-bit-orbit .sk-region-b.sk-card { background-color: var(--sk-surface); box-shadow: 8px 8px 0 #f4d03f; }
+.sk-theme-8-bit-orbit .sk-card .sk-el-heading h3 { color: #ffffff; text-shadow: 3px 3px 0 #0a0e27; }
+.sk-theme-8-bit-orbit .sk-stat-value { font-weight: 900; letter-spacing: 0.01em; text-shadow: 4px 4px 0 #0f1b3d; }
+.sk-theme-8-bit-orbit .sk-layout-big-number .sk-stat-value { text-shadow: 8px 8px 0 #f4d03f, 16px 16px 0 #0f1b3d; }
+.sk-theme-8-bit-orbit .sk-stat-label { font-family: var(--sk-font-mono); text-transform: uppercase; letter-spacing: 0.14em; color: var(--sk-accent2); }
+.sk-theme-8-bit-orbit .sk-layout-big-number .sk-stat-label { font-family: var(--sk-font-body); text-transform: none; letter-spacing: 0; color: var(--sk-text); }
+.sk-theme-8-bit-orbit .sk-el-quote blockquote p { font-family: var(--sk-font-body); font-weight: 700; line-height: 1.5; color: var(--sk-text); }
+.sk-theme-8-bit-orbit .sk-el-quote blockquote p::after { content: ""; display: block; width: 64px; height: 4px; margin-top: 36px; background: #f4d03f; box-shadow: 4px 4px 0 #0f1b3d; }
+.sk-theme-8-bit-orbit .sk-el-quote cite { display: inline-block; padding: 8px 16px; background: var(--sk-surface); color: #f4d03f; font-family: var(--sk-font-mono); font-weight: 700; font-size: var(--sk-size-xs); text-transform: uppercase; letter-spacing: 0.2em; }
+.sk-theme-8-bit-orbit .sk-el-quote cite::before { content: "> "; }
+.sk-theme-8-bit-orbit .sk-el-code pre { background: #070a1d; border: 2px solid rgba(94, 220, 244, 0.3); box-shadow: 8px 8px 0 var(--sk-surface); }
+.sk-theme-8-bit-orbit .sk-el :not(pre) > code { background: var(--sk-surface); color: #f4d03f; border-radius: 0; }
+.sk-theme-8-bit-orbit .sk-el-image figure,
+.sk-theme-8-bit-orbit .sk-el-image img { border-radius: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .sk-theme-8-bit-orbit .sk-slide::before { animation: none; }
+}

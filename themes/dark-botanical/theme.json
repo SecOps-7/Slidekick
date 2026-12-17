@@ -1,0 +1,43 @@
+{
+  "name": "dark-botanical",
+  "label": "Dark Botanical",
+  "description": "Elegant and premium. Near-black with warm ivory type, soft blurred circles of blush, terracotta and gold, thin vertical gold lines and italic Cormorant headlines over light IBM Plex Sans. Slow, graceful motion. Good for brand stories, art and design talks and premium product launches.",
+  "collection": "frontend-slides",
+  "dark": true,
+  "tokens": {
+    "color": {
+      "bg": "#0f0f0f",
+      "surface": "#1a1918",
+      "text": "#e8e4df",
+      "muted": "#9a9590",
+      "accent": "#d4a574",
+      "accent2": "#e8b4b8"
+    },
+    "font": {
+      "heading": "\"Cormorant\", Georgia, serif",
+      "body": "\"IBM Plex Sans\", system-ui, sans-serif",
+      "mono": "\"IBM Plex Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "cormorant",
+      "cormorant-italic",
+      "ibm-plex-sans",
+      "ibm-plex-mono"
+    ],
+    "size": {
+      "xs": 22,
+      "sm": 28,
+      "md": 34,
+      "lg": 62,
+      "xl": 100,
+      "xxl": 156
+    },
+    "radius": 4,
+    "motion": {
+      "fast": 320,
+      "base": 700,
+      "slow": 1200,
+      "easing": "cubic-bezier(0.45, 0, 0.25, 1)"
+    }
+  }
+}

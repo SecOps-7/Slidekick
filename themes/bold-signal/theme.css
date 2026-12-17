@@ -1,0 +1,79 @@
+/* Bold Signal: a charcoal gradient, one signal-orange card as the focal point, big numerals and breadcrumb bars. */
+.sk-theme-bold-signal .sk-slide { background-image: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%); }
+.sk-theme-bold-signal .sk-slide[data-bg-image] { background-size: cover; }
+/* Breadcrumb bars, top right: one active, two dimmed. */
+.sk-theme-bold-signal .sk-slide::after {
+  content: "";
+  position: absolute;
+  right: 140px;
+  top: 52px;
+  width: 216px;
+  height: 6px;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--sk-accent) 0 30%, transparent 30% 35%, rgba(255, 255, 255, 0.28) 35% 65%, transparent 65% 70%, rgba(255, 255, 255, 0.28) 70%);
+}
+/* A small orange block, top left, where the section number sits in the source. */
+.sk-theme-bold-signal .sk-slide::before {
+  content: "";
+  position: absolute;
+  left: 140px;
+  top: 40px;
+  width: 30px;
+  height: 30px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--sk-accent);
+}
+.sk-theme-bold-signal .sk-slide[data-bg-image]::before,
+.sk-theme-bold-signal .sk-slide[data-bg-image]::after,
+.sk-theme-bold-signal .sk-layout-hero-image::before,
+.sk-theme-bold-signal .sk-layout-hero-image::after,
+.sk-theme-bold-signal .sk-layout-full-bleed::before,
+.sk-theme-bold-signal .sk-layout-full-bleed::after { display: none; }
+
+/* Archivo Black has a single heavy weight: never synthesise bold on top of it. */
+.sk-theme-bold-signal .sk-el-heading h1,
+.sk-theme-bold-signal .sk-el-heading h2,
+.sk-theme-bold-signal .sk-el-heading h3 { font-weight: 400; letter-spacing: -0.02em; line-height: 0.98; }
+.sk-theme-bold-signal .sk-el-text p,
+.sk-theme-bold-signal .sk-el-bullets { font-weight: 400; }
+
+/* Title: the headline on an orange card, bottom left. */
+.sk-theme-bold-signal .sk-layout-title { justify-items: start; text-align: left; grid-template: "." 1fr "title" auto "subtitle" auto "." 0.3fr / 1fr; gap: 40px; }
+.sk-theme-bold-signal .sk-layout-title .sk-region { align-items: flex-start; }
+/* Inside the orange card the tokens are re-scoped, so element colours set to accent or muted stay readable. */
+.sk-theme-bold-signal .sk-layout-title .sk-region-title { --sk-text: #1a1a1a; --sk-muted: #1a1a1a; --sk-accent: #ffffff; background: #ff5722; color: #1a1a1a; padding: 52px 72px 60px 64px; border-radius: var(--sk-radius); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.7); max-width: 1500px; }
+.sk-theme-bold-signal .sk-layout-title .sk-region-title .sk-el-heading h1 { font-size: calc(var(--sk-fs, var(--sk-size-xl)) * 1.25); }
+.sk-theme-bold-signal .sk-layout-title .sk-region-subtitle { color: var(--sk-text); padding-left: 64px; }
+
+/* Section headlines carry a short orange rule. */
+.sk-theme-bold-signal .sk-layout-title-body .sk-region-title::before,
+.sk-theme-bold-signal .sk-layout-two-column .sk-region-title::before,
+.sk-theme-bold-signal .sk-layout-grid-3 .sk-region-title::before,
+.sk-theme-bold-signal .sk-layout-live .sk-region-title::before { content: ""; display: block; width: 88px; height: 8px; background: var(--sk-accent); }
+
+/* Cards: the first is the orange focal card, all carry a big numeral. */
+.sk-theme-bold-signal .sk-card { background: var(--sk-surface); border-radius: var(--sk-radius); }
+.sk-theme-bold-signal .sk-card::before {
+  font-family: var(--sk-font-heading);
+  font-size: 96px;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--sk-accent);
+}
+.sk-theme-bold-signal .sk-region-a.sk-card::before { content: "01"; }
+.sk-theme-bold-signal .sk-region-b.sk-card::before { content: "02"; }
+.sk-theme-bold-signal .sk-region-c.sk-card::before { content: "03"; }
+.sk-theme-bold-signal .sk-region-a.sk-card { --sk-text: #1a1a1a; --sk-muted: #1a1a1a; --sk-accent: #1a1a1a; --sk-bg: #ff5722; background: #ff5722; color: #1a1a1a; }
+.sk-theme-bold-signal .sk-region-a.sk-card .sk-el-text { color: #1a1a1a; }
+
+/* Big number: flush left, heavy, orange. */
+.sk-theme-bold-signal .sk-layout-big-number,
+.sk-theme-bold-signal .sk-layout-big-number .sk-region { justify-items: start; align-items: flex-start; text-align: left; }
+.sk-theme-bold-signal .sk-stat-value { font-weight: 400; letter-spacing: -0.04em; }
+.sk-theme-bold-signal .sk-el-bullets li::marker { content: "\25A0  "; color: var(--sk-accent); font-size: 0.7em; }
+.sk-theme-bold-signal .sk-el-quote blockquote { border-left: 16px solid var(--sk-accent); padding-left: 56px; }
+.sk-theme-bold-signal .sk-el-quote blockquote p { font-weight: 400; line-height: 1.08; letter-spacing: -0.01em; }
+.sk-theme-bold-signal .sk-el-quote cite { color: var(--sk-accent); text-transform: uppercase; letter-spacing: 0.14em; font-size: var(--sk-size-xs); font-weight: 500; }
+.sk-theme-bold-signal .sk-el-code pre { border: 0; border-left: 8px solid var(--sk-accent); }

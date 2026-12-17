@@ -1,0 +1,43 @@
+{
+  "name": "capsule",
+  "label": "Capsule",
+  "collection": "frontend-slides",
+  "description": "Modular and pop. Warm bone canvas, glamorous Bodoni Moda headlines over Space Grotesk, every card a pill with a 2px ink outline and a soft offset shadow, candy coral, lime, sky and violet accents and tilted floating capsules in the corners. Good for lifestyle brands, creator portfolios, product launches and playful demos.",
+  "dark": false,
+  "tokens": {
+    "color": {
+      "bg": "#f5f5f0",
+      "surface": "#ffffff",
+      "text": "#1a1a1a",
+      "muted": "#5c5c58",
+      "accent": "#c43d2e",
+      "accent2": "#a06ce8"
+    },
+    "font": {
+      "heading": "\"Bodoni Moda\", \"Didot\", Georgia, serif",
+      "body": "\"Space Grotesk\", system-ui, sans-serif",
+      "mono": "\"Space Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "bodoni-moda",
+      "bodoni-moda-italic",
+      "space-grotesk",
+      "space-mono"
+    ],
+    "size": {
+      "xs": 20,
+      "sm": 26,
+      "md": 32,
+      "lg": 66,
+      "xl": 124,
+      "xxl": 170
+    },
+    "radius": 32,
+    "motion": {
+      "fast": 240,
+      "base": 600,
+      "slow": 900,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    }
+  }
+}

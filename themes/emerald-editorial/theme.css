@@ -1,0 +1,135 @@
+/* Emerald Editorial: a playbill cover with double-rule masthead and ornament, Bodoni at 900,
+   4px navy rules under section titles, navy and paper tiles. Flat ink, no radius, no shadow. */
+.sk-theme-emerald-editorial .sk-slide::before,
+.sk-theme-emerald-editorial .sk-slide::after {
+  content: "";
+  position: absolute;
+  left: 80px;
+  right: 80px;
+  z-index: 0;
+  pointer-events: none;
+}
+/* Content slides: one 4px ink rule across the top margin. */
+.sk-theme-emerald-editorial .sk-slide::before { top: 56px; height: 0; border-top: 4px solid var(--sk-text); }
+.sk-theme-emerald-editorial .sk-slide[data-bg-image]::before,
+.sk-theme-emerald-editorial .sk-slide[data-bg-image]::after,
+.sk-theme-emerald-editorial .sk-layout-hero-image::before,
+.sk-theme-emerald-editorial .sk-layout-hero-image::after,
+.sk-theme-emerald-editorial .sk-layout-full-bleed::before,
+.sk-theme-emerald-editorial .sk-layout-full-bleed::after { display: none; }
+
+/* Type: Bodoni 900, tight; Manrope 500 body. */
+.sk-theme-emerald-editorial .sk-el-heading h1,
+.sk-theme-emerald-editorial .sk-el-heading h2 { font-weight: 900; letter-spacing: -0.015em; line-height: 0.94; }
+.sk-theme-emerald-editorial .sk-el-heading h3 { font-weight: 800; letter-spacing: -0.005em; line-height: 1; }
+.sk-theme-emerald-editorial .sk-el-heading em { font-style: normal; }
+.sk-theme-emerald-editorial .sk-el-text p,
+.sk-theme-emerald-editorial .sk-el-bullets { font-weight: 500; line-height: 1.45; }
+.sk-theme-emerald-editorial .sk-el strong { font-weight: 800; }
+.sk-theme-emerald-editorial .sk-el-heading strong { font-weight: 900; text-decoration: underline 4px; text-underline-offset: 0.12em; }
+.sk-theme-emerald-editorial .sk-el-bullets li::marker { content: "\25A0\00a0\00a0"; font-size: 0.7em; color: var(--sk-accent); }
+
+/* Manrope chrome: uppercase, tracked. */
+.sk-theme-emerald-editorial .sk-stat-label,
+.sk-theme-emerald-editorial .sk-el-quote cite,
+.sk-theme-emerald-editorial .sk-el-image figcaption,
+.sk-theme-emerald-editorial .sk-chart-legend,
+.sk-theme-emerald-editorial .sk-chart figcaption {
+  font-size: var(--sk-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.sk-theme-emerald-editorial .sk-el-quote cite { font-size: 28px; letter-spacing: 0.18em; color: var(--sk-text); }
+.sk-theme-emerald-editorial .sk-el-quote cite::before { content: ""; }
+
+/* Section titles sit on a 4px ink rule. */
+.sk-theme-emerald-editorial .sk-layout-title-body .sk-region-title,
+.sk-theme-emerald-editorial .sk-layout-two-column .sk-region-title,
+.sk-theme-emerald-editorial .sk-layout-grid-3 .sk-region-title,
+.sk-theme-emerald-editorial .sk-layout-live .sk-region-title { border-bottom: 4px solid var(--sk-text); padding-bottom: 26px; }
+
+/* Cover: double-rule masthead and footline, centred Bodoni, the subtitle bracketed by double rules. */
+.sk-theme-emerald-editorial .sk-layout-title { padding: 120px 110px; }
+.sk-theme-emerald-editorial .sk-layout-title::before,
+.sk-theme-emerald-editorial .sk-layout-title::after { height: 11px; border-top: 5px solid var(--sk-text); border-bottom: 5px solid var(--sk-text); box-sizing: content-box; }
+.sk-theme-emerald-editorial .sk-layout-title::before { top: 56px; }
+.sk-theme-emerald-editorial .sk-layout-title::after { bottom: 56px; }
+.sk-theme-emerald-editorial .sk-layout-title .sk-region-title .sk-el-heading h1 { font-size: calc(var(--sk-fs, var(--sk-size-xl)) * 1.25); letter-spacing: -0.01em; line-height: 0.92; }
+.sk-theme-emerald-editorial .sk-layout-title .sk-region-subtitle {
+  display: grid;
+  grid-template-columns: minmax(80px, 1fr) auto minmax(80px, 1fr);
+  align-items: center;
+  column-gap: 44px;
+  width: 100%;
+  max-width: none;
+}
+.sk-theme-emerald-editorial .sk-layout-title .sk-region-subtitle > * { grid-column: 2; max-width: 1300px; }
+.sk-theme-emerald-editorial .sk-layout-title .sk-region-subtitle::before,
+.sk-theme-emerald-editorial .sk-layout-title .sk-region-subtitle::after {
+  content: "";
+  grid-row: 1;
+  height: 3px;
+  border-top: 4px solid var(--sk-text);
+  border-bottom: 4px solid var(--sk-text);
+}
+.sk-theme-emerald-editorial .sk-layout-title .sk-region-subtitle::before { grid-column: 1; }
+.sk-theme-emerald-editorial .sk-layout-title .sk-region-subtitle::after { grid-column: 3; }
+.sk-theme-emerald-editorial .sk-layout-title .sk-region-subtitle .sk-el-text p { font-size: calc(var(--sk-fs, var(--sk-size-lg)) * 0.82); font-family: var(--sk-font-heading); font-weight: 800; letter-spacing: -0.005em; line-height: 1.05; color: var(--sk-text); }
+.sk-theme-emerald-editorial .sk-layout-title[data-bg-image] .sk-region-subtitle::before,
+.sk-theme-emerald-editorial .sk-layout-title[data-bg-image] .sk-region-subtitle::after { border-color: currentColor; }
+
+/* Jumbo numerals live on a navy page. */
+.sk-theme-emerald-editorial .sk-layout-big-number:not([data-bg-image]) {
+  --sk-bg: #0f1a5c;
+  --sk-surface: #1b2774;
+  --sk-text: #3cd896;
+  --sk-muted: #f1e9d6;
+  --sk-accent: #3cd896;
+  --sk-accent2: #f1e9d6;
+  background-color: #0f1a5c;
+}
+.sk-theme-emerald-editorial .sk-layout-big-number::before { border-top-color: var(--sk-text); }
+.sk-theme-emerald-editorial .sk-stat-value { font-weight: 900; letter-spacing: -0.03em; line-height: 0.9; }
+.sk-theme-emerald-editorial .sk-layout-big-number .sk-stat-value { letter-spacing: -0.04em; }
+.sk-theme-emerald-editorial .sk-layout-big-number .sk-stat-label { font-family: var(--sk-font-heading); font-weight: 800; text-transform: none; letter-spacing: 0; font-size: var(--sk-size-lg); color: var(--sk-text); }
+
+/* Statement quote: a double-rule ornament above Bodoni. */
+.sk-theme-emerald-editorial .sk-el-quote blockquote::before {
+  content: "";
+  display: block;
+  width: 220px;
+  height: 3px;
+  margin-bottom: 48px;
+  border-top: 4px solid var(--sk-text);
+  border-bottom: 4px solid var(--sk-text);
+}
+.sk-theme-emerald-editorial .sk-el-quote blockquote p { font-weight: 900; letter-spacing: -0.015em; line-height: 1; }
+
+/* Tiles: navy inverse, paper, navy. */
+.sk-theme-emerald-editorial .sk-card { border-radius: 0; padding: 40px 36px 44px; }
+.sk-theme-emerald-editorial .sk-card .sk-el-heading { --sk-fs: 48px; }
+.sk-theme-emerald-editorial .sk-card .sk-el-text { --sk-fs: 25px; }
+.sk-theme-emerald-editorial .sk-region-a.sk-card,
+.sk-theme-emerald-editorial .sk-region-c.sk-card {
+  --sk-text: #3cd896;
+  --sk-muted: #f1e9d6;
+  --sk-accent: #3cd896;
+  background: #0f1a5c;
+  color: #3cd896;
+}
+.sk-theme-emerald-editorial .sk-region-b.sk-card { background: var(--sk-surface); }
+.sk-theme-emerald-editorial .sk-card .sk-el-heading h3 { border-bottom: 4px solid currentColor; padding-bottom: 18px; }
+
+/* Code as an inverse ink tile. */
+.sk-theme-emerald-editorial .sk-el-code pre {
+  --sk-text: #3cd896;
+  --sk-accent: #f1e9d6;
+  --sk-accent2: #a8f0cc;
+  --sk-muted: #9aa4dc;
+  background: #0f1a5c;
+  border: 0;
+}
+.sk-theme-emerald-editorial .sk-el :not(pre) > code { background: var(--sk-text); color: var(--sk-bg); border-radius: 0; }
+.sk-theme-emerald-editorial .sk-shape-pill .sk-shape { border-radius: 0; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 800; font-size: 0.8em; }
+.sk-theme-emerald-editorial .sk-chart-legend i { border-radius: 0; }

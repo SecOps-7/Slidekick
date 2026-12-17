@@ -1,0 +1,44 @@
+{
+  "name": "8-bit-orbit",
+  "label": "8-Bit Orbit",
+  "description": "Pixel-art neon arcade. Deep navy void with a cyan grid, CRT scan lines and vignette, a twinkling pixel starfield, chunky Tektur headlines with stacked yellow and navy pixel shadows, Chakra Petch body, Space Mono labels and cyan corner brackets on square tiles. Good for gaming, web3, indie dev tools, hackathon demos and nostalgic tech talks.",
+  "dark": true,
+  "collection": "frontend-slides",
+  "tokens": {
+    "color": {
+      "bg": "#0a0e27",
+      "surface": "#0f1b3d",
+      "text": "#ffffff",
+      "muted": "#b4b8cc",
+      "accent": "#5edcf4",
+      "accent2": "#f0a6ca"
+    },
+    "font": {
+      "heading": "\"Tektur\", \"Chakra Petch\", system-ui, sans-serif",
+      "body": "\"Chakra Petch\", system-ui, sans-serif",
+      "mono": "\"Space Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "tektur",
+      "chakra-petch",
+      "chakra-petch-700",
+      "space-mono",
+      "space-mono-700"
+    ],
+    "size": {
+      "xs": 20,
+      "sm": 26,
+      "md": 32,
+      "lg": 52,
+      "xl": 84,
+      "xxl": 128
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 120,
+      "base": 360,
+      "slow": 800,
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  }
+}

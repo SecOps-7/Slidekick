@@ -1,0 +1,42 @@
+{
+  "name": "sakura-chroma",
+  "label": "Sakura Chroma",
+  "collection": "frontend-slides",
+  "description": "Vintage Japanese cassette package. Warm cream paper with halftone grain and brown ink, condensed Big Shoulders headlines, diagonal rainbow ribbon bands, petal clusters of primary-colour circles, colour-tabbed catalogue cards and spec-box bullets. Good for hardware and music brands, release schedules, studio retrospectives and kawaii-tech launches.",
+  "dark": false,
+  "tokens": {
+    "color": {
+      "bg": "#f1e6cb",
+      "surface": "#f8f0dc",
+      "text": "#3a2516",
+      "muted": "#5e4a3a",
+      "accent": "#c02b1d",
+      "accent2": "#3b85bd"
+    },
+    "font": {
+      "heading": "\"Big Shoulders Display\", \"Oswald\", Impact, sans-serif",
+      "body": "\"Albert Sans\", system-ui, sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "big-shoulders-display",
+      "albert-sans",
+      "jetbrains-mono"
+    ],
+    "size": {
+      "xs": 20,
+      "sm": 24,
+      "md": 30,
+      "lg": 92,
+      "xl": 150,
+      "xxl": 220
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 180,
+      "base": 320,
+      "slow": 600,
+      "easing": "cubic-bezier(0.3, 0.7, 0.4, 1)"
+    }
+  }
+}

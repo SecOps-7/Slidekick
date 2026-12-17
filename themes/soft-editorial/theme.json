@@ -1,0 +1,43 @@
+{
+  "name": "soft-editorial",
+  "label": "Soft Editorial",
+  "description": "Warm literary quarterly. Cream paper, Cormorant Garamond headlines with gentle italic emphasis, Work Sans body, generously rounded cards in dusty pink, lemon and sage, a row of pastel swatches on the cover and drop caps on opening paragraphs. Calm motion. Good for brand stories, founder essays, gallery and lifestyle decks, and research that wants Sunday-supplement warmth.",
+  "dark": false,
+  "collection": "frontend-slides",
+  "tokens": {
+    "color": {
+      "bg": "#f2eedf",
+      "surface": "#f9f7f1",
+      "text": "#2a241b",
+      "muted": "#5c5345",
+      "accent": "#983a68",
+      "accent2": "#6f8460"
+    },
+    "font": {
+      "heading": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "body": "\"Work Sans\", system-ui, sans-serif",
+      "mono": "\"DM Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "cormorant-garamond",
+      "cormorant-garamond-italic",
+      "work-sans",
+      "dm-mono"
+    ],
+    "size": {
+      "xs": 22,
+      "sm": 26,
+      "md": 30,
+      "lg": 60,
+      "xl": 124,
+      "xxl": 188
+    },
+    "radius": 28,
+    "motion": {
+      "fast": 260,
+      "base": 560,
+      "slow": 900,
+      "easing": "cubic-bezier(0.37, 0, 0.63, 1)"
+    }
+  }
+}

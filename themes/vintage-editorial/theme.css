@@ -1,0 +1,70 @@
+/* Vintage Editorial: cream paper, a circle, line and dot ornament, a sand disc and bold bordered boxes. */
+.sk-theme-vintage-editorial .sk-slide { background-image: radial-gradient(circle at 0 100%, #e8d4c0 0 250px, transparent 251px); }
+.sk-theme-vintage-editorial .sk-slide[data-bg-image] { background-size: cover; }
+/* Circle outline, top right, in the margin above the content. */
+.sk-theme-vintage-editorial .sk-slide::before {
+  content: "";
+  position: absolute;
+  right: 140px;
+  top: 28px;
+  width: 64px;
+  height: 64px;
+  box-sizing: border-box;
+  z-index: 0;
+  pointer-events: none;
+  border: 3px solid var(--sk-text);
+  border-radius: 50%;
+}
+/* A line running into the circle, ending in a dot. */
+.sk-theme-vintage-editorial .sk-slide::after {
+  content: "";
+  position: absolute;
+  right: 222px;
+  top: 50px;
+  width: 300px;
+  height: 20px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle closest-side, var(--sk-text) 96%, transparent) 0 50% / 20px 20px no-repeat,
+    linear-gradient(var(--sk-text), var(--sk-text)) 0 50% / 100% 3px no-repeat;
+}
+.sk-theme-vintage-editorial .sk-slide[data-bg-image]::before,
+.sk-theme-vintage-editorial .sk-slide[data-bg-image]::after,
+.sk-theme-vintage-editorial .sk-layout-hero-image::before,
+.sk-theme-vintage-editorial .sk-layout-hero-image::after,
+.sk-theme-vintage-editorial .sk-layout-full-bleed::before,
+.sk-theme-vintage-editorial .sk-layout-full-bleed::after { display: none; }
+
+.sk-theme-vintage-editorial .sk-el-heading h1,
+.sk-theme-vintage-editorial .sk-el-heading h2 { font-weight: 800; letter-spacing: -0.025em; line-height: 1; }
+.sk-theme-vintage-editorial .sk-el-heading h3 { font-weight: 700; }
+
+/* Title: big flush-left serif, the subtitle in a bold bordered box. */
+.sk-theme-vintage-editorial .sk-layout-title { justify-items: start; text-align: left; grid-template: "." 1fr "title" auto "subtitle" auto "." 0.8fr / 1fr; gap: 44px; }
+.sk-theme-vintage-editorial .sk-layout-title .sk-region { align-items: flex-start; }
+.sk-theme-vintage-editorial .sk-layout-title .sk-region-title .sk-el-heading h1 { font-weight: 900; font-size: calc(var(--sk-fs, var(--sk-size-xl)) * 1.3); letter-spacing: -0.035em; }
+.sk-theme-vintage-editorial .sk-layout-title .sk-region-subtitle { border: 4px solid var(--sk-text); background: var(--sk-bg); padding: 22px 36px; box-shadow: 10px 10px 0 #e8d4c0; }
+.sk-theme-vintage-editorial .sk-layout-title-body .sk-region-title .sk-el-heading h2::after,
+.sk-theme-vintage-editorial .sk-layout-two-column .sk-region-title .sk-el-heading h2::after,
+.sk-theme-vintage-editorial .sk-layout-grid-3 .sk-region-title .sk-el-heading h2::after { content: "."; color: var(--sk-accent); }
+
+/* Bold bordered boxes with a sand offset shadow. */
+.sk-theme-vintage-editorial .sk-card { background: var(--sk-bg); border: 4px solid var(--sk-text); border-radius: 0; box-shadow: 12px 12px 0 #e8d4c0; }
+.sk-theme-vintage-editorial .sk-el-bullets li::marker { content: "\25CF  "; color: var(--sk-text); font-size: 0.7em; }
+.sk-theme-vintage-editorial .sk-stat-value { font-weight: 900; letter-spacing: -0.04em; color: var(--sk-text); }
+.sk-theme-vintage-editorial .sk-layout-big-number .sk-stat-value { color: var(--sk-accent); }
+.sk-theme-vintage-editorial .sk-el-quote blockquote::before {
+  content: "\201C";
+  display: block;
+  font-family: var(--sk-font-heading);
+  font-weight: 900;
+  font-size: 260px;
+  line-height: 0.6;
+  height: 110px;
+  color: var(--sk-accent);
+}
+.sk-theme-vintage-editorial .sk-el-quote blockquote p { font-weight: 700; line-height: 1.12; letter-spacing: -0.015em; }
+.sk-theme-vintage-editorial .sk-el-quote cite { text-transform: uppercase; letter-spacing: 0.16em; font-size: var(--sk-size-xs); color: var(--sk-text); font-weight: 500; }
+.sk-theme-vintage-editorial .sk-el-code pre { background: var(--sk-bg); border: 4px solid var(--sk-text); box-shadow: 10px 10px 0 #e8d4c0; }
+.sk-theme-vintage-editorial .sk-el :not(pre) > code { background: #e8d4c0; }

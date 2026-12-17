@@ -1,0 +1,128 @@
+/* Neo-Grid Bold: a paper panel inset 40px on a putty frame, ink and lemon signal panels,
+   uppercase Space Grotesk, a 2x2 block corner mark, lemon highlighter swatches, square corners. */
+.sk-theme-neo-grid-bold {
+  --ng-paper: #f5f4ef;
+  --ng-putty: #ecece8;
+  --ng-ink: #0a0a0a;
+  --ng-lemon: #e6ff3d;
+}
+.sk-theme-neo-grid-bold .sk-slide::before {
+  content: "";
+  position: absolute;
+  inset: 40px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--ng-paper);
+}
+/* Corner mark: three ink squares and one empty, top right of the panel. */
+.sk-theme-neo-grid-bold .sk-slide::after {
+  content: "";
+  position: absolute;
+  top: 64px;
+  right: 64px;
+  width: 36px;
+  height: 36px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--sk-text), var(--sk-text)) 0 0 / 16px 16px no-repeat,
+    linear-gradient(var(--sk-text), var(--sk-text)) 100% 0 / 16px 16px no-repeat,
+    linear-gradient(var(--sk-text), var(--sk-text)) 0 100% / 16px 16px no-repeat;
+}
+.sk-theme-neo-grid-bold .sk-slide[data-bg-image]::before,
+.sk-theme-neo-grid-bold .sk-slide[data-bg-image]::after,
+.sk-theme-neo-grid-bold .sk-layout-hero-image::before,
+.sk-theme-neo-grid-bold .sk-layout-hero-image::after,
+.sk-theme-neo-grid-bold .sk-layout-full-bleed::after { display: none; }
+
+/* Type: uppercase Space Grotesk 700, tight; mixed-case 400 body. */
+.sk-theme-neo-grid-bold .sk-el-heading h1,
+.sk-theme-neo-grid-bold .sk-el-heading h2,
+.sk-theme-neo-grid-bold .sk-el-heading h3 { font-weight: 700; text-transform: uppercase; letter-spacing: -0.015em; line-height: 0.95; }
+.sk-theme-neo-grid-bold .sk-el-heading h1 { letter-spacing: -0.02em; line-height: 0.92; }
+.sk-theme-neo-grid-bold .sk-el-text p,
+.sk-theme-neo-grid-bold .sk-el-bullets { font-weight: 400; line-height: 1.35; }
+/* Highlighter: strong is a lemon swatch, em a half-height lemon underline. */
+.sk-theme-neo-grid-bold .sk-el strong { background: var(--ng-lemon); color: var(--ng-ink); padding: 0 6px; font-weight: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.sk-theme-neo-grid-bold .sk-el-text strong { font-weight: 700; }
+.sk-theme-neo-grid-bold .sk-el em { font-style: normal; box-shadow: inset 0 -0.38em 0 var(--ng-lemon); }
+.sk-theme-neo-grid-bold .sk-el-bullets li::marker { content: "\25A0\00a0\00a0"; font-size: 0.7em; color: var(--sk-text); }
+
+/* Mono chrome. */
+.sk-theme-neo-grid-bold .sk-stat-label,
+.sk-theme-neo-grid-bold .sk-el-quote cite,
+.sk-theme-neo-grid-bold .sk-el-image figcaption,
+.sk-theme-neo-grid-bold .sk-chart-legend,
+.sk-theme-neo-grid-bold .sk-chart figcaption {
+  font-family: var(--sk-font-mono);
+  font-size: var(--sk-size-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.sk-theme-neo-grid-bold .sk-chart-axis { font-family: var(--sk-font-mono); }
+.sk-theme-neo-grid-bold .sk-el-quote cite::before { content: "/\00a0"; }
+
+/* Cover: paper panel on the left, a lemon signal panel on the right, 12px putty gap between. */
+.sk-theme-neo-grid-bold .sk-layout-title:not([data-bg-image])::before {
+  background:
+    linear-gradient(var(--ng-lemon), var(--ng-lemon)) 100% 0 / 420px 100% no-repeat,
+    linear-gradient(var(--ng-putty), var(--ng-putty)) calc(100% - 420px) 0 / 12px 100% no-repeat,
+    var(--ng-paper);
+}
+.sk-theme-neo-grid-bold .sk-layout-title { justify-items: start; text-align: left; grid-template: "." 1fr "title" auto "subtitle" auto "." 0.45fr / 1fr; padding: 110px 580px 110px 110px; }
+.sk-theme-neo-grid-bold .sk-layout-title .sk-region { align-items: flex-start; }
+.sk-theme-neo-grid-bold .sk-layout-title .sk-region-title .sk-el-heading h1 { letter-spacing: -0.03em; line-height: 0.88; }
+.sk-theme-neo-grid-bold .sk-layout-title .sk-region-subtitle { border-top: 1.5px solid var(--sk-text); padding-top: 28px; max-width: none; }
+.sk-theme-neo-grid-bold .sk-layout-title[data-bg-image] { padding: 110px 140px; }
+
+/* Statement numbers fill a lemon panel. */
+.sk-theme-neo-grid-bold .sk-layout-big-number:not([data-bg-image])::before { background: var(--ng-lemon); }
+.sk-theme-neo-grid-bold .sk-layout-big-number { --sk-muted: #2e2e2b; }
+.sk-theme-neo-grid-bold .sk-stat-value { letter-spacing: -0.04em; line-height: 0.86; }
+.sk-theme-neo-grid-bold .sk-layout-big-number .sk-stat-label { font-family: var(--sk-font-heading); font-size: var(--sk-size-lg); font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; color: var(--sk-text); }
+
+/* Quotes on an ink panel. */
+.sk-theme-neo-grid-bold .sk-layout-quote:not([data-bg-image]) {
+  --sk-text: #f5f4ef;
+  --sk-muted: #c9c8c2;
+  --sk-accent: #e6ff3d;
+}
+.sk-theme-neo-grid-bold .sk-layout-quote:not([data-bg-image])::before { background: var(--ng-ink); }
+.sk-theme-neo-grid-bold .sk-layout-quote:not([data-bg-image])::after {
+  background:
+    linear-gradient(var(--ng-lemon), var(--ng-lemon)) 0 0 / 16px 16px no-repeat,
+    linear-gradient(var(--ng-lemon), var(--ng-lemon)) 100% 100% / 16px 16px no-repeat;
+}
+.sk-theme-neo-grid-bold .sk-el-quote blockquote p { font-weight: 700; text-transform: uppercase; letter-spacing: -0.015em; line-height: 0.98; }
+
+/* Three cards become panels on the putty frame: ink, lemon, paper. */
+.sk-theme-neo-grid-bold .sk-layout-grid-3::before { display: none; }
+.sk-theme-neo-grid-bold .sk-layout-grid-3 { column-gap: 12px; padding: 110px 40px; }
+.sk-theme-neo-grid-bold .sk-layout-grid-3 .sk-region-title { padding: 0 60px; }
+.sk-theme-neo-grid-bold .sk-card { border-radius: 0; padding: 40px 44px 48px; min-height: 340px; }
+.sk-theme-neo-grid-bold .sk-card .sk-el-heading { --sk-fs: 44px; }
+.sk-theme-neo-grid-bold .sk-card .sk-el-text { --sk-fs: 26px; color: var(--sk-text); }
+.sk-theme-neo-grid-bold .sk-card > .sk-el:last-child:not(:first-child) { margin-top: auto; }
+.sk-theme-neo-grid-bold .sk-region-a.sk-card {
+  --sk-text: #f5f4ef;
+  --sk-muted: #c9c8c2;
+  --sk-accent: #e6ff3d;
+  background: var(--ng-ink);
+  color: var(--ng-paper);
+}
+.sk-theme-neo-grid-bold .sk-region-b.sk-card { background: var(--ng-lemon); }
+.sk-theme-neo-grid-bold .sk-region-c.sk-card { background: var(--ng-paper); }
+
+/* Code as an ink panel. */
+.sk-theme-neo-grid-bold .sk-el-code pre {
+  --sk-text: #f5f4ef;
+  --sk-accent: #e6ff3d;
+  --sk-accent2: #c9c8c2;
+  --sk-muted: #8a8a85;
+  background: var(--ng-ink);
+  border: 0;
+}
+.sk-theme-neo-grid-bold .sk-el :not(pre) > code { background: var(--ng-ink); color: var(--ng-paper); border-radius: 0; }
+.sk-theme-neo-grid-bold .sk-shape { border-radius: 0; }
+.sk-theme-neo-grid-bold .sk-shape-pill .sk-shape { border-radius: 0; font-family: var(--sk-font-mono); font-weight: 400; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8em; }
+.sk-theme-neo-grid-bold .sk-chart-legend i { border-radius: 0; }

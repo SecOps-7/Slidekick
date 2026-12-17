@@ -1,0 +1,43 @@
+{
+  "name": "broadside",
+  "label": "Broadside",
+  "collection": "frontend-slides",
+  "description": "Protest-poster editorial. Near-black canvas with warm cream type and a single fire orange that floods the cover, massive tight-tracked Barlow display, mono kickers, slash bullets and nothing but hairline rules. Good for manifestos, cultural pitches, design talks and founder vision statements that want one loud colour.",
+  "dark": true,
+  "tokens": {
+    "color": {
+      "bg": "#111111",
+      "surface": "#1a1a18",
+      "text": "#f0ece5",
+      "muted": "#8e8e86",
+      "accent": "#e85d26",
+      "accent2": "#b8b4ac"
+    },
+    "font": {
+      "heading": "\"Barlow\", \"Arial Narrow\", system-ui, sans-serif",
+      "body": "\"Barlow\", system-ui, sans-serif",
+      "mono": "\"IBM Plex Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "barlow",
+      "barlow-600",
+      "barlow-800",
+      "ibm-plex-mono"
+    ],
+    "size": {
+      "xs": 20,
+      "sm": 26,
+      "md": 32,
+      "lg": 72,
+      "xl": 140,
+      "xxl": 200
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 240,
+      "base": 500,
+      "slow": 800,
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    }
+  }
+}

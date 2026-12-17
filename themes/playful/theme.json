@@ -1,0 +1,43 @@
+{
+  "name": "playful",
+  "label": "Playful",
+  "collection": "frontend-slides",
+  "description": "Studio sketchbook. Sun-warm peach canvas with charcoal ink as the only colour, tight Syne display type over Space Grotesk, hand-drawn double outlines on slightly tilted cards, doodled squiggles and a soft ghost blob. Springy motion. Good for indie launches, creator portfolios, small-business pitches and community decks.",
+  "dark": false,
+  "tokens": {
+    "color": {
+      "bg": "#f0c8a0",
+      "surface": "#f7dec6",
+      "text": "#1a1a1a",
+      "muted": "#4d3f33",
+      "accent": "#1a1a1a",
+      "accent2": "#6e5440"
+    },
+    "font": {
+      "heading": "\"Syne\", system-ui, sans-serif",
+      "body": "\"Space Grotesk\", system-ui, sans-serif",
+      "mono": "\"Space Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "syne",
+      "space-grotesk",
+      "space-mono"
+    ],
+    "size": {
+      "xs": 20,
+      "sm": 24,
+      "md": 31,
+      "lg": 76,
+      "xl": 128,
+      "xxl": 160
+    },
+    "radius": 0,
+    "motion": {
+      "fast": 200,
+      "base": 420,
+      "slow": 760,
+      "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      "bounce": 0.25
+    }
+  }
+}

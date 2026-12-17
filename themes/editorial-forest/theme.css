@@ -1,0 +1,142 @@
+/* Editorial Forest: oat paper, forest green and dusty rose; a 2px topbar and footline rule,
+   a rose monogram ring on green covers, colour-block tiles and mono captions. No shadows. */
+.sk-theme-editorial-forest .sk-slide::before,
+.sk-theme-editorial-forest .sk-slide::after {
+  content: "";
+  position: absolute;
+  left: 140px;
+  right: 140px;
+  height: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-top: 2px solid var(--sk-accent);
+}
+/* Topbar rule with a small rose square standing in for the counter. */
+.sk-theme-editorial-forest .sk-slide::before {
+  top: 56px;
+  height: 18px;
+  border-top: 0;
+  background-image:
+    linear-gradient(var(--sk-accent), var(--sk-accent)),
+    linear-gradient(var(--sk-accent2), var(--sk-accent2));
+  background-size: calc(100% - 34px) 2px, 18px 18px;
+  background-position: 0 8px, 100% 0;
+  background-repeat: no-repeat;
+}
+/* Footline rule. */
+.sk-theme-editorial-forest .sk-slide::after { bottom: 60px; }
+.sk-theme-editorial-forest .sk-slide[data-bg-image]::before,
+.sk-theme-editorial-forest .sk-slide[data-bg-image]::after,
+.sk-theme-editorial-forest .sk-layout-hero-image::before,
+.sk-theme-editorial-forest .sk-layout-hero-image::after,
+.sk-theme-editorial-forest .sk-layout-full-bleed::before,
+.sk-theme-editorial-forest .sk-layout-full-bleed::after { display: none; }
+
+/* Type: medium-weight serif with tight tracking; body steps down to 400. */
+.sk-theme-editorial-forest .sk-el-heading h1,
+.sk-theme-editorial-forest .sk-el-heading h2,
+.sk-theme-editorial-forest .sk-el-heading h3 { font-weight: 500; letter-spacing: -0.02em; line-height: 0.98; color: var(--sk-accent); }
+.sk-theme-editorial-forest .sk-el-heading h3 { letter-spacing: -0.01em; line-height: 1.05; }
+.sk-theme-editorial-forest .sk-layout-hero-image .sk-el-heading :is(h1, h2, h3),
+.sk-theme-editorial-forest .sk-slide[data-bg-image] .sk-el-heading :is(h1, h2, h3) { color: inherit; }
+.sk-theme-editorial-forest .sk-el-text p,
+.sk-theme-editorial-forest .sk-el-bullets { font-weight: 400; line-height: 1.38; }
+.sk-theme-editorial-forest .sk-el strong { font-weight: 600; }
+.sk-theme-editorial-forest .sk-el em { font-style: normal; color: var(--sk-accent); }
+.sk-theme-editorial-forest .sk-el a { text-decoration-thickness: 2px; }
+.sk-theme-editorial-forest .sk-el-bullets li::marker { content: "\2013\00a0\00a0"; color: var(--sk-accent); font-weight: 500; }
+
+/* Mono chrome: captions, labels, attributions. */
+.sk-theme-editorial-forest .sk-stat-label,
+.sk-theme-editorial-forest .sk-el-quote cite,
+.sk-theme-editorial-forest .sk-el-image figcaption,
+.sk-theme-editorial-forest .sk-chart-legend,
+.sk-theme-editorial-forest .sk-chart figcaption {
+  font-family: var(--sk-font-mono);
+  font-size: var(--sk-size-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.sk-theme-editorial-forest .sk-el-quote cite::before { content: ""; }
+.sk-theme-editorial-forest .sk-chart-axis { font-family: var(--sk-font-mono); letter-spacing: 0.08em; }
+
+/* Section titles sit on a 2px hairline. */
+.sk-theme-editorial-forest .sk-layout-grid-3 .sk-region-title,
+.sk-theme-editorial-forest .sk-layout-live .sk-region-title { border-bottom: 2px solid var(--sk-accent); padding-bottom: 28px; }
+
+/* Cover: a forest green page with a rose hero headline, flush left, and the monogram ring. */
+.sk-theme-editorial-forest .sk-layout-title:not([data-bg-image]) {
+  --sk-bg: #2e4a2a;
+  --sk-surface: #3a5a36;
+  --sk-text: #efe7d4;
+  --sk-muted: #c9c3ae;
+  --sk-accent: #e89cb1;
+  background-color: #2e4a2a;
+}
+.sk-theme-editorial-forest .sk-layout-title { justify-items: start; text-align: left; grid-template: "." 1fr "title" auto "subtitle" auto "." 0.6fr / 1fr; padding: 110px 140px; }
+.sk-theme-editorial-forest .sk-layout-title .sk-region { align-items: flex-start; }
+.sk-theme-editorial-forest .sk-layout-title .sk-region-title .sk-el-heading h1 { line-height: 0.92; letter-spacing: -0.025em; }
+.sk-theme-editorial-forest .sk-layout-title .sk-region-subtitle { border-top: 2px solid var(--sk-accent); padding-top: 32px; max-width: 1500px; }
+.sk-theme-editorial-forest .sk-layout-title .sk-region-subtitle .sk-el-text p { font-weight: 400; }
+.sk-theme-editorial-forest .sk-layout-title:not([data-bg-image])::after {
+  left: auto;
+  right: 140px;
+  bottom: auto;
+  top: 56px;
+  width: 126px;
+  height: 126px;
+  border: 2px solid var(--sk-accent);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--sk-accent) 0 7px, transparent 8px);
+}
+.sk-theme-editorial-forest .sk-layout-title:not([data-bg-image])::before { right: 300px; }
+
+/* Statement numbers live on green. */
+.sk-theme-editorial-forest .sk-layout-big-number:not([data-bg-image]) {
+  --sk-bg: #2e4a2a;
+  --sk-surface: #3a5a36;
+  --sk-text: #efe7d4;
+  --sk-muted: #c9c3ae;
+  --sk-accent: #e89cb1;
+  background-color: #2e4a2a;
+}
+.sk-theme-editorial-forest .sk-stat-value { font-weight: 500; letter-spacing: -0.03em; line-height: 0.92; }
+.sk-theme-editorial-forest .sk-layout-big-number .sk-stat-label { font-family: var(--sk-font-heading); font-size: var(--sk-size-lg); color: var(--sk-text); text-transform: none; letter-spacing: -0.01em; font-weight: 500; }
+
+/* Quotes on a rose page. */
+.sk-theme-editorial-forest .sk-layout-quote:not([data-bg-image]) {
+  --sk-bg: #e89cb1;
+  --sk-surface: #efe7d4;
+  --sk-text: #243a21;
+  --sk-muted: #243a21;
+  --sk-accent: #243a21;
+  background-color: #e89cb1;
+}
+.sk-theme-editorial-forest .sk-el-quote blockquote p { font-weight: 500; letter-spacing: -0.02em; line-height: 1.05; }
+.sk-theme-editorial-forest .sk-layout-quote .sk-el-quote blockquote p { font-size: var(--sk-fs, 76px); }
+.sk-theme-editorial-forest .sk-el-quote blockquote { border-top: 2px solid currentColor; padding-top: 44px; }
+
+/* Tiles rotate green, rose and cream-with-a-green-border. */
+.sk-theme-editorial-forest .sk-card { border-radius: 6px; padding: 44px 40px 40px; }
+.sk-theme-editorial-forest .sk-card .sk-el-heading { --sk-fs: 52px; }
+.sk-theme-editorial-forest .sk-card .sk-el-text { --sk-fs: 28px; }
+.sk-theme-editorial-forest .sk-region-a.sk-card {
+  --sk-text: #efe7d4;
+  --sk-muted: #efe7d4;
+  --sk-accent: #e89cb1;
+  background: #2e4a2a;
+  color: #efe7d4;
+}
+.sk-theme-editorial-forest .sk-region-b.sk-card {
+  --sk-text: #243a21;
+  --sk-muted: #243a21;
+  --sk-accent: #243a21;
+  background: #e89cb1;
+  color: #243a21;
+}
+.sk-theme-editorial-forest .sk-region-c.sk-card { background: var(--sk-surface); border: 2px solid var(--sk-accent); }
+
+.sk-theme-editorial-forest .sk-el-code pre { background: var(--sk-surface); border: 2px solid var(--sk-accent); }
+.sk-theme-editorial-forest .sk-el :not(pre) > code { background: var(--sk-surface); }
+.sk-theme-editorial-forest .sk-chart-legend i { border-radius: 2px; }

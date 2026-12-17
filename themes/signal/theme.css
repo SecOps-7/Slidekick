@@ -1,0 +1,127 @@
+/* Signal: navy with a faint 80px grid, hairline chrome rules, a short gold rule and italic gold emphasis. */
+.sk-theme-signal .sk-slide {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+.sk-theme-signal .sk-slide[data-bg-image] { background-size: cover; background-position: center; }
+
+/* Hairline chrome bars above and below the content on standard slides; cover, number and quote slides stay chromeless. */
+.sk-theme-signal .sk-layout-title-body::before,
+.sk-theme-signal .sk-layout-two-column::before,
+.sk-theme-signal .sk-layout-grid-3::before,
+.sk-theme-signal .sk-layout-live::before {
+  content: "";
+  position: absolute;
+  left: 140px;
+  right: 140px;
+  top: 64px;
+  bottom: 64px;
+  z-index: 0;
+  pointer-events: none;
+  border-top: 1px solid #2e3d5c;
+  border-bottom: 1px solid #2e3d5c;
+}
+.sk-theme-signal .sk-slide[data-bg-image]::before { display: none; }
+
+/* Headlines: Source Serif, emphasis turns italic gold mid-sentence. */
+.sk-theme-signal .sk-el-heading h1 { font-weight: 700; letter-spacing: -0.02em; line-height: 0.98; }
+.sk-theme-signal .sk-el-heading h2 { font-weight: 600; letter-spacing: -0.01em; line-height: 1.12; font-size: var(--sk-fs, 60px); }
+.sk-theme-signal .sk-el-heading h3 { font-weight: 500; line-height: 1.25; }
+.sk-theme-signal .sk-el-heading strong,
+.sk-theme-signal .sk-el-heading em { font-style: italic; font-weight: inherit; color: var(--sk-accent); }
+.sk-theme-signal .sk-el-text strong,
+.sk-theme-signal .sk-el-bullets strong,
+.sk-theme-signal .sk-el-text em,
+.sk-theme-signal .sk-el-bullets em {
+  font-family: var(--sk-font-heading);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--sk-accent);
+}
+.sk-theme-signal .sk-el-text p { line-height: 1.6; }
+
+/* The short gold rule above every standard headline. */
+.sk-theme-signal .sk-layout-title-body .sk-region-title::before,
+.sk-theme-signal .sk-layout-two-column .sk-region-title::before,
+.sk-theme-signal .sk-layout-grid-3 .sk-region-title::before,
+.sk-theme-signal .sk-layout-live .sk-region-title::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 2px;
+  margin-bottom: -6px;
+  background: var(--sk-accent);
+}
+
+/* Cover: flush left, display serif, a gold rule beneath. */
+.sk-theme-signal .sk-layout-title { justify-items: start; text-align: left; grid-template: "." 1fr "title" auto "subtitle" auto "." 0.6fr / 1fr; }
+.sk-theme-signal .sk-layout-title .sk-region { align-items: flex-start; }
+.sk-theme-signal .sk-layout-title .sk-region-title::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 2px;
+  margin-top: 36px;
+  background: var(--sk-accent);
+}
+.sk-theme-signal .sk-layout-title .sk-region-subtitle .sk-el-text p { line-height: 1.45; }
+
+/* Em dash bullets in mono gold. */
+.sk-theme-signal .sk-el-bullets li::marker { content: "\2013  "; font-family: var(--sk-font-mono); color: var(--sk-accent); }
+.sk-theme-signal .sk-el-bullets li { padding-left: 0.4em; }
+
+/* Stats: gold serif numerals. */
+.sk-theme-signal .sk-stat-value { font-weight: 600; letter-spacing: -0.02em; }
+.sk-theme-signal .sk-stat-label { font-family: var(--sk-font-body); }
+
+/* Cards are stat tiles: no fill, a hairline on top. */
+.sk-theme-signal .sk-card {
+  background: transparent;
+  border-radius: 0;
+  border-top: 1px solid #2e3d5c;
+  padding: 40px 40px 40px 0;
+}
+.sk-theme-signal .sk-layout-grid-3 .sk-card { padding: 40px 40px 40px 0; }
+.sk-theme-signal .sk-card .sk-el-heading h3 { font-weight: 500; }
+
+/* Quote: chromeless, a light gold quote glyph, mono uppercase attribution. */
+.sk-theme-signal .sk-el-quote blockquote::before {
+  content: "\201C";
+  display: block;
+  font-family: var(--sk-font-heading);
+  font-size: 160px;
+  font-weight: 300;
+  line-height: 0.6;
+  height: 64px;
+  color: var(--sk-accent);
+}
+.sk-theme-signal .sk-el-quote blockquote p { font-weight: 400; letter-spacing: -0.01em; line-height: 1.25; font-size: var(--sk-fs, 64px); }
+.sk-theme-signal .sk-el-quote cite {
+  font-family: var(--sk-font-mono);
+  font-size: var(--sk-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--sk-accent);
+}
+
+/* Code: flat, a hairline frame. */
+.sk-theme-signal .sk-el-code pre { background: var(--sk-surface); border: 1px solid #2e3d5c; border-radius: 0; }
+.sk-theme-signal .sk-el :not(pre) > code { border-radius: 0; }
+.sk-theme-signal .sk-el-image figcaption,
+.sk-theme-signal .sk-chart figcaption { font-family: var(--sk-font-mono); text-transform: uppercase; letter-spacing: 0.14em; }
+
+/* Two-column slides switch to the cream paper surface for a denser editorial read. */
+.sk-theme-signal .sk-layout-two-column:not([data-bg-image]):not([style*="background"]) {
+  --sk-bg: #f0ece3;
+  --sk-surface: #e6e0d4;
+  --sk-text: #1a2030;
+  --sk-muted: #5a6270;
+  --sk-accent: #7d6230;
+  --sk-accent2: #717e94;
+  background-image: none;
+}
+.sk-theme-signal .sk-layout-two-column:not([data-bg-image]):not([style*="background"])::before { border-color: #cac4b4; }
+.sk-theme-signal .sk-layout-two-column:not([data-bg-image]):not([style*="background"]) .sk-el-code pre { border-color: #cac4b4; }
+.sk-theme-signal .sk-layout-two-column .sk-region-right { border-left: 1px solid color-mix(in oklab, var(--sk-text) 18%, transparent); padding-left: 88px; margin-left: -44px; }

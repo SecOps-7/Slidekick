@@ -1,0 +1,130 @@
+/* Sakura Chroma: cassette-package print. Halftone paper grain, a petal cluster of primary
+   circles in the corner, diagonal rainbow ribbons on the cover and quote spreads,
+   colour-tabbed catalogue cards and spec-box bullets. */
+.sk-theme-sakura-chroma .sk-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 1px 1px, rgba(58, 37, 22, 0.55) 1px, transparent 1.6px);
+  background-size: 4px 4px;
+  opacity: 0.16;
+}
+/* Petal cluster: overlapping perfect circles in the primary palette. */
+.sk-theme-sakura-chroma .sk-slide::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  right: 40px;
+  width: 190px;
+  height: 84px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 24px 52px, #e5392a 0 23px, transparent 24px),
+    radial-gradient(circle at 62px 36px, #e54489 0 27px, transparent 28px),
+    radial-gradient(circle at 102px 52px, #f09131 0 25px, transparent 26px),
+    radial-gradient(circle at 136px 34px, #f0bc2a 0 22px, transparent 23px),
+    radial-gradient(circle at 166px 54px, #3f8bc4 0 22px, transparent 23px);
+}
+/* Cover and quote spreads: a bundle of five ribbons sweeping up from the lower right. */
+.sk-theme-sakura-chroma .sk-layout-title::after,
+.sk-theme-sakura-chroma .sk-layout-quote::after {
+  top: auto;
+  right: auto;
+  left: 860px;
+  bottom: -170px;
+  width: 1700px;
+  height: 330px;
+  background: linear-gradient(180deg, #e54489 0 20%, #f09131 20% 40%, #f0bc2a 40% 60%, #3d9f47 60% 80%, #3f8bc4 80% 100%);
+  transform: rotate(-22deg);
+  transform-origin: 0 100%;
+}
+.sk-theme-sakura-chroma .sk-layout-quote::after { right: auto; left: -300px; bottom: auto; top: 640px; transform: rotate(-22deg); transform-origin: 0 0; height: 260px; }
+.sk-theme-sakura-chroma .sk-slide[data-bg-image]::before,
+.sk-theme-sakura-chroma .sk-slide[data-bg-image]::after,
+.sk-theme-sakura-chroma .sk-layout-hero-image::before,
+.sk-theme-sakura-chroma .sk-layout-hero-image::after,
+.sk-theme-sakura-chroma .sk-layout-full-bleed::after { display: none; }
+
+/* Big Shoulders 900, tight. */
+.sk-theme-sakura-chroma .sk-el-heading h1,
+.sk-theme-sakura-chroma .sk-el-heading h2,
+.sk-theme-sakura-chroma .sk-el-heading h3 { font-weight: 900; letter-spacing: -0.02em; line-height: 0.9; text-transform: uppercase; }
+.sk-theme-sakura-chroma .sk-el-text p { line-height: 1.45; }
+.sk-theme-sakura-chroma .sk-el em { font-style: normal; color: var(--sk-accent); }
+.sk-theme-sakura-chroma .sk-el-heading strong { font-weight: 900; }
+
+/* Cover: flush-left lockup above the ribbons. */
+.sk-theme-sakura-chroma .sk-layout-title { justify-items: start; text-align: left; grid-template: "." 0.7fr "title" auto "subtitle" auto "." 1.3fr / 1fr; padding-right: 520px; }
+.sk-theme-sakura-chroma .sk-layout-title .sk-region { align-items: flex-start; }
+.sk-theme-sakura-chroma .sk-layout-title .sk-region-title .sk-el-heading h1 { line-height: 0.84; }
+.sk-theme-sakura-chroma .sk-layout-title .sk-region-subtitle { border-top: 2px solid var(--sk-text); padding-top: 22px; }
+.sk-theme-sakura-chroma .sk-layout-title .sk-region-subtitle .sk-el-text p { font-weight: 600; }
+
+/* Topbar rule under content headers. */
+.sk-theme-sakura-chroma .sk-layout-title-body .sk-region-title,
+.sk-theme-sakura-chroma .sk-layout-two-column .sk-region-title,
+.sk-theme-sakura-chroma .sk-layout-grid-3 .sk-region-title,
+.sk-theme-sakura-chroma .sk-layout-live .sk-region-title { border-bottom: 2px solid var(--sk-text); padding-bottom: 18px; }
+
+/* Spec-box bullets: an ink square holding a cream cross. */
+.sk-theme-sakura-chroma .sk-el-bullets ul { list-style: none; padding-left: 1.3em; }
+.sk-theme-sakura-chroma .sk-el-bullets ul > li { position: relative; }
+.sk-theme-sakura-chroma .sk-el-bullets ul > li::before {
+  content: "\00d7";
+  position: absolute;
+  left: -1.3em;
+  top: 0.2em;
+  width: 0.8em;
+  height: 0.8em;
+  display: grid;
+  place-items: center;
+  background: var(--sk-text);
+  color: var(--sk-bg);
+  font-family: var(--sk-font-heading);
+  font-weight: 900;
+  font-size: 1em;
+  line-height: 1;
+}
+
+/* Catalogue cards: ink border with a colour tab across the top. */
+.sk-theme-sakura-chroma .sk-card {
+  background: var(--sk-surface);
+  border: 2px solid var(--sk-text);
+  border-top: 28px solid #e5392a;
+  border-radius: 0;
+}
+.sk-theme-sakura-chroma .sk-region-b.sk-card { border-top-color: #e54489; }
+.sk-theme-sakura-chroma .sk-region-c.sk-card { border-top-color: #3f8bc4; }
+.sk-theme-sakura-chroma .sk-card .sk-el-heading { --sk-fs: 56px; }
+.sk-theme-sakura-chroma .sk-card .sk-el-text { color: var(--sk-text); }
+.sk-theme-sakura-chroma .sk-card .sk-el-text:last-child { border-top: 1px dashed var(--sk-text); padding-top: 18px; }
+
+/* Hero figures in red; labels as tracked caps. */
+.sk-theme-sakura-chroma .sk-stat-value { font-weight: 900; letter-spacing: -0.025em; }
+.sk-theme-sakura-chroma .sk-layout-big-number .sk-stat-value { font-size: var(--sk-fs, 380px); line-height: 0.86; }
+.sk-theme-sakura-chroma .sk-stat-label,
+.sk-theme-sakura-chroma .sk-el-image figcaption,
+.sk-theme-sakura-chroma .sk-chart-legend { font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; }
+.sk-theme-sakura-chroma .sk-layout-big-number .sk-stat-label { font-size: 34px; color: var(--sk-text); }
+
+/* Quote: a paper box with a hard ink shadow, laid over the ribbons. */
+.sk-theme-sakura-chroma .sk-el-quote blockquote {
+  position: relative;
+  background: var(--sk-surface);
+  border: 2px solid var(--sk-text);
+  box-shadow: 8px 8px 0 var(--sk-text);
+  padding: 56px 72px;
+}
+.sk-theme-sakura-chroma .sk-el-quote blockquote p { font-weight: 900; text-transform: uppercase; letter-spacing: -0.015em; line-height: 0.95; }
+.sk-theme-sakura-chroma .sk-el-quote cite { font-family: var(--sk-font-mono); text-transform: uppercase; letter-spacing: 0.06em; font-size: 22px; color: var(--sk-text); }
+
+.sk-theme-sakura-chroma .sk-el-code pre { background: var(--sk-surface); border: 2px solid var(--sk-text); border-radius: 0; }
+.sk-theme-sakura-chroma .sk-el :not(pre) > code { border-radius: 0; }
+.sk-theme-sakura-chroma .sk-shape { font-family: var(--sk-font-heading); font-weight: 900; text-transform: uppercase; letter-spacing: 0.02em; font-size: 1.2em; }
+.sk-theme-sakura-chroma .sk-shape-pill .sk-shape { border-radius: 0; transform: rotate(-3deg); }
+.sk-theme-sakura-chroma .sk-el-image figure,
+.sk-theme-sakura-chroma .sk-el-image img { border-radius: 0; }
+.sk-theme-sakura-chroma .sk-chart-legend i { border-radius: 50%; }

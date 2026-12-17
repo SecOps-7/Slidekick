@@ -1,0 +1,107 @@
+/* Playful: peach clay and charcoal ink only. A ghost blob in one corner, a doodled squiggle
+   in another, double hand-drawn outlines and small alternating tilts on cards. */
+.sk-theme-playful .sk-slide::before {
+  content: "";
+  position: absolute;
+  right: -180px;
+  bottom: -220px;
+  width: 760px;
+  height: 640px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--sk-text);
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  opacity: 0.08;
+}
+/* Squiggle doodle, top right. */
+.sk-theme-playful .sk-slide::after {
+  content: "";
+  position: absolute;
+  right: 70px;
+  top: 52px;
+  width: 168px;
+  height: 22px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 100%, transparent 9px, var(--sk-text) 9px 12px, transparent 12px) 0 0 / 42px 11px repeat-x,
+    radial-gradient(circle at 50% 0, transparent 9px, var(--sk-text) 9px 12px, transparent 12px) 21px 11px / 42px 11px repeat-x;
+  transform: rotate(-6deg);
+  opacity: 0.85;
+}
+/* Doodle circle on the cover instead of the squiggle. */
+.sk-theme-playful .sk-layout-title::after,
+.sk-theme-playful .sk-layout-big-number::after {
+  right: 150px;
+  top: 120px;
+  width: 120px;
+  height: 120px;
+  background: none;
+  border: 3px solid var(--sk-text);
+  border-radius: 50%;
+  box-shadow: 10px -6px 0 -3px var(--sk-bg), 10px -6px 0 0 var(--sk-text);
+  transform: none;
+}
+.sk-theme-playful .sk-slide[data-bg-image]::before,
+.sk-theme-playful .sk-slide[data-bg-image]::after,
+.sk-theme-playful .sk-layout-hero-image::before,
+.sk-theme-playful .sk-layout-hero-image::after,
+.sk-theme-playful .sk-layout-full-bleed::after { display: none; }
+
+.sk-theme-playful .sk-el-heading h1 { font-weight: 800; letter-spacing: -0.03em; line-height: 0.92; }
+.sk-theme-playful .sk-el-heading h2 { font-weight: 700; letter-spacing: -0.025em; line-height: 1; }
+.sk-theme-playful .sk-el-heading h3 { font-weight: 700; letter-spacing: -0.01em; }
+.sk-theme-playful .sk-el-text p { line-height: 1.5; }
+.sk-theme-playful .sk-el strong { font-weight: 700; }
+.sk-theme-playful .sk-el-heading strong { font-weight: 800; }
+.sk-theme-playful .sk-el em { font-style: normal; font-family: var(--sk-font-heading); font-weight: 700; }
+.sk-theme-playful .sk-layout-title .sk-region-subtitle .sk-el-text p { font-weight: 500; }
+
+.sk-theme-playful .sk-el-bullets li::marker { content: "\2731  "; color: var(--sk-text); }
+
+/* Rough-box cards: 3px outline plus a second offset outline, tilted in alternating directions. */
+.sk-theme-playful .sk-card {
+  background: var(--sk-bg);
+  border: 3px solid var(--sk-text);
+  border-radius: 0;
+  box-shadow: 8px 8px 0 -2px var(--sk-bg), 8px 8px 0 0 var(--sk-text);
+  transform: rotate(-1.2deg);
+}
+.sk-theme-playful .sk-region-b.sk-card {
+  --sk-text: #f0c8a0;
+  --sk-muted: #f7dec6;
+  --sk-accent: #f0c8a0;
+  --sk-bg: #1a1a1a;
+  background: #1a1a1a;
+  color: #f0c8a0;
+  border-color: #1a1a1a;
+  box-shadow: 8px 8px 0 -2px #f0c8a0, 8px 8px 0 0 #1a1a1a;
+  transform: rotate(1deg);
+}
+.sk-theme-playful .sk-region-c.sk-card { transform: rotate(-0.6deg); }
+.sk-theme-playful .sk-card .sk-el-heading { --sk-fs: 50px; }
+.sk-theme-playful .sk-card .sk-el-text { color: var(--sk-text); }
+
+/* Statistics: Syne 800, set down by hand. */
+.sk-theme-playful .sk-stat-value { font-weight: 800; letter-spacing: -0.04em; color: var(--sk-text); transform: rotate(-1deg); }
+.sk-theme-playful .sk-layout-big-number .sk-stat-value { font-size: var(--sk-fs, 400px); }
+.sk-theme-playful .sk-layout-big-number .sk-stat-label { font-weight: 500; }
+.sk-theme-playful .sk-stat-label,
+.sk-theme-playful .sk-el-quote cite { text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600; }
+.sk-theme-playful .sk-layout-big-number .sk-stat-label { text-transform: none; letter-spacing: 0; }
+
+/* Quote: a statement inside a hand-drawn pebble. */
+.sk-theme-playful .sk-el-quote blockquote {
+  padding: 90px 120px;
+  border: 3px solid var(--sk-text);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+.sk-theme-playful .sk-el-quote blockquote p { font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+.sk-theme-playful .sk-el-quote cite::before { content: "\2192\00a0\00a0"; }
+
+.sk-theme-playful .sk-el-code pre { background: var(--sk-surface); border: 3px solid var(--sk-text); border-radius: 0; box-shadow: 8px 8px 0 -2px var(--sk-bg), 8px 8px 0 0 var(--sk-text); }
+.sk-theme-playful .sk-el :not(pre) > code { background: var(--sk-text); color: var(--sk-bg); border-radius: 0; }
+.sk-theme-playful .sk-shape { border: 3px solid var(--sk-text); }
+.sk-theme-playful .sk-shape-pill .sk-shape { border-radius: 0; }
+.sk-theme-playful .sk-el-image figure,
+.sk-theme-playful .sk-el-image img { border-radius: 0; }

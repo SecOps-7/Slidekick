@@ -1,0 +1,134 @@
+/* People's Platform: screen-print grain on paper, slab caps with stacked red letterpress shadows,
+   6px ink rules, an orange ribbon along the foot and a cream-framed blue title poster. */
+.sk-theme-peoples-platform .sk-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(0, 0, 0, 0.07) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 3px 3px, 5px 5px;
+  background-position: 0 0, 1px 2px;
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+}
+/* Orange ribbon with an ink top rule along the bottom edge. */
+.sk-theme-peoples-platform .sk-slide::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, #2c2cdc 0 5px, transparent 6px) 0 50% / 64px 44px repeat-x,
+    #f2a03a;
+  border-top: 6px solid #0e0e14;
+}
+.sk-theme-peoples-platform .sk-slide[data-bg-image]::before,
+.sk-theme-peoples-platform .sk-slide[data-bg-image]::after,
+.sk-theme-peoples-platform .sk-layout-hero-image::before,
+.sk-theme-peoples-platform .sk-layout-hero-image::after,
+.sk-theme-peoples-platform .sk-layout-full-bleed::after { display: none; }
+
+/* Type: slab caps, tight leading. */
+.sk-theme-peoples-platform .sk-el-heading h1,
+.sk-theme-peoples-platform .sk-el-heading h2,
+.sk-theme-peoples-platform .sk-el-heading h3 { font-weight: 400; text-transform: uppercase; letter-spacing: 0.005em; line-height: 0.92; }
+.sk-theme-peoples-platform .sk-el-text p,
+.sk-theme-peoples-platform .sk-el-bullets { font-weight: 500; }
+
+/* Title: a blue poster inside a cream inset frame, orange slab with a two-layer red shadow. */
+.sk-theme-peoples-platform .sk-layout-title:not([data-bg-image]) {
+  --sk-bg: #2c2cdc;
+  --sk-text: #f4e9d6;
+  --sk-muted: #f4e9d6;
+  --sk-accent: #f2a03a;
+  background-color: #2c2cdc;
+}
+.sk-theme-peoples-platform .sk-layout-title:not([data-bg-image])::after {
+  inset: 48px;
+  height: auto;
+  background: none;
+  border: 6px solid #f4e9d6;
+}
+.sk-theme-peoples-platform .sk-layout-title:not([data-bg-image]) .sk-region-title .sk-el-heading h1 {
+  color: #f2a03a;
+  text-shadow: 10px 10px 0 #e83a2a, 20px 20px 0 #b7281c;
+}
+.sk-theme-peoples-platform .sk-layout-title .sk-region-subtitle .sk-el-text p {
+  font-family: "Caveat Brush", cursive;
+  font-size: 76px;
+  line-height: 1.05;
+  text-transform: lowercase;
+  transform: rotate(-3deg);
+}
+
+/* Section headers sit on a 6px ink rule. */
+.sk-theme-peoples-platform .sk-layout-title-body .sk-region-title,
+.sk-theme-peoples-platform .sk-layout-two-column .sk-region-title,
+.sk-theme-peoples-platform .sk-layout-grid-3 .sk-region-title,
+.sk-theme-peoples-platform .sk-layout-live .sk-region-title { border-bottom: 6px solid var(--sk-text); padding-bottom: 22px; }
+.sk-theme-peoples-platform .sk-layout-two-column .sk-region-right { border-left: 6px solid var(--sk-text); padding-left: 82px; margin-left: -44px; }
+.sk-theme-peoples-platform .sk-el strong { color: var(--sk-accent); }
+
+/* Diamond bullets in red. */
+.sk-theme-peoples-platform .sk-el-bullets ul { list-style: none; padding-left: 1.3em; }
+.sk-theme-peoples-platform .sk-el-bullets ul > li { position: relative; }
+.sk-theme-peoples-platform .sk-el-bullets ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.05em;
+  top: 0.42em;
+  width: 0.62em;
+  height: 0.62em;
+  border-radius: 3px;
+  background: #e83a2a;
+  transform: rotate(45deg);
+}
+
+/* KPI cards: ink box, red offset shadow; the middle card turns blue. */
+.sk-theme-peoples-platform .sk-card { background: var(--sk-bg); border: 5px solid var(--sk-text); border-radius: 0; box-shadow: 10px 10px 0 #e83a2a; }
+.sk-theme-peoples-platform .sk-card .sk-el-heading { --sk-fs: 48px; }
+.sk-theme-peoples-platform .sk-card .sk-el-text { color: var(--sk-text); }
+.sk-theme-peoples-platform .sk-region-b.sk-card {
+  --sk-text: #f4e9d6;
+  --sk-muted: #f4e9d6;
+  --sk-accent: #f2a03a;
+  background: #2c2cdc;
+  color: #f4e9d6;
+  border-color: #0e0e14;
+}
+
+/* Stats: orange face, red body, deep red foot. */
+.sk-theme-peoples-platform .sk-stat-value { font-weight: 400; letter-spacing: 0; color: #f2a03a; text-shadow: 6px 6px 0 #e83a2a, 12px 12px 0 #b7281c; }
+.sk-theme-peoples-platform .sk-layout-big-number .sk-stat-value { font-size: var(--sk-fs, 360px); text-shadow: 12px 12px 0 #e83a2a, 24px 24px 0 #b7281c; }
+.sk-theme-peoples-platform .sk-layout-big-number .sk-stat-label { font-family: var(--sk-font-heading); text-transform: uppercase; font-size: 48px; line-height: 1.04; }
+.sk-theme-peoples-platform .sk-stat-label,
+.sk-theme-peoples-platform .sk-el-quote cite,
+.sk-theme-peoples-platform .sk-el-image figcaption,
+.sk-theme-peoples-platform .sk-chart-legend { font-family: var(--sk-font-mono); text-transform: uppercase; letter-spacing: 0.18em; }
+.sk-theme-peoples-platform .sk-layout-big-number .sk-stat-label { letter-spacing: 0.01em; }
+
+/* Quote: oversized orange quote mark, slab caps body. */
+.sk-theme-peoples-platform .sk-el-quote blockquote::before {
+  content: "\201C";
+  display: block;
+  height: 130px;
+  font-family: var(--sk-font-heading);
+  font-size: 300px;
+  line-height: 0.8;
+  color: #f2a03a;
+  text-shadow: 8px 8px 0 #e83a2a;
+}
+.sk-theme-peoples-platform .sk-el-quote blockquote p { text-transform: uppercase; font-weight: 400; line-height: 1.08; }
+.sk-theme-peoples-platform .sk-el-quote cite { font-size: 24px; color: var(--sk-text); }
+.sk-theme-peoples-platform .sk-el-quote cite::before { content: ""; display: inline-block; width: 60px; height: 6px; margin-right: 20px; vertical-align: middle; background: var(--sk-text); }
+
+.sk-theme-peoples-platform .sk-el-code pre { background: var(--sk-bg); border: 5px solid var(--sk-text); box-shadow: 10px 10px 0 #e83a2a; }
+.sk-theme-peoples-platform .sk-el :not(pre) > code { background: var(--sk-text); color: var(--sk-bg); border-radius: 0; }
+.sk-theme-peoples-platform .sk-shape { border: 5px solid #0e0e14; box-shadow: 6px 6px 0 #e83a2a; font-family: var(--sk-font-heading); font-weight: 400; text-transform: uppercase; }

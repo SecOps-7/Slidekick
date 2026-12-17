@@ -1,0 +1,124 @@
+/* Editorial Tri-Tone: three inks only (butter, blush, burgundy). Grotesque headlines with
+   Instrument Serif italic asides, a mono section mark, rounded value cards and a dot-row folio. */
+.sk-theme-editorial-tri-tone {
+  --tt-butter: #f2d86a;
+  --tt-pink: #f2b6c6;
+  --tt-wine: #7a1f35;
+}
+/* Folio dot row, bottom right: one solid dot, four at 30%. */
+.sk-theme-editorial-tri-tone .sk-slide::after {
+  content: "";
+  position: absolute;
+  right: 64px;
+  bottom: 40px;
+  width: 112px;
+  height: 8px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle 4px, var(--sk-text) 98%, transparent) 0 0 / 8px 8px no-repeat,
+    radial-gradient(circle 4px, color-mix(in srgb, var(--sk-text) 30%, transparent) 98%, transparent) 26px 0 / 26px 8px repeat-x;
+}
+.sk-theme-editorial-tri-tone .sk-slide[data-bg-image]::after,
+.sk-theme-editorial-tri-tone .sk-layout-hero-image::after,
+.sk-theme-editorial-tri-tone .sk-layout-full-bleed::after { display: none; }
+
+/* Type: heavy grotesque, negative tracking; em and strong switch to the serif italic. */
+.sk-theme-editorial-tri-tone .sk-el-heading h1,
+.sk-theme-editorial-tri-tone .sk-el-heading h2 { font-weight: 700; letter-spacing: -0.03em; line-height: 0.95; }
+.sk-theme-editorial-tri-tone .sk-el-heading h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
+.sk-theme-editorial-tri-tone .sk-el-heading em,
+.sk-theme-editorial-tri-tone .sk-el-heading strong {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: inherit;
+}
+.sk-theme-editorial-tri-tone .sk-el-text p,
+.sk-theme-editorial-tri-tone .sk-el-bullets { font-weight: 400; line-height: 1.42; }
+.sk-theme-editorial-tri-tone .sk-el-text em { font-family: "Instrument Serif", Georgia, serif; font-size: 1.12em; }
+.sk-theme-editorial-tri-tone .sk-el strong { font-weight: 700; }
+.sk-theme-editorial-tri-tone .sk-el-bullets li::marker { content: "\00a7\00a0\00a0"; font-family: var(--sk-font-mono); font-size: 0.8em; color: var(--sk-accent); }
+
+/* Section mark above content headlines. */
+.sk-theme-editorial-tri-tone .sk-layout-title-body .sk-region-title::before,
+.sk-theme-editorial-tri-tone .sk-layout-two-column .sk-region-title::before,
+.sk-theme-editorial-tri-tone .sk-layout-grid-3 .sk-region-title::before,
+.sk-theme-editorial-tri-tone .sk-layout-live .sk-region-title::before {
+  content: "\00a7";
+  font-family: var(--sk-font-mono);
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: 0.15em;
+  color: var(--sk-muted);
+  margin-bottom: -8px;
+}
+
+/* Mono chrome. */
+.sk-theme-editorial-tri-tone .sk-stat-label,
+.sk-theme-editorial-tri-tone .sk-el-quote cite,
+.sk-theme-editorial-tri-tone .sk-el-image figcaption,
+.sk-theme-editorial-tri-tone .sk-chart-legend,
+.sk-theme-editorial-tri-tone .sk-chart figcaption {
+  font-family: var(--sk-font-mono);
+  font-size: var(--sk-size-xs);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.sk-theme-editorial-tri-tone .sk-chart-axis { font-family: var(--sk-font-mono); }
+.sk-theme-editorial-tri-tone .sk-el-quote cite::before { content: ""; }
+
+/* Cover and statement numbers on burgundy. */
+.sk-theme-editorial-tri-tone .sk-layout-title:not([data-bg-image]),
+.sk-theme-editorial-tri-tone .sk-layout-big-number:not([data-bg-image]) {
+  --sk-bg: #7a1f35;
+  --sk-surface: #7a1f35;
+  --sk-text: #f2d86a;
+  --sk-muted: #f2b6c6;
+  --sk-accent: #f2b6c6;
+  --sk-accent2: #f2d86a;
+  background-color: #7a1f35;
+}
+.sk-theme-editorial-tri-tone .sk-layout-title { justify-items: start; text-align: left; grid-template: "." 1fr "title" auto "subtitle" auto "." 0.5fr / 1fr; padding: 96px 120px; }
+.sk-theme-editorial-tri-tone .sk-layout-title .sk-region { align-items: flex-start; }
+.sk-theme-editorial-tri-tone .sk-layout-title .sk-region-title .sk-el-heading h1 { font-weight: 800; letter-spacing: -0.045em; line-height: 0.84; }
+.sk-theme-editorial-tri-tone .sk-layout-title .sk-region-subtitle .sk-el-text p { font-weight: 500; letter-spacing: -0.02em; line-height: 1.08; }
+.sk-theme-editorial-tri-tone .sk-layout-title .sk-region-subtitle .sk-el-text em { font-size: 1em; }
+.sk-theme-editorial-tri-tone .sk-stat-value { letter-spacing: -0.05em; line-height: 0.8; }
+.sk-theme-editorial-tri-tone .sk-layout-big-number .sk-stat-label { font-family: "Instrument Serif", Georgia, serif; font-style: italic; text-transform: none; letter-spacing: 0; font-size: var(--sk-size-lg); color: var(--sk-text); }
+
+/* Quotes: Instrument Serif on blush, with a big serif quote mark. */
+.sk-theme-editorial-tri-tone .sk-layout-quote:not([data-bg-image]) { background-color: var(--tt-pink); }
+.sk-theme-editorial-tri-tone .sk-el-quote blockquote::before {
+  content: "\201C";
+  display: block;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 200px;
+  line-height: 0.6;
+  height: 90px;
+  color: var(--sk-text);
+}
+.sk-theme-editorial-tri-tone .sk-el-quote blockquote p { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; line-height: 1.08; letter-spacing: -0.005em; }
+.sk-theme-editorial-tri-tone .sk-layout-quote .sk-el-quote blockquote p { font-size: var(--sk-fs, 84px); }
+.sk-theme-editorial-tri-tone .sk-el-quote blockquote p strong { font-family: var(--sk-font-heading); font-weight: 600; font-style: normal; }
+
+/* Value cards: 28px corners, burgundy and blush alternating. */
+.sk-theme-editorial-tri-tone .sk-card { border-radius: 28px; padding: 44px 40px 48px; }
+.sk-theme-editorial-tri-tone .sk-card .sk-el-heading { --sk-fs: 44px; }
+.sk-theme-editorial-tri-tone .sk-card .sk-el-text { --sk-fs: 27px; }
+.sk-theme-editorial-tri-tone .sk-region-a.sk-card,
+.sk-theme-editorial-tri-tone .sk-region-c.sk-card {
+  --sk-text: #f2d86a;
+  --sk-muted: #f2d86a;
+  --sk-accent: #f2b6c6;
+  background: #7a1f35;
+  color: #f2d86a;
+}
+.sk-theme-editorial-tri-tone .sk-region-b.sk-card { background: var(--tt-pink); }
+
+/* Code on a blush card; pills stay pills. */
+.sk-theme-editorial-tri-tone .sk-el-code pre { background: var(--tt-pink); border: 0; border-radius: 28px; }
+.sk-theme-editorial-tri-tone .sk-el :not(pre) > code { background: color-mix(in srgb, var(--sk-text) 12%, transparent); border-radius: 999px; padding: 0.05em 0.5em; }
+.sk-theme-editorial-tri-tone .sk-shape-pill .sk-shape { font-weight: 500; }
+.sk-theme-editorial-tri-tone .sk-chart-legend i { border-radius: 999px; }

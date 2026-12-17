@@ -1,0 +1,43 @@
+{
+  "name": "pin-and-paper",
+  "label": "Pin & Paper",
+  "collection": "frontend-slides",
+  "description": "Field notebook. Yellow legal-pad paper with grain, deep cobalt ink, Space Grotesk headlines with handwritten Caveat notes, cream cards with hard ink shadows held down by safety pins. Good for research findings, founder reflections, brand stories and workshop debriefs.",
+  "dark": false,
+  "tokens": {
+    "color": {
+      "bg": "#efe56a",
+      "surface": "#f8f1d6",
+      "text": "#1f3a8a",
+      "muted": "#46558a",
+      "accent": "#2d4fb8",
+      "accent2": "#c2342b"
+    },
+    "font": {
+      "heading": "\"Space Grotesk\", system-ui, sans-serif",
+      "body": "\"Space Grotesk\", system-ui, sans-serif",
+      "mono": "\"DM Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "space-grotesk",
+      "caveat",
+      "dm-mono",
+      "dm-mono-500"
+    ],
+    "size": {
+      "xs": 20,
+      "sm": 24,
+      "md": 31,
+      "lg": 72,
+      "xl": 128,
+      "xxl": 190
+    },
+    "radius": 4,
+    "motion": {
+      "fast": 200,
+      "base": 420,
+      "slow": 760,
+      "easing": "cubic-bezier(0.34, 1.2, 0.64, 1)"
+    }
+  }
+}

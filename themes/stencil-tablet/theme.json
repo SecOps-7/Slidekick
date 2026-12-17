@@ -1,0 +1,46 @@
+{
+  "name": "stencil-tablet",
+  "label": "Stencil & Tablet",
+  "description": "Poster-loud field manual. Bone paper, huge uppercase Stardos Stencil headlines and numerals, heavy Barlow Condensed labels, Inter body, rounded tablet cards in retro-print orange, teal and mustard, a black divider slide for big numbers and a magenta quote panel. Blocky motion. Good for museum and heritage decks, architecture and craft brands, manifestos and research that should feel archival and graphic.",
+  "dark": false,
+  "collection": "frontend-slides",
+  "tokens": {
+    "color": {
+      "bg": "#e2dcc9",
+      "surface": "#f4efe0",
+      "text": "#0a0a0a",
+      "muted": "#4f4a3e",
+      "accent": "#a12f5e",
+      "accent2": "#2d7e73"
+    },
+    "font": {
+      "heading": "\"Stardos Stencil\", \"Barlow Condensed\", serif",
+      "body": "\"Inter\", system-ui, sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "stardos-stencil-700",
+      "stardos-stencil",
+      "barlow-condensed",
+      "barlow-condensed-800",
+      "inter",
+      "bowlby-one",
+      "jetbrains-mono"
+    ],
+    "size": {
+      "xs": 20,
+      "sm": 24,
+      "md": 28,
+      "lg": 52,
+      "xl": 120,
+      "xxl": 200
+    },
+    "radius": 22,
+    "motion": {
+      "fast": 160,
+      "base": 320,
+      "slow": 560,
+      "easing": "cubic-bezier(0.7, 0, 0.2, 1)"
+    }
+  }
+}

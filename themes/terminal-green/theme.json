@@ -1,0 +1,40 @@
+{
+  "name": "terminal-green",
+  "label": "Terminal Green",
+  "description": "Developer editor. GitHub-dark charcoal, crisp white JetBrains Mono, terminal-green accents, a window title bar, a line-number gutter, faint scan lines, diff-style bullets, comment-style quotes and a blinking cursor. Quick motion. Good for engineering updates, dev tool launches, code walkthroughs and technical talks.",
+  "dark": true,
+  "collection": "frontend-slides",
+  "tokens": {
+    "color": {
+      "bg": "#0d1117",
+      "surface": "#161b22",
+      "text": "#e6edf3",
+      "muted": "#8b949e",
+      "accent": "#39d353",
+      "accent2": "#79c0ff"
+    },
+    "font": {
+      "heading": "\"JetBrains Mono\", ui-monospace, monospace",
+      "body": "\"JetBrains Mono\", ui-monospace, monospace",
+      "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "jetbrains-mono"
+    ],
+    "size": {
+      "xs": 20,
+      "sm": 26,
+      "md": 30,
+      "lg": 46,
+      "xl": 70,
+      "xxl": 110
+    },
+    "radius": 6,
+    "motion": {
+      "fast": 100,
+      "base": 220,
+      "slow": 420,
+      "easing": "cubic-bezier(0.25, 0, 0, 1)"
+    }
+  }
+}

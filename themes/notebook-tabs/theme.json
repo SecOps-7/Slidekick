@@ -1,0 +1,43 @@
+{
+  "name": "notebook-tabs",
+  "label": "Notebook Tabs",
+  "description": "Editorial and tactile. A cream paper page on a dark desk, binder holes down the left, colourful divider tabs on the right edge, classic Bodoni Moda headlines and clean DM Sans body. Good for reports, research readouts, lesson plans and organised walkthroughs.",
+  "collection": "frontend-slides",
+  "dark": false,
+  "tokens": {
+    "color": {
+      "bg": "#f8f6f1",
+      "surface": "#ffffff",
+      "text": "#1a1a1a",
+      "muted": "#5a5650",
+      "accent": "#2f7a5f",
+      "accent2": "#7a62c4"
+    },
+    "font": {
+      "heading": "\"Bodoni Moda\", Georgia, serif",
+      "body": "\"DM Sans\", system-ui, sans-serif",
+      "mono": "\"DM Mono\", ui-monospace, monospace"
+    },
+    "fonts": [
+      "bodoni-moda",
+      "bodoni-moda-italic",
+      "dm-sans",
+      "dm-mono"
+    ],
+    "size": {
+      "xs": 22,
+      "sm": 28,
+      "md": 34,
+      "lg": 54,
+      "xl": 84,
+      "xxl": 132
+    },
+    "radius": 6,
+    "motion": {
+      "fast": 220,
+      "base": 460,
+      "slow": 780,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    }
+  }
+}
