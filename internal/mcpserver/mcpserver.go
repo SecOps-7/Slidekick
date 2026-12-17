@@ -170,6 +170,7 @@ type ThemeInfo struct {
 	Label       string            `json:"label"`
 	Description string            `json:"description"`
 	Dark        bool              `json:"dark"`
+	Collection  string            `json:"collection,omitempty" jsonschema:"where the theme comes from when not Slidekick's own, e.g. frontend-slides"`
 	Colors      map[string]string `json:"colors"`
 }
 
@@ -599,7 +600,7 @@ func themeInfos(svc *service.Service) []ThemeInfo {
 	var out []ThemeInfo
 	for _, name := range svc.Themes.Names() {
 		t := svc.Themes.Themes[name]
-		out = append(out, ThemeInfo{Name: t.Name, Label: t.Label, Description: t.Description, Dark: t.Dark, Colors: t.Tokens.Color})
+		out = append(out, ThemeInfo{Name: t.Name, Label: t.Label, Description: t.Description, Dark: t.Dark, Collection: t.Collection, Colors: t.Tokens.Color})
 	}
 	return out
 }

@@ -65,6 +65,8 @@ export interface Theme {
   label: string;
   description: string;
   dark: boolean;
+  /** Where the theme comes from when it isn't Slidekick's own, e.g. "frontend-slides". */
+  collection?: string;
   tokens: {
     color: Record<ColorToken, string>;
     font: { heading: string; body: string; mono: string };

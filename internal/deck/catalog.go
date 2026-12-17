@@ -116,7 +116,10 @@ type Theme struct {
 	Label       string `json:"label"`
 	Description string `json:"description"`
 	Dark        bool   `json:"dark"`
-	Tokens      struct {
+	// Collection groups themes that came from elsewhere, such as
+	// "frontend-slides"; empty for Slidekick's own.
+	Collection string `json:"collection,omitempty"`
+	Tokens     struct {
 		Color  map[string]string `json:"color"`
 		Font   map[string]string `json:"font"`
 		Fonts  []string          `json:"fonts" jsonschema:"self-hosted font families (keys of themes/fonts/faces.json)"`

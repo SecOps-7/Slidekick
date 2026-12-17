@@ -9,6 +9,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "preact/hooks"
 import { applyPatch } from "../../runtime/patch";
 import { applyTheme } from "../../runtime/render";
 import type { Catalog, Deck, Element, LintIssue, PatchEvent, PatchOp } from "../../runtime/types";
+import { themeGroups } from "./theme-groups";
 import { ensureAuth } from "../auth";
 import { Live } from "../sync";
 import { withKey } from "../key";
@@ -295,10 +296,14 @@ function Editor({ api, cat, initial }: { api: Api; cat: Cat; initial: { version:
         <label class="ed-theme">
           <span class="sr">Theme</span>
           <select value={deck.theme} onChange={(e) => commit([{ op: "replace", path: "/theme", value: e.currentTarget.value }], "Theme")}>
-            {Object.values(cat.themes).map((t) => (
-              <option key={t.name} value={t.name}>
-                {t.label}
-              </option>
+            {themeGroups(Object.values(cat.themes)).map(([group, list]) => (
+              <optgroup key={group} label={group}>
+                {list.map((t) => (
+                  <option key={t.name} value={t.name}>
+                    {t.label}
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </select>
         </label>
