@@ -7,6 +7,9 @@ Each release lists its changes by type: New, Changed, Fixed and Internal (also S
 ### New
 - 46 new themes: the slideshow styles of [frontend-slides](https://github.com/zarazhangrui/frontend-slides) by Zara Zhang (MIT License), its 12 style presets and its bold template pack, from Bold Signal and Dark Botanical to Cobalt Grid, Neo Grid Bold, Scatterbrain and Retro Windows. Each keeps its palette, type and signature decorations and passes the same contrast and readability checks as the other themes. They come with 40 more self-hosted, openly licensed font families. The editor's theme menu lists them as their own group, and `list_themes` says which collection a theme comes from.
 
+### Security
+- github.com/klauspost/compress 1.20.2 (used by the S3 storage client): fixes a panic on two-block zstd frames.
+
 ### Internal
 - Dependency updates: the Node base image used to build the web app, and DOMPurify 3.5.1.
 
